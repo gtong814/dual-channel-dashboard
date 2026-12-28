@@ -23,19 +23,19 @@
 
     body {
       margin: 0;
-      padding: 24px;
+      padding: 20px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
     }
 
     .card {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
 
@@ -50,7 +50,7 @@
 
     h1 {
       margin: 0;
-      font-size: 21px;
+      font-size: 20px;
       line-height: 1.3;
     }
 
@@ -60,18 +60,25 @@
       color: var(--muted);
     }
 
-    .btn {
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, .btn {
       appearance: none;
       border: 1px solid #3c4d5e;
       background: #1f2a35;
       color: var(--text);
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
       font-size: 13px;
       cursor: pointer;
     }
 
-    .btn:hover { background: #293847; }
+    .btn:hover, select:hover { background: #293847; }
 
     .error-box {
       display: none;
@@ -92,14 +99,15 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 560px;
+      min-width: 480px;
     }
 
     th, td {
-      padding: 13px 12px;
+      padding: 11px 9px;
       border-bottom: 1px solid var(--row-border);
       text-align: left;
       font-size: 14px;
+      white-space: nowrap;
     }
 
     th {
@@ -110,7 +118,7 @@
 
     .badge {
       display: inline-block;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -135,7 +143,10 @@
         <h1 id="title">雙通道多週期結構儀表板</h1>
         <div class="meta" id="meta">正在讀取 data.json...</div>
       </div>
-      <button class="btn" id="refreshBtn" type="button">重新整理</button>
+      <div class="controls">
+        <select id="tickerSelect" aria-label="選擇股票"></select>
+        <button class="btn" id="refreshBtn" type="button">重新整理</button>
+      </div>
     </div>
 
     <div class="error-box" id="errorBox"></div>
@@ -174,7 +185,10 @@
     const metaEl = document.getElementById("meta");
     const errorBox = document.getElementById("errorBox");
     const rowsEl = document.getElementById("rows");
+    const tickerSelect = document.getElementById("tickerSelect");
     const refreshBtn = document.getElementById("refreshBtn");
+
+    let dashboardData = null;
 
     function showError(msg) {
       errorBox.style.display = "block";
@@ -196,6 +210,65 @@
       }[ch]));
     }
 
+    function formatHKT(updatedAt) {
+      if (!updatedAt) return "未知";
+      if (String(updatedAt).includes("HKT")) return String(updatedAt);
+      const iso = String(updatedAt).replace(" UTC", "Z").replace(" ", "T");
+      const dt = new Date(iso);
+      if (Number.isNaN(dt.getTime())) return String(updatedAt);
+      const parts = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Asia/Hong_Kong",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(dt);
+      return `${parts} HKT`;
+    }
+
+    function renderTicker(ticker) {
+      if (!dashboardData) return;
+      const items = Array.isArray(dashboardData.items) && dashboardData.items.length > 0
+        ? dashboardData.items
+        : [{
+            ticker: dashboardData.ticker || "標的",
+            name: dashboardData.name || "",
+            timeframes: dashboardData.timeframes || []
+          }];
+
+      const current = items.find((x) => x.ticker === ticker) || items[0];
+      const label = current.name ? `${current.ticker} ${current.name}` : current.ticker;
+
+      titleEl.textContent = `${label}｜雙通道多週期結構儀表板`;
+      metaEl.textContent = `最後更新：${formatHKT(dashboardData.updated_at)}`;
+
+      const frames = Array.isArray(current.timeframes) ? current.timeframes : [];
+      if (frames.length === 0) {
+        rowsEl.innerHTML = `<tr><td colspan="6" style="color:#9fb3c8;">尚無可顯示的週期資料</td></tr>`;
+        return;
+      }
+
+      rowsEl.innerHTML = frames.map((item) => {
+        const rsNum = Number(item.rs);
+        const rsClass = Number.isFinite(rsNum) ? (rsNum >= 0 ? "rs-pos" : "rs-neg") : "";
+        const sig = String(item.signal || "觀望");
+        const cls = badgeClass[sig] || "sig-wait";
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.tf || "-")}</strong></td>
+            <td>${escapeHtml(item.price ?? "-")}</td>
+            <td>${escapeHtml(item.channel || "-")}</td>
+            <td class="${rsClass}">${escapeHtml(item.rs ?? "-")}</td>
+            <td>${escapeHtml(item.volume || "-")}</td>
+            <td><span class="badge ${cls}">${escapeHtml(sig)}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
     async function loadDashboard() {
       clearError();
       metaEl.textContent = "正在讀取 data.json...";
@@ -207,32 +280,23 @@
         }
 
         const data = await res.json();
-        const frames = Array.isArray(data.timeframes) ? data.timeframes : [];
+        dashboardData = data;
 
-        if (frames.length === 0) {
-          throw new Error("data.json 內沒有 timeframes 資料，請確認 GitHub Actions 已成功執行 build_data.py。");
-        }
+        const items = Array.isArray(data.items) && data.items.length > 0
+          ? data.items
+          : [{ ticker: data.ticker || "9880.HK", name: data.name || "", timeframes: data.timeframes || [] }];
 
-        titleEl.textContent = `${data.ticker || "標的"}｜雙通道多週期結構儀表板`;
-        metaEl.textContent = `最後更新：${data.updated_at || "未知"}`;
-
-        rowsEl.innerHTML = frames.map((item) => {
-          const rsNum = Number(item.rs);
-          const rsClass = Number.isFinite(rsNum) ? (rsNum >= 0 ? "rs-pos" : "rs-neg") : "";
-          const sig = String(item.signal || "觀望");
-          const cls = badgeClass[sig] || "sig-wait";
-
-          return `
-            <tr>
-              <td><strong>${escapeHtml(item.tf || "-")}</strong></td>
-              <td>${escapeHtml(item.price ?? "-")}</td>
-              <td>${escapeHtml(item.channel || "-")}</td>
-              <td class="${rsClass}">${escapeHtml(item.rs ?? "-")}</td>
-              <td>${escapeHtml(item.volume || "-")}</td>
-              <td><span class="badge ${cls}">${escapeHtml(sig)}</span></td>
-            </tr>
-          `;
+        const prevSelected = tickerSelect.value;
+        tickerSelect.innerHTML = items.map((x) => {
+          const text = x.name ? `${x.ticker} (${x.name})` : x.ticker;
+          return `<option value="${escapeHtml(x.ticker)}">${escapeHtml(text)}</option>`;
         }).join("");
+
+        const targetTicker = items.some((x) => x.ticker === prevSelected)
+          ? prevSelected
+          : items[0].ticker;
+        tickerSelect.value = targetTicker;
+        renderTicker(targetTicker);
       } catch (err) {
         metaEl.textContent = "載入失敗";
         rowsEl.innerHTML = `<tr><td colspan="6" style="color:#9fb3c8;">尚無可顯示的週期資料</td></tr>`;
@@ -240,6 +304,7 @@
       }
     }
 
+    tickerSelect.addEventListener("change", () => renderTicker(tickerSelect.value));
     refreshBtn.addEventListener("click", loadDashboard);
     loadDashboard();
   </script>
