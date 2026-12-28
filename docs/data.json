@@ -2,22 +2,22 @@
   "ticker": "6160.HK",
   "name": "百濟神州",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-28 20:31 HKT",
+  "updated_at": "2026-12-28 20:54 HKT",
   "source": "data/hsbio.json + data/robotics_dashboard.json",
-  "count": 32,
+  "count": 30,
   "timeframes": [
     {
       "tf": "5 分鐘",
       "price": 267.4,
       "channel": "偏空",
-      "volume": "一般",
+      "volume": "放量",
       "signal": "觀望"
     },
     {
       "tf": "4 小時",
       "price": 267.4,
       "channel": "雙多",
-      "volume": "放量",
+      "volume": "縮量",
       "signal": "觀望"
     },
     {
@@ -38,14 +38,14 @@
           "tf": "5 分鐘",
           "price": 267.4,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
           "price": 267.4,
           "channel": "雙多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -81,7 +81,7 @@
           "price": 198.0,
           "channel": "雙多",
           "volume": "縮量",
-          "signal": "觀望"
+          "signal": "衍浪"
         }
       ]
     },
@@ -185,7 +185,7 @@
           "tf": "4 小時",
           "price": 6.08,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -262,7 +262,7 @@
           "tf": "5 分鐘",
           "price": 76.55,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -514,7 +514,7 @@
           "tf": "5 分鐘",
           "price": 9.17,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -598,7 +598,7 @@
           "tf": "5 分鐘",
           "price": 9.4,
           "channel": "偏空",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -697,7 +697,7 @@
           "price": 4.7,
           "channel": "雙多",
           "volume": "放量",
-          "signal": "觀望"
+          "signal": "衍浪"
         }
       ]
     },
@@ -781,7 +781,7 @@
           "price": 3.68,
           "channel": "雙多",
           "volume": "放量",
-          "signal": "觀望"
+          "signal": "衍浪"
         }
       ]
     },
@@ -794,7 +794,7 @@
           "tf": "5 分鐘",
           "price": 87.85,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -865,62 +865,6 @@
           "price": 39.0,
           "channel": "偏空",
           "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "AS_OF_CONSTITUENTS.HK",
-      "name": "2026-12-26",
-      "sector": "機器人",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "UPDATED_AT_HKT.HK",
-      "name": "2026-12-26 00:37:55 HKT",
-      "sector": "機器人",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
           "signal": "觀望"
         }
       ]
