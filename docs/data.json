@@ -2,15 +2,15 @@
   "ticker": "9880.HK",
   "name": "優必選",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-28 17:51 HKT",
+  "updated_at": "2026-12-28 18:03 HKT",
   "source": "gtong814/hk-ccass-dashboard/data/*_ccass.csv",
   "count": 80,
   "timeframes": [
     {
       "tf": "5 分鐘",
-      "price": 72.45,
-      "channel": "偏空",
-      "volume": "縮量",
+      "price": 0.0,
+      "channel": "無資料",
+      "volume": "一般",
       "signal": "觀望"
     },
     {
@@ -35,9 +35,9 @@
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 72.45,
-          "channel": "偏空",
-          "volume": "縮量",
+          "price": 0.0,
+          "channel": "無資料",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -98,7 +98,7 @@
           "tf": "4 小時",
           "price": 6.08,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -193,7 +193,7 @@
     },
     {
       "ticker": "0001.HK",
-      "name": "00001",
+      "name": "長和",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -220,7 +220,7 @@
     },
     {
       "ticker": "0002.HK",
-      "name": "00002",
+      "name": "中電控股",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -247,7 +247,7 @@
     },
     {
       "ticker": "0003.HK",
-      "name": "00003",
+      "name": "香港中華煤氣",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -274,7 +274,7 @@
     },
     {
       "ticker": "0004.HK",
-      "name": "00004",
+      "name": "九龍倉集團",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -301,7 +301,7 @@
     },
     {
       "ticker": "0005.HK",
-      "name": "00005",
+      "name": "匯豐控股",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -328,7 +328,7 @@
     },
     {
       "ticker": "0006.HK",
-      "name": "00006",
+      "name": "電能實業",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -355,13 +355,13 @@
     },
     {
       "ticker": "0008.HK",
-      "name": "00008",
+      "name": "電訊盈科",
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 4.95,
           "channel": "中多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -409,7 +409,7 @@
     },
     {
       "ticker": "0012.HK",
-      "name": "00012",
+      "name": "恒基地產",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -442,7 +442,7 @@
           "tf": "5 分鐘",
           "price": 21.6,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -469,7 +469,7 @@
           "tf": "5 分鐘",
           "price": 14.94,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -490,7 +490,7 @@
     },
     {
       "ticker": "0016.HK",
-      "name": "00016",
+      "name": "新鴻基地產",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -517,7 +517,7 @@
     },
     {
       "ticker": "0017.HK",
-      "name": "00017",
+      "name": "新世界發展",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -544,7 +544,7 @@
     },
     {
       "ticker": "0019.HK",
-      "name": "00019",
+      "name": "太古股份公司A",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -571,7 +571,7 @@
     },
     {
       "ticker": "0020.HK",
-      "name": "00020",
+      "name": "商湯-W",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -625,7 +625,7 @@
     },
     {
       "ticker": "0027.HK",
-      "name": "00027",
+      "name": "銀河娛樂",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -814,7 +814,7 @@
     },
     {
       "ticker": "0066.HK",
-      "name": "00066",
+      "name": "港鐵公司",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -1063,7 +1063,7 @@
           "tf": "5 分鐘",
           "price": 6.07,
           "channel": "中多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -1198,7 +1198,7 @@
           "tf": "5 分鐘",
           "price": 2.72,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -1475,7 +1475,7 @@
           "tf": "4 小時",
           "price": 0.09,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -1570,7 +1570,7 @@
     },
     {
       "ticker": "0175.HK",
-      "name": "00175",
+      "name": "吉利汽車",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -1603,7 +1603,7 @@
           "tf": "5 分鐘",
           "price": 11.67,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -1630,7 +1630,7 @@
           "tf": "5 分鐘",
           "price": 1.27,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -1792,7 +1792,7 @@
           "tf": "5 分鐘",
           "price": 1.09,
           "channel": "中多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -1975,7 +1975,7 @@
     },
     {
       "ticker": "0267.HK",
-      "name": "00267",
+      "name": "中信股份",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -2110,7 +2110,7 @@
     },
     {
       "ticker": "0285.HK",
-      "name": "00285",
+      "name": "比亞迪電子",
       "timeframes": [
         {
           "tf": "5 分鐘",
