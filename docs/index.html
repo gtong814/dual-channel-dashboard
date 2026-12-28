@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>雙通道多週期結構總覽儀表板</title>
+  <title>雙通道多週期結構總覽（每列一隻股票）</title>
   <style>
     :root {
       --bg: #0f1419;
@@ -30,7 +30,7 @@
     }
 
     .wrap {
-      max-width: 1320px;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
@@ -44,7 +44,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
@@ -82,75 +82,68 @@
 
     .error-box {
       display: none;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding: 12px 14px;
       border-radius: 8px;
       background: rgba(239, 83, 80, 0.14);
       border: 1px solid rgba(239, 83, 80, 0.45);
       color: #ffcdd2;
       font-size: 13px;
-      line-height: 1.5;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
     }
 
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--row-border);
+    .table-wrap {
+      overflow-x: auto;
     }
-
-    .stock-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .stock-code {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 340px;
+      min-width: 1020px;
     }
 
     th, td {
-      padding: 8px 6px;
+      padding: 11px 10px;
       border-bottom: 1px solid var(--row-border);
       text-align: left;
       font-size: 13px;
       white-space: nowrap;
+      vertical-align: middle;
     }
 
     th {
       color: var(--muted);
       font-weight: 600;
-      font-size: 12px;
+      background: #1b242d;
+      position: sticky;
+      top: 0;
     }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .stock-main { font-weight: 700; font-size: 14px; }
+    .stock-sub { color: var(--muted); font-size: 12px; margin-left: 6px; }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.25;
+    }
+
+    .sub-muted { color: var(--muted); font-size: 11px; }
 
     .badge {
       display: inline-block;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -167,37 +160,59 @@
     .rs-neg { color: #ef5350; font-weight: 600; }
     .ch-bull { color: #81c784; font-weight: 600; }
     .ch-bear { color: #ef9a9a; }
-
-    @media (max-width: 460px) {
-      .grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
       <div>
-        <h1>雙通道多週期結構總覽儀表板</h1>
+        <h1>雙通道多週期結構總覽（每列一隻股票）</h1>
         <div class="meta" id="meta">正在讀取 data.json...</div>
       </div>
       <div class="controls">
         <input id="searchInput" type="search" placeholder="搜尋代號或名稱..." />
         <select id="signalFilter" aria-label="篩選訊號">
           <option value="ALL">全部訊號</option>
-          <option value="ACTIVE">僅顯示買／衍浪／企穩</option>
+          <option value="ACTIVE">任一週期有 買／衍浪／企穩</option>
           <option value="買">買</option>
           <option value="衍浪">衍浪</option>
           <option value="企穩">企穩</option>
           <option value="過熱">過熱</option>
           <option value="觀望">觀望</option>
         </select>
+        <select id="sortSelect" aria-label="排序">
+          <option value="DEFAULT">預設順序</option>
+          <option value="SIGNAL">訊號優先（買/衍浪/企穩）</option>
+          <option value="RS_1D">日線 RS 由高到低</option>
+        </select>
         <button class="btn" id="refreshBtn" type="button">重新整理</button>
       </div>
     </div>
 
     <div class="error-box" id="errorBox"></div>
-    <div class="grid" id="grid">
-      <div class="card" style="color:#9fb3c8;">載入中...</div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>股票</th>
+              <th>現價（日線）</th>
+              <th>5 分鐘（通道 / RS / 量能）</th>
+              <th>5m 訊號</th>
+              <th>4 小時（通道 / RS / 量能）</th>
+              <th>4h 訊號</th>
+              <th>日線（通道 / RS / 量能）</th>
+              <th>1D 訊號</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr>
+              <td colspan="8" style="color:#9fb3c8;">載入中...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -210,12 +225,14 @@
       "觀望": "sig-wait"
     };
     const activeSignals = new Set(["買", "衍浪", "企穩"]);
+    const signalRank = { "買": 1, "衍浪": 2, "企穩": 3, "過熱": 4, "觀望": 5 };
 
     const metaEl = document.getElementById("meta");
     const errorBox = document.getElementById("errorBox");
-    const gridEl = document.getElementById("grid");
+    const rowsEl = document.getElementById("rows");
     const searchInput = document.getElementById("searchInput");
     const signalFilter = document.getElementById("signalFilter");
+    const sortSelect = document.getElementById("sortSelect");
     const refreshBtn = document.getElementById("refreshBtn");
 
     let dashboardData = null;
@@ -258,13 +275,33 @@
       return `${parts} HKT`;
     }
 
-    function matchFilter(frames, mode) {
-      if (mode === "ALL") return true;
-      if (mode === "ACTIVE") return frames.some((f) => activeSignals.has(f.signal));
-      return frames.some((f) => f.signal === mode);
+    function pickTf(frames, label) {
+      return (frames || []).find((f) => f.tf === label) || {
+        tf: label, price: "-", channel: "-", rs: 0, volume: "-", signal: "觀望"
+      };
     }
 
-    function renderGrid() {
+    function renderTfSummary(f) {
+      const ch = String(f.channel || "-");
+      const chClass = ch.includes("多") ? "ch-bull" : (ch.includes("空") ? "ch-bear" : "");
+      const rsNum = Number(f.rs);
+      const rsClass = Number.isFinite(rsNum) ? (rsNum >= 0 ? "rs-pos" : "rs-neg") : "";
+      const rsText = Number.isFinite(rsNum) ? rsNum.toFixed(2) : "-";
+      return `
+        <div class="cell-stack">
+          <span class="${chClass}">${escapeHtml(ch)}</span>
+          <span class="sub-muted">RS <span class="${rsClass}">${escapeHtml(rsText)}</span> · ${escapeHtml(f.volume || "-")}</span>
+        </div>
+      `;
+    }
+
+    function renderBadge(sig) {
+      const s = String(sig || "觀望");
+      const cls = badgeClass[s] || "sig-wait";
+      return `<span class="badge ${cls}">${escapeHtml(s)}</span>`;
+    }
+
+    function renderRows() {
       if (!dashboardData) return;
 
       const rawItems = Array.isArray(dashboardData.items) && dashboardData.items.length > 0
@@ -277,67 +314,59 @@
 
       const q = searchInput.value.trim().toLowerCase();
       const mode = signalFilter.value;
+      const sortMode = sortSelect.value;
 
-      const filtered = rawItems.filter((item) => {
-        const hay = `${item.ticker || ""} ${item.name || ""}`.toLowerCase();
-        if (q && !hay.includes(q)) return false;
-        const frames = Array.isArray(item.timeframes) ? item.timeframes : [];
-        return matchFilter(frames, mode);
-      });
+      let list = rawItems
+        .map((item) => {
+          const frames = Array.isArray(item.timeframes) ? item.timeframes : [];
+          return {
+            item,
+            f5m: pickTf(frames, "5 分鐘"),
+            f4h: pickTf(frames, "4 小時"),
+            f1d: pickTf(frames, "日線")
+          };
+        })
+        .filter(({ item, f5m, f4h, f1d }) => {
+          const hay = `${item.ticker || ""} ${item.name || ""}`.toLowerCase();
+          if (q && !hay.includes(q)) return false;
+          const sigs = [f5m.signal, f4h.signal, f1d.signal];
+          if (mode === "ALL") return true;
+          if (mode === "ACTIVE") return sigs.some((s) => activeSignals.has(s));
+          return sigs.includes(mode);
+        });
 
-      metaEl.textContent = `最後更新：${formatHKT(dashboardData.updated_at)}｜顯示 ${filtered.length} / ${rawItems.length} 檔`;
+      if (sortMode === "SIGNAL") {
+        list.sort((a, b) => {
+          const ra = Math.min(signalRank[a.f1d.signal] ?? 9, signalRank[a.f4h.signal] ?? 9, signalRank[a.f5m.signal] ?? 9);
+          const rb = Math.min(signalRank[b.f1d.signal] ?? 9, signalRank[b.f4h.signal] ?? 9, signalRank[b.f5m.signal] ?? 9);
+          return ra - rb;
+        });
+      } else if (sortMode === "RS_1D") {
+        list.sort((a, b) => (Number(b.f1d.rs) || -999) - (Number(a.f1d.rs) || -999));
+      }
 
-      if (filtered.length === 0) {
-        gridEl.innerHTML = `<div class="card" style="color:#9fb3c8;">沒有符合篩選條件的股票</div>`;
+      metaEl.textContent = `最後更新：${formatHKT(dashboardData.updated_at)}｜顯示 ${list.length} / ${rawItems.length} 檔`;
+
+      if (list.length === 0) {
+        rowsEl.innerHTML = `<tr><td colspan="8" style="color:#9fb3c8;">沒有符合篩選條件的股票</td></tr>`;
         return;
       }
 
-      gridEl.innerHTML = filtered.map((item) => {
-        const frames = Array.isArray(item.timeframes) ? item.timeframes : [];
-        const rowsHtml = frames.map((f) => {
-          const rsNum = Number(f.rs);
-          const rsClass = Number.isFinite(rsNum) ? (rsNum >= 0 ? "rs-pos" : "rs-neg") : "";
-          const ch = String(f.channel || "-");
-          const chClass = ch.includes("多") ? "ch-bull" : (ch.includes("空") ? "ch-bear" : "");
-          const sig = String(f.signal || "觀望");
-          const cls = badgeClass[sig] || "sig-wait";
-
-          return `
-            <tr>
-              <td><strong>${escapeHtml(f.tf || "-")}</strong></td>
-              <td>${escapeHtml(f.price ?? "-")}</td>
-              <td class="${chClass}">${escapeHtml(ch)}</td>
-              <td class="${rsClass}">${escapeHtml(f.rs ?? "-")}</td>
-              <td>${escapeHtml(f.volume || "-")}</td>
-              <td><span class="badge ${cls}">${escapeHtml(sig)}</span></td>
-            </tr>
-          `;
-        }).join("");
-
-        return `
-          <section class="card">
-            <div class="card-head">
-              <div class="stock-title">${escapeHtml(item.name || item.ticker)}</div>
-              <div class="stock-code">${escapeHtml(item.ticker || "")}</div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>週期</th>
-                    <th>現價</th>
-                    <th>通道</th>
-                    <th>動能 RS</th>
-                    <th>量能</th>
-                    <th>訊號</th>
-                  </tr>
-                </thead>
-                <tbody>${rowsHtml || `<tr><td colspan="6" style="color:#9fb3c8;">無資料</td></tr>`}</tbody>
-              </table>
-            </div>
-          </section>
-        `;
-      }).join("");
+      rowsEl.innerHTML = list.map(({ item, f5m, f4h, f1d }) => `
+        <tr>
+          <td>
+            <span class="stock-main">${escapeHtml(item.name || item.ticker)}</span>
+            <span class="stock-sub">${escapeHtml(item.ticker || "")}</span>
+          </td>
+          <td><strong>${escapeHtml(f1d.price ?? "-")}</strong></td>
+          <td>${renderTfSummary(f5m)}</td>
+          <td>${renderBadge(f5m.signal)}</td>
+          <td>${renderTfSummary(f4h)}</td>
+          <td>${renderBadge(f4h.signal)}</td>
+          <td>${renderTfSummary(f1d)}</td>
+          <td>${renderBadge(f1d.signal)}</td>
+        </tr>
+      `).join("");
     }
 
     async function loadDashboard() {
@@ -348,16 +377,17 @@
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         dashboardData = await res.json();
-        renderGrid();
+        renderRows();
       } catch (err) {
         metaEl.textContent = "載入失敗";
-        gridEl.innerHTML = `<div class="card" style="color:#9fb3c8;">尚無可顯示資料</div>`;
+        rowsEl.innerHTML = `<tr><td colspan="8" style="color:#9fb3c8;">尚無可顯示資料</td></tr>`;
         showError(`讀取 data.json 失敗：${err.message}`);
       }
     }
 
-    searchInput.addEventListener("input", renderGrid);
-    signalFilter.addEventListener("change", renderGrid);
+    searchInput.addEventListener("input", renderRows);
+    signalFilter.addEventListener("change", renderRows);
+    sortSelect.addEventListener("change", renderRows);
     refreshBtn.addEventListener("click", loadDashboard);
     loadDashboard();
   </script>
