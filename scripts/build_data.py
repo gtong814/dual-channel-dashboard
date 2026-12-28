@@ -26,6 +26,8 @@ META_KEYS = {
     "as_of_constituents",
     "updated_at",
     "updated_at_hkt",
+    "flows_loaded",
+    "summary",
     "total_weight_pct",
     "count",
     "source",
@@ -34,6 +36,9 @@ META_KEYS = {
     "stock_names_5digit",
     "sector_map",
     "constituents",
+    "rows",
+    "stocks",
+    "watchlist",
     "items",
 }
 
@@ -102,6 +107,9 @@ def load_json_watchlist(
         print(f"[WARN] 讀取 {path} 失敗: {e}")
         return items, names, sectors
 
+    if isinstance(raw, dict) and isinstance(raw.get("data"), dict):
+        raw = raw["data"]
+
     if isinstance(raw, dict):
         for k, v in (raw.get("stock_names_5digit") or {}).items():
             c5 = normalize_code5(code_5=str(k))
@@ -118,7 +126,12 @@ def load_json_watchlist(
             if c5 and v:
                 sectors[c5] = str(v).strip()
 
-        constituents = raw.get("constituents")
+        constituents = (
+            raw.get("constituents")
+            or raw.get("rows")
+            or raw.get("stocks")
+            or raw.get("watchlist")
+        )
         if isinstance(constituents, list):
             for c in constituents:
                 if not isinstance(c, dict):
@@ -215,7 +228,6 @@ def build_watchlist() -> list[dict]:
     merged_names = {**robotics_names, **biotech_names, **name_overrides}
     merged_sectors = {**robotics_sectors, **biotech_sectors, **sector_overrides}
 
-    # 兩個板塊各自去重，再依序合併
     seen_by_board: dict[str, set[str]] = {"robotics": set(), "biotech": set()}
     watchlist: list[dict] = []
 
@@ -237,6 +249,7 @@ def build_watchlist() -> list[dict]:
     if MAX_STOCKS > 0:
         watchlist = watchlist[:MAX_STOCKS]
 
+    print(f"[INFO] 載入完成：機器人 {len(seen_by_board['robotics'])} 檔，醫藥科技 {len(seen_by_board['biotech'])} 檔")
     return watchlist
 
 
@@ -386,9 +399,9 @@ def main():
     biotech_items = [x for x in items if x.get("board") == "biotech"]
 
     first = items[0] if items else {
-        "ticker": "09880.HK",
+        "ticker": "9880.HK",
         "name": "優必選",
-        "sector": "機器人",
+        "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
         "timeframes": [],
