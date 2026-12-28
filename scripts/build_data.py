@@ -1,11 +1,19 @@
 import json
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import yfinance as yf
 
-TICKER = "9880.HK"  # 可改為你的標的，例如 2330.TW / AAPL
-TZ = "Asia/Hong_Kong"
+TZ = ZoneInfo("Asia/Hong_Kong")
+
+WATCHLIST = [
+    {"symbol": "9880.HK", "name": "優必選"},
+    {"symbol": "2692.HK", "name": "兆威機電"},
+    {"symbol": "1177.HK", "name": "中國生物製藥"},
+    {"symbol": "0697.HK", "name": "首程控股"},
+    {"symbol": "1093.HK", "name": "石藥集團"},
+]
 
 
 def fetch_ohlcv(ticker: str, period: str, interval: str) -> pd.DataFrame:
@@ -17,18 +25,19 @@ def fetch_ohlcv(ticker: str, period: str, interval: str) -> pd.DataFrame:
         auto_adjust=True,
         multi_level_index=False,
     )
-    if df.empty:
-        return df
-    # 相容舊版或仍回傳 MultiIndex 的情況
+    if df is None or df.empty:
+        return pd.DataFrame()
+
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
-    # 統一欄位格式，避免大小寫或空白差異
+
     df.columns = [str(c).strip().capitalize() for c in df.columns]
-    # 轉換至目標時區
+
     if df.index.tz is None:
         df.index = df.index.tz_localize("UTC").tz_convert(TZ)
     else:
         df.index = df.index.tz_convert(TZ)
+
     return df.dropna()
 
 
@@ -124,10 +133,11 @@ def calc_tf(df: pd.DataFrame) -> dict:
     }
 
 
-def main():
-    df_5m = fetch_ohlcv(TICKER, "5d", "5m")
-    df_1h = fetch_ohlcv(TICKER, "60d", "60m")
-    df_1d = fetch_ohlcv(TICKER, "2y", "1d")
+def build_item(item: dict) -> dict:
+    ticker = item["symbol"]
+    df_5m = fetch_ohlcv(ticker, "5d", "5m")
+    df_1h = fetch_ohlcv(ticker, "60d", "60m")
+    df_1d = fetch_ohlcv(ticker, "2y", "1d")
 
     if not df_1h.empty:
         df_4h = (
@@ -144,16 +154,33 @@ def main():
             .dropna()
         )
     else:
-        df_4h = df_1h
+        df_4h = pd.DataFrame()
 
-    payload = {
-        "ticker": TICKER,
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    return {
+        "ticker": ticker,
+        "name": item["name"],
         "timeframes": [
             {"tf": "5 分鐘", **calc_tf(df_5m)},
             {"tf": "4 小時", **calc_tf(df_4h)},
             {"tf": "日線", **calc_tf(df_1d)},
         ],
+    }
+
+
+def main():
+    now_hkt = datetime.now(TZ).strftime("%Y-%m-%d %H:%M HKT")
+    items = [build_item(item) for item in WATCHLIST]
+
+    # 保留最外層相容欄位（預設為第一檔 9880.HK），並附上 items 多檔清單
+    first = items[0] if items else {"ticker": "9880.HK", "name": "優必選", "timeframes": []}
+
+    payload = {
+        "ticker": first["ticker"],
+        "name": first["name"],
+        "timezone": "Asia/Hong_Kong",
+        "updated_at": now_hkt,
+        "timeframes": first["timeframes"],
+        "items": items,
     }
 
     with open("docs/data.json", "w", encoding="utf-8") as f:
