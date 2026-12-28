@@ -2,29 +2,30 @@
   "ticker": "9880.HK",
   "name": "優必選",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-28 15:16 HKT",
+  "updated_at": "2026-12-28 16:00 HKT",
+  "count": 63,
   "timeframes": [
     {
       "tf": "5 分鐘",
-      "price": 73.1,
+      "price": 72.25,
       "channel": "偏空",
-      "rs": -0.0,
+      "rs": -0.06,
       "volume": "縮量",
       "signal": "觀望"
     },
     {
       "tf": "4 小時",
-      "price": 73.1,
+      "price": 72.25,
       "channel": "雙多",
-      "rs": -0.08,
-      "volume": "縮量",
+      "rs": -0.19,
+      "volume": "放量",
       "signal": "觀望"
     },
     {
       "tf": "日線",
-      "price": 73.1,
+      "price": 72.25,
       "channel": "短多",
-      "rs": 0.67,
+      "rs": 0.55,
       "volume": "縮量",
       "signal": "觀望"
     }
@@ -36,25 +37,25 @@
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 73.1,
+          "price": 72.25,
           "channel": "偏空",
-          "rs": -0.0,
+          "rs": -0.06,
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 73.1,
+          "price": 72.25,
           "channel": "雙多",
-          "rs": -0.08,
-          "volume": "縮量",
+          "rs": -0.19,
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 73.1,
+          "price": 72.25,
           "channel": "短多",
-          "rs": 0.67,
+          "rs": 0.55,
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -66,25 +67,25 @@
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 36.6,
+          "price": 35.38,
           "channel": "偏空",
-          "rs": -0.13,
+          "rs": -0.28,
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 36.6,
+          "price": 35.38,
           "channel": "雙多",
-          "rs": 0.18,
+          "rs": -0.14,
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 36.6,
+          "price": 35.38,
           "channel": "短多",
-          "rs": 1.15,
+          "rs": 0.8,
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -96,25 +97,25 @@
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 6.11,
+          "price": 6.07,
           "channel": "偏空",
-          "rs": 0.01,
-          "volume": "縮量",
+          "rs": -0.05,
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 6.11,
+          "price": 6.07,
           "channel": "雙多",
-          "rs": -0.05,
+          "rs": -0.12,
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 6.11,
+          "price": 6.07,
           "channel": "雙多",
-          "rs": 0.02,
+          "rs": -0.05,
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -126,25 +127,25 @@
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 1.34,
-          "channel": "短多",
-          "rs": -0.0,
-          "volume": "縮量",
+          "price": 1.33,
+          "channel": "偏空",
+          "rs": -0.03,
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 1.34,
+          "price": 1.33,
           "channel": "雙多",
-          "rs": -0.21,
+          "rs": -0.24,
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 1.34,
+          "price": 1.33,
           "channel": "短多",
-          "rs": 0.2,
+          "rs": 0.16,
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -156,26 +157,1766 @@
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 7.95,
+          "price": 7.91,
           "channel": "偏空",
+          "rs": -0.04,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 7.91,
+          "channel": "偏空",
+          "rs": -0.45,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 7.91,
+          "channel": "偏空",
+          "rs": -0.58,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2672.HK",
+      "name": "02672",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 14.73,
+          "channel": "偏空",
+          "rs": -0.43,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 14.73,
+          "channel": "偏空",
+          "rs": -0.31,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 14.73,
+          "channel": "偏空",
+          "rs": -0.58,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2591.HK",
+      "name": "02591",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 2.76,
+          "channel": "偏空",
+          "rs": -0.29,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 2.76,
+          "channel": "偏空",
+          "rs": -1.41,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 2.76,
+          "channel": "偏空",
+          "rs": -1.67,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2465.HK",
+      "name": "02465",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 5.91,
+          "channel": "偏空",
+          "rs": -0.18,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 5.91,
+          "channel": "短多",
+          "rs": 0.09,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 5.91,
+          "channel": "偏空",
+          "rs": 0.11,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0763.HK",
+      "name": "00763",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 19.06,
+          "channel": "偏空",
+          "rs": -0.02,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 19.06,
+          "channel": "短多",
+          "rs": -0.17,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 19.06,
+          "channel": "短多",
+          "rs": 0.04,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1966.HK",
+      "name": "01966",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.01,
+          "channel": "短多",
+          "rs": 0.88,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.01,
+          "channel": "偏空",
+          "rs": -0.11,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.01,
+          "channel": "偏空",
+          "rs": -1.48,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "3033.HK",
+      "name": "03033",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 3.41,
+          "channel": "偏空",
+          "rs": -0.04,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 3.41,
+          "channel": "偏空",
+          "rs": -0.26,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 3.41,
+          "channel": "偏空",
+          "rs": -0.21,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1675.HK",
+      "name": "01675",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 3.09,
+          "channel": "偏空",
+          "rs": -0.31,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 3.09,
+          "channel": "短多",
+          "rs": 1.18,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 3.09,
+          "channel": "短多",
+          "rs": 1.35,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2828.HK",
+      "name": "02828",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 78.22,
+          "channel": "偏空",
+          "rs": -0.02,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 78.22,
+          "channel": "短多",
+          "rs": 0.04,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 78.22,
+          "channel": "偏空",
+          "rs": 0.04,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "3067.HK",
+      "name": "03067",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 7.3,
+          "channel": "偏空",
+          "rs": -0.05,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 7.3,
+          "channel": "偏空",
+          "rs": -0.26,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 7.3,
+          "channel": "偏空",
+          "rs": -0.19,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0751.HK",
+      "name": "00751",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 3.41,
+          "channel": "中多",
+          "rs": -0.03,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 3.41,
+          "channel": "短多",
+          "rs": 1.07,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 3.41,
+          "channel": "短多",
+          "rs": 1.15,
+          "volume": "放量",
+          "signal": "買"
+        }
+      ]
+    },
+    {
+      "ticker": "3317.HK",
+      "name": "03317",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 43.1,
+          "channel": "偏空",
+          "rs": -0.19,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 43.1,
+          "channel": "短多",
+          "rs": -1.53,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 43.1,
+          "channel": "偏空",
+          "rs": -1.51,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2443.HK",
+      "name": "02443",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.76,
+          "channel": "偏空",
+          "rs": -0.35,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.76,
+          "channel": "偏空",
+          "rs": -1.09,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.76,
+          "channel": "偏空",
+          "rs": -1.37,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2315.HK",
+      "name": "02315",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 47.04,
+          "channel": "偏空",
+          "rs": -0.03,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 47.04,
+          "channel": "短多",
+          "rs": 0.28,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 47.04,
+          "channel": "短多",
+          "rs": 1.55,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2643.HK",
+      "name": "02643",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 8.1,
+          "channel": "偏空",
+          "rs": -0.11,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 8.1,
+          "channel": "短多",
+          "rs": 0.17,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 8.1,
+          "channel": "偏空",
+          "rs": 0.28,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0579.HK",
+      "name": "00579",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 1.79,
+          "channel": "偏空",
+          "rs": -0.03,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 1.79,
+          "channel": "雙多",
+          "rs": 0.63,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 1.79,
+          "channel": "短多",
+          "rs": 1.12,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2169.HK",
+      "name": "02169",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.47,
+          "channel": "短多",
+          "rs": 0.42,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.47,
+          "channel": "偏空",
+          "rs": -0.13,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.47,
+          "channel": "偏空",
+          "rs": -0.21,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0124.HK",
+      "name": "00124",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.28,
+          "channel": "中多",
+          "rs": -0.16,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.28,
+          "channel": "雙多",
+          "rs": 1.47,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.28,
+          "channel": "雙多",
+          "rs": 1.91,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0302.HK",
+      "name": "00302",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.14,
+          "channel": "雙多",
+          "rs": -0.05,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.14,
+          "channel": "短多",
+          "rs": 1.4,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.14,
+          "channel": "偏空",
+          "rs": 1.83,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2453.HK",
+      "name": "02453",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.57,
+          "channel": "雙多",
+          "rs": 0.34,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.57,
+          "channel": "偏空",
+          "rs": 0.51,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.57,
+          "channel": "偏空",
+          "rs": 0.66,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2473.HK",
+      "name": "02473",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.16,
+          "channel": "偏空",
+          "rs": -0.13,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.16,
+          "channel": "偏空",
+          "rs": -1.96,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.16,
+          "channel": "偏空",
+          "rs": -2.68,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0917.HK",
+      "name": "00917",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 4.38,
+          "channel": "偏空",
+          "rs": -0.04,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 4.38,
+          "channel": "短多",
+          "rs": 0.13,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 4.38,
+          "channel": "短多",
+          "rs": 0.25,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2048.HK",
+      "name": "02048",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.03,
+          "channel": "短多",
+          "rs": 0.09,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.03,
+          "channel": "偏空",
+          "rs": -1.82,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.03,
+          "channel": "短多",
+          "rs": -0.94,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "3110.HK",
+      "name": "03110",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 29.7,
+          "channel": "中多",
+          "rs": -0.0,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 29.7,
+          "channel": "短多",
+          "rs": 0.21,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 29.7,
+          "channel": "短多",
+          "rs": 0.23,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2691.HK",
+      "name": "02691",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 4.7,
+          "channel": "偏空",
+          "rs": -0.06,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 4.7,
+          "channel": "偏空",
+          "rs": -0.12,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 4.7,
+          "channel": "偏空",
+          "rs": -0.47,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0405.HK",
+      "name": "00405",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.5,
+          "channel": "偏空",
+          "rs": -0.02,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.5,
+          "channel": "偏空",
+          "rs": -0.68,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.5,
+          "channel": "偏空",
+          "rs": -1.11,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0558.HK",
+      "name": "00558",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.85,
+          "channel": "中多",
+          "rs": -0.35,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.85,
+          "channel": "短多",
+          "rs": 1.21,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.85,
+          "channel": "偏空",
+          "rs": 0.72,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "3296.HK",
+      "name": "03296",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 46.36,
+          "channel": "短多",
+          "rs": -0.0,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 46.36,
+          "channel": "偏空",
+          "rs": -0.88,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 46.36,
+          "channel": "偏空",
+          "rs": -0.71,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1812.HK",
+      "name": "01812",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.33,
+          "channel": "偏空",
+          "rs": -0.6,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.33,
+          "channel": "偏空",
+          "rs": -0.13,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.33,
+          "channel": "偏空",
+          "rs": -0.12,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0400.HK",
+      "name": "00400",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 2.1,
+          "channel": "短多",
+          "rs": 0.13,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 2.1,
+          "channel": "偏空",
+          "rs": -1.34,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 2.1,
+          "channel": "偏空",
+          "rs": -1.72,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1773.HK",
+      "name": "01773",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.57,
+          "channel": "偏空",
+          "rs": -0.21,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.57,
+          "channel": "偏空",
+          "rs": -0.49,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.57,
+          "channel": "偏空",
+          "rs": -1.08,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0884.HK",
+      "name": "00884",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.01,
+          "channel": "偏空",
+          "rs": -0.57,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.01,
+          "channel": "偏空",
+          "rs": -2.75,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.01,
+          "channel": "偏空",
+          "rs": -3.03,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1238.HK",
+      "name": "01238",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.04,
+          "channel": "偏空",
+          "rs": -0.09,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.04,
+          "channel": "偏空",
+          "rs": -3.63,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.04,
+          "channel": "偏空",
+          "rs": -5.65,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2800.HK",
+      "name": "盈富基金",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 22.52,
+          "channel": "偏空",
+          "rs": -0.02,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 22.52,
+          "channel": "短多",
+          "rs": 0.05,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 22.52,
+          "channel": "偏空",
+          "rs": -0.02,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0861.HK",
+      "name": "00861",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 1.95,
+          "channel": "雙多",
+          "rs": 0.23,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 1.95,
+          "channel": "短多",
+          "rs": 0.94,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 1.95,
+          "channel": "短多",
+          "rs": 0.95,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2477.HK",
+      "name": "02477",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.09,
+          "channel": "中多",
           "rs": -0.01,
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 7.95,
+          "price": 0.09,
+          "channel": "短多",
+          "rs": 0.75,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.09,
           "channel": "偏空",
-          "rs": -0.4,
+          "rs": 0.45,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1709.HK",
+      "name": "01709",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.69,
+          "channel": "偏空",
+          "rs": -0.08,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.69,
+          "channel": "偏空",
+          "rs": -0.47,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.69,
+          "channel": "偏空",
+          "rs": -0.24,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "3169.HK",
+      "name": "03169",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 6.7,
+          "channel": "偏空",
+          "rs": -0.14,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 6.7,
+          "channel": "短多",
+          "rs": -0.03,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 6.7,
+          "channel": "短多",
+          "rs": 0.04,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2718.HK",
+      "name": "02718",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 19.34,
+          "channel": "偏空",
+          "rs": -0.12,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 19.34,
+          "channel": "短多",
+          "rs": 0.24,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 19.34,
+          "channel": "偏空",
+          "rs": -0.65,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1196.HK",
+      "name": "01196",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.14,
+          "channel": "偏空",
+          "rs": -0.22,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.14,
+          "channel": "偏空",
+          "rs": -0.56,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.14,
+          "channel": "偏空",
+          "rs": -1.17,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2723.HK",
+      "name": "02723",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 40.34,
+          "channel": "偏空",
+          "rs": -1.54,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 40.34,
+          "channel": "短多",
+          "rs": 1.08,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 40.34,
+          "channel": "短多",
+          "rs": 3.6,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "3069.HK",
+      "name": "03069",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 14.59,
+          "channel": "偏空",
+          "rs": -0.05,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 14.59,
+          "channel": "短多",
+          "rs": -0.22,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 14.59,
+          "channel": "短多",
+          "rs": -0.14,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2590.HK",
+      "name": "02590",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 5.98,
+          "channel": "偏空",
+          "rs": -0.07,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 5.98,
+          "channel": "短多",
+          "rs": -0.09,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 5.98,
+          "channel": "短多",
+          "rs": 0.04,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1053.HK",
+      "name": "01053",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.63,
+          "channel": "偏空",
+          "rs": -0.19,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.63,
+          "channel": "偏空",
+          "rs": -0.74,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.63,
+          "channel": "偏空",
+          "rs": -0.89,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0358.HK",
+      "name": "00358",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 19.44,
+          "channel": "偏空",
+          "rs": -0.03,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 19.44,
+          "channel": "偏空",
+          "rs": 0.01,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 19.44,
+          "channel": "偏空",
+          "rs": -0.14,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0081.HK",
+      "name": "00081",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 2.47,
+          "channel": "偏空",
+          "rs": -0.09,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 2.47,
+          "channel": "偏空",
+          "rs": -0.36,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 2.47,
+          "channel": "偏空",
+          "rs": -0.5,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1385.HK",
+      "name": "01385",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 20.26,
+          "channel": "偏空",
+          "rs": -0.1,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 20.26,
+          "channel": "偏空",
+          "rs": -0.6,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 20.26,
+          "channel": "偏空",
+          "rs": -0.64,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1989.HK",
+      "name": "01989",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 39.94,
+          "channel": "偏空",
+          "rs": -0.11,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 39.94,
+          "channel": "偏空",
+          "rs": -0.97,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 39.94,
+          "channel": "偏空",
+          "rs": -1.42,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2522.HK",
+      "name": "02522",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 3.65,
+          "channel": "雙多",
+          "rs": 0.24,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 3.65,
+          "channel": "短多",
+          "rs": 1.09,
+          "volume": "放量",
+          "signal": "買"
+        },
+        {
+          "tf": "日線",
+          "price": 3.65,
+          "channel": "偏空",
+          "rs": 1.03,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2656.HK",
+      "name": "02656",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 1.99,
+          "channel": "偏空",
+          "rs": -0.16,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 1.99,
+          "channel": "偏空",
+          "rs": -1.05,
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 1.99,
+          "channel": "偏空",
+          "rs": -1.6,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2837.HK",
+      "name": "02837",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 4.31,
+          "channel": "偏空",
+          "rs": -0.08,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 4.31,
+          "channel": "偏空",
+          "rs": -0.24,
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 7.95,
+          "price": 4.31,
           "channel": "偏空",
-          "rs": -0.52,
+          "rs": -0.19,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2553.HK",
+      "name": "02553",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 17.43,
+          "channel": "中多",
+          "rs": -0.05,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 17.43,
+          "channel": "雙多",
+          "rs": 0.58,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 17.43,
+          "channel": "短多",
+          "rs": 1.12,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0563.HK",
+      "name": "00563",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.23,
+          "channel": "短多",
+          "rs": 0.01,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.23,
+          "channel": "雙多",
+          "rs": -0.04,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.23,
+          "channel": "短多",
+          "rs": -0.15,
           "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1269.HK",
+      "name": "01269",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.08,
+          "channel": "短多",
+          "rs": 0.26,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.08,
+          "channel": "雙多",
+          "rs": 0.97,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.08,
+          "channel": "雙多",
+          "rs": 0.94,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1916.HK",
+      "name": "01916",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.48,
+          "channel": "偏空",
+          "rs": -0.2,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.48,
+          "channel": "偏空",
+          "rs": -1.88,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.48,
+          "channel": "偏空",
+          "rs": -1.95,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "3115.HK",
+      "name": "03115",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 81.22,
+          "channel": "中多",
+          "rs": -0.11,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 81.22,
+          "channel": "短多",
+          "rs": 0.06,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 81.22,
+          "channel": "偏空",
+          "rs": -0.01,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1688.HK",
+      "name": "01688",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 4.31,
+          "channel": "偏空",
+          "rs": -0.07,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 4.31,
+          "channel": "偏空",
+          "rs": -0.51,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 4.31,
+          "channel": "偏空",
+          "rs": -0.6,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2685.HK",
+      "name": "02685",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 1.53,
+          "channel": "偏空",
+          "rs": -0.15,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 1.53,
+          "channel": "偏空",
+          "rs": -0.98,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 1.53,
+          "channel": "偏空",
+          "rs": -1.41,
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2202.HK",
+      "name": "02202",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 1.52,
+          "channel": "偏空",
+          "rs": -0.08,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 1.52,
+          "channel": "偏空",
+          "rs": -1.73,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 1.52,
+          "channel": "偏空",
+          "rs": -1.82,
+          "volume": "放量",
           "signal": "觀望"
         }
       ]
