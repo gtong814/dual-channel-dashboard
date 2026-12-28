@@ -30,7 +30,7 @@
     }
 
     .wrap {
-      max-width: 1440px;
+      max-width: 1320px;
       margin: 0 auto;
     }
 
@@ -105,7 +105,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1020px;
+      min-width: 880px;
     }
 
     th, td {
@@ -156,8 +156,6 @@
     .sig-hot  { background: var(--gray); }
     .sig-wait { background: var(--slate); color: #cfd8dc; }
 
-    .rs-pos { color: #66bb6a; font-weight: 600; }
-    .rs-neg { color: #ef5350; font-weight: 600; }
     .ch-bull { color: #81c784; font-weight: 600; }
     .ch-bear { color: #ef9a9a; }
   </style>
@@ -183,7 +181,6 @@
         <select id="sortSelect" aria-label="排序">
           <option value="DEFAULT">預設順序</option>
           <option value="SIGNAL">訊號優先（買/衍浪/企穩）</option>
-          <option value="RS_1D">日線 RS 由高到低</option>
         </select>
         <button class="btn" id="refreshBtn" type="button">重新整理</button>
       </div>
@@ -198,11 +195,11 @@
             <tr>
               <th>股票</th>
               <th>現價（日線）</th>
-              <th>5 分鐘（通道 / RS / 量能）</th>
+              <th>5 分鐘（通道 / 量能）</th>
               <th>5m 訊號</th>
-              <th>4 小時（通道 / RS / 量能）</th>
+              <th>4 小時（通道 / 量能）</th>
               <th>4h 訊號</th>
-              <th>日線（通道 / RS / 量能）</th>
+              <th>日線（通道 / 量能）</th>
               <th>1D 訊號</th>
             </tr>
           </thead>
@@ -277,20 +274,17 @@
 
     function pickTf(frames, label) {
       return (frames || []).find((f) => f.tf === label) || {
-        tf: label, price: "-", channel: "-", rs: 0, volume: "-", signal: "觀望"
+        tf: label, price: "-", channel: "-", volume: "-", signal: "觀望"
       };
     }
 
     function renderTfSummary(f) {
       const ch = String(f.channel || "-");
       const chClass = ch.includes("多") ? "ch-bull" : (ch.includes("空") ? "ch-bear" : "");
-      const rsNum = Number(f.rs);
-      const rsClass = Number.isFinite(rsNum) ? (rsNum >= 0 ? "rs-pos" : "rs-neg") : "";
-      const rsText = Number.isFinite(rsNum) ? rsNum.toFixed(2) : "-";
       return `
         <div class="cell-stack">
           <span class="${chClass}">${escapeHtml(ch)}</span>
-          <span class="sub-muted">RS <span class="${rsClass}">${escapeHtml(rsText)}</span> · ${escapeHtml(f.volume || "-")}</span>
+          <span class="sub-muted">量能：${escapeHtml(f.volume || "-")}</span>
         </div>
       `;
     }
@@ -341,8 +335,6 @@
           const rb = Math.min(signalRank[b.f1d.signal] ?? 9, signalRank[b.f4h.signal] ?? 9, signalRank[b.f5m.signal] ?? 9);
           return ra - rb;
         });
-      } else if (sortMode === "RS_1D") {
-        list.sort((a, b) => (Number(b.f1d.rs) || -999) - (Number(a.f1d.rs) || -999));
       }
 
       metaEl.textContent = `最後更新：${formatHKT(dashboardData.updated_at)}｜顯示 ${list.length} / ${rawItems.length} 檔`;
