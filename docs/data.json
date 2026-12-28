@@ -2,7 +2,7 @@
   "ticker": "9880.HK",
   "name": "優必選",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-28 20:07 HKT",
+  "updated_at": "2026-12-28 20:11 HKT",
   "source": "gtong814/hk-ccass-dashboard/data/*_ccass.csv",
   "count": 80,
   "timeframes": [
@@ -10,7 +10,7 @@
       "tf": "5 分鐘",
       "price": 72.45,
       "channel": "偏空",
-      "volume": "縮量",
+      "volume": "一般",
       "signal": "觀望"
     },
     {
@@ -37,7 +37,7 @@
           "tf": "5 分鐘",
           "price": 72.45,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -98,7 +98,7 @@
           "tf": "4 小時",
           "price": 6.08,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -361,7 +361,7 @@
           "tf": "5 分鐘",
           "price": 4.95,
           "channel": "中多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -442,7 +442,7 @@
           "tf": "5 分鐘",
           "price": 21.6,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -469,7 +469,7 @@
           "tf": "5 分鐘",
           "price": 14.94,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -1063,7 +1063,7 @@
           "tf": "5 分鐘",
           "price": 6.07,
           "channel": "中多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -1198,7 +1198,7 @@
           "tf": "5 分鐘",
           "price": 2.72,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -1475,7 +1475,7 @@
           "tf": "4 小時",
           "price": 0.09,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -1603,7 +1603,7 @@
           "tf": "5 分鐘",
           "price": 11.67,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -1630,7 +1630,7 @@
           "tf": "5 分鐘",
           "price": 1.27,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -1792,7 +1792,7 @@
           "tf": "5 分鐘",
           "price": 1.09,
           "channel": "中多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
