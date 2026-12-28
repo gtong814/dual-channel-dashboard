@@ -1,109 +1,56 @@
 {
-  "ticker": "9880.HK",
-  "name": "優必選",
+  "ticker": "6160.HK",
+  "name": "百濟神州",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-28 20:11 HKT",
-  "source": "gtong814/hk-ccass-dashboard/data/*_ccass.csv",
-  "count": 80,
+  "updated_at": "2026-12-28 20:31 HKT",
+  "source": "data/hsbio.json + data/robotics_dashboard.json",
+  "count": 32,
   "timeframes": [
     {
       "tf": "5 分鐘",
-      "price": 72.45,
+      "price": 267.4,
       "channel": "偏空",
       "volume": "一般",
       "signal": "觀望"
     },
     {
       "tf": "4 小時",
-      "price": 72.45,
+      "price": 267.4,
       "channel": "雙多",
-      "volume": "縮量",
+      "volume": "放量",
       "signal": "觀望"
     },
     {
       "tf": "日線",
-      "price": 72.45,
-      "channel": "短多",
+      "price": 267.4,
+      "channel": "雙多",
       "volume": "縮量",
       "signal": "觀望"
     }
   ],
   "items": [
     {
-      "ticker": "9880.HK",
-      "name": "優必選",
+      "ticker": "6160.HK",
+      "name": "百濟神州",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 72.45,
+          "price": 267.4,
           "channel": "偏空",
           "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 72.45,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 72.45,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "2692.HK",
-      "name": "兆威機電",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 35.3,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 35.3,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 35.3,
-          "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "1177.HK",
-      "name": "中國生物製藥",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 6.08,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 6.08,
+          "price": 267.4,
           "channel": "雙多",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 6.08,
+          "price": 267.4,
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
@@ -111,28 +58,85 @@
       ]
     },
     {
-      "ticker": "0697.HK",
-      "name": "首程控股",
+      "ticker": "2359.HK",
+      "name": "藥明康德",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 1.33,
+          "price": 198.0,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 1.33,
-          "channel": "雙多",
+          "price": 198.0,
+          "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 1.33,
-          "channel": "短多",
+          "price": 198.0,
+          "channel": "雙多",
           "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2269.HK",
+      "name": "藥明生物",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 50.8,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 50.8,
+          "channel": "短多",
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 50.8,
+          "channel": "雙多",
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1801.HK",
+      "name": "信達生物",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 80.85,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 80.85,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 80.85,
+          "channel": "偏空",
+          "volume": "放量",
           "signal": "觀望"
         }
       ]
@@ -140,6 +144,7 @@
     {
       "ticker": "1093.HK",
       "name": "石藥集團",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -165,134 +170,27 @@
       ]
     },
     {
-      "ticker": "2800.HK",
-      "name": "盈富基金",
+      "ticker": "1177.HK",
+      "name": "中國生物製藥",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 22.54,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 22.54,
-          "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 22.54,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0001.HK",
-      "name": "長和",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 63.75,
+          "price": 6.08,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 63.75,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 63.75,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0002.HK",
-      "name": "中電控股",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 76.7,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 76.7,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 76.7,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0003.HK",
-      "name": "香港中華煤氣",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 7.28,
-          "channel": "中多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 7.28,
-          "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 7.28,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0004.HK",
-      "name": "九龍倉集團",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 25.7,
-          "channel": "中多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 25.7,
+          "price": 6.08,
           "channel": "雙多",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 25.7,
+          "price": 6.08,
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
@@ -300,350 +198,307 @@
       ]
     },
     {
-      "ticker": "0005.HK",
-      "name": "匯豐控股",
+      "ticker": "3692.HK",
+      "name": "翰森製藥",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 123.0,
+          "price": 32.66,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 123.0,
+          "price": 32.66,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 123.0,
-          "channel": "偏空",
+          "price": 32.66,
+          "channel": "中多",
           "volume": "一般",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0006.HK",
-      "name": "電能實業",
+      "ticker": "1548.HK",
+      "name": "金斯瑞生物科技",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 64.45,
+          "price": 35.78,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 64.45,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 64.45,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0008.HK",
-      "name": "電訊盈科",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 4.95,
-          "channel": "中多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 4.95,
+          "price": 35.78,
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 4.95,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0010.HK",
-      "name": "恒隆集團",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 11.36,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 11.36,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 11.36,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0012.HK",
-      "name": "恒基地產",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 28.86,
-          "channel": "中多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 28.86,
+          "price": 35.78,
           "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "9926.HK",
+      "name": "康方生物",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 76.55,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 76.55,
+          "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 28.86,
-          "channel": "中多",
+          "price": 76.55,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "6990.HK",
+      "name": "科倫博泰生物",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 426.8,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 426.8,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 426.8,
+          "channel": "偏空",
           "volume": "一般",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0013.HK",
-      "name": "和黃醫藥",
+      "ticker": "1530.HK",
+      "name": "三生製藥",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 21.6,
+          "price": 12.94,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 21.6,
+          "price": 12.94,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 21.6,
-          "channel": "中多",
+          "price": 12.94,
+          "channel": "偏空",
           "volume": "一般",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0014.HK",
-      "name": "希慎興業",
+      "ticker": "2268.HK",
+      "name": "藥明合聯",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 14.94,
+          "price": 65.35,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 14.94,
-          "channel": "偏空",
-          "volume": "放量",
+          "price": 65.35,
+          "channel": "短多",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 14.94,
-          "channel": "偏空",
+          "price": 65.35,
+          "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0016.HK",
-      "name": "新鴻基地產",
+      "ticker": "9688.HK",
+      "name": "再鼎醫藥",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 106.6,
-          "channel": "中多",
-          "volume": "放量",
+          "price": 18.49,
+          "channel": "偏空",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 106.6,
+          "price": 18.49,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 106.6,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0017.HK",
-      "name": "新世界發展",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 3.39,
+          "price": 18.49,
           "channel": "雙多",
           "volume": "一般",
           "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 3.39,
-          "channel": "短多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 3.39,
-          "channel": "短多",
-          "volume": "放量",
-          "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0019.HK",
-      "name": "太古股份公司A",
+      "ticker": "6618.HK",
+      "name": "京東健康",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 105.4,
+          "price": 36.58,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 105.4,
+          "price": 36.58,
           "channel": "短多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 105.4,
-          "channel": "中多",
+          "price": 36.58,
+          "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0020.HK",
-      "name": "商湯-W",
+      "ticker": "2228.HK",
+      "name": "晶泰控股",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 0.93,
+          "price": 5.08,
           "channel": "偏空",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 0.93,
-          "channel": "偏空",
-          "volume": "縮量",
+          "price": 5.08,
+          "channel": "短多",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 0.93,
-          "channel": "偏空",
+          "price": 5.08,
+          "channel": "短多",
           "volume": "一般",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0023.HK",
-      "name": "東亞銀行",
+      "ticker": "3696.HK",
+      "name": "英矽智能",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 15.17,
+          "price": 25.56,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 15.17,
-          "channel": "短多",
-          "volume": "縮量",
+          "price": 25.56,
+          "channel": "偏空",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 15.17,
+          "price": 25.56,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0027.HK",
-      "name": "銀河娛樂",
+      "ticker": "9969.HK",
+      "name": "諾誠健華",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 30.76,
+          "price": 9.93,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 30.76,
+          "price": 9.93,
           "channel": "偏空",
           "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 30.76,
+          "price": 9.93,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -651,26 +506,27 @@
       ]
     },
     {
-      "ticker": "0035.HK",
-      "name": "遠東發展",
+      "ticker": "0867.HK",
+      "name": "康哲藥業",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 0.6,
-          "channel": "短多",
+          "price": 9.17,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 0.6,
-          "channel": "偏空",
-          "volume": "縮量",
+          "price": 9.17,
+          "channel": "短多",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 0.6,
+          "price": 9.17,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -678,116 +534,37 @@
       ]
     },
     {
-      "ticker": "0038.HK",
-      "name": "第一拖拉機股份",
+      "ticker": "1099.HK",
+      "name": "國藥控股",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 7.77,
+          "price": 17.64,
           "channel": "偏空",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 7.77,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 7.77,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0041.HK",
-      "name": "鷹君",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 14.25,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 14.25,
+          "price": 17.64,
           "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 14.25,
-          "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0042.HK",
-      "name": "東北電氣",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.17,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.17,
-          "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 0.17,
-          "channel": "短多",
+          "price": 17.64,
+          "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0045.HK",
-      "name": "00045",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 4.85,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 4.85,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 4.85,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0059.HK",
-      "name": "安捷利實業",
+      "ticker": "2252.HK",
+      "name": "微創機器人-B",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -805,7 +582,7 @@
         },
         {
           "tf": "日線",
-          "price": 0.01,
+          "price": 21.18,
           "channel": "偏空",
           "volume": "一般",
           "signal": "觀望"
@@ -813,8 +590,37 @@
       ]
     },
     {
-      "ticker": "0066.HK",
-      "name": "港鐵公司",
+      "ticker": "2096.HK",
+      "name": "先聲藥業",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 9.4,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 9.4,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 9.4,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "6855.HK",
+      "name": "亞盛醫藥",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -826,1021 +632,23 @@
         {
           "tf": "4 小時",
           "price": 31.16,
-          "channel": "短多",
-          "volume": "縮量",
+          "channel": "雙多",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
           "price": 31.16,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0068.HK",
-      "name": "利興發展",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 3.06,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 3.06,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 3.06,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0069.HK",
-      "name": "香格里拉（亞洲）",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 3.78,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 3.78,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 3.78,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0081.HK",
-      "name": "中國海外諾德安達",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 2.49,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 2.49,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 2.49,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0083.HK",
-      "name": "信和置業",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 10.56,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 10.56,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 10.56,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "衍浪"
-        }
-      ]
-    },
-    {
-      "ticker": "0086.HK",
-      "name": "新鴻基公司",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 3.83,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 3.83,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 3.83,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0087.HK",
-      "name": "太古地產",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 15.49,
-          "channel": "中多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 15.49,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 15.49,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0095.HK",
-      "name": "綠景中國地產",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0100.HK",
-      "name": "白花油",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 230.0,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 230.0,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 230.0,
           "channel": "短多",
           "volume": "一般",
           "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0101.HK",
-      "name": "00101",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 6.07,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 6.07,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 6.07,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0107.HK",
-      "name": "00107",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 5.28,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 5.28,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 5.28,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0116.HK",
-      "name": "00116",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 12.66,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 12.66,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 12.66,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0119.HK",
-      "name": "00119",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.82,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.82,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.82,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0120.HK",
-      "name": "00120",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.03,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.03,
-          "channel": "短多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.03,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0123.HK",
-      "name": "00123",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 2.72,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 2.72,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 2.72,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0124.HK",
-      "name": "00124",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.29,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.29,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.29,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0127.HK",
-      "name": "00127",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.88,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.88,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.88,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0135.HK",
-      "name": "00135",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 7.97,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 7.97,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "衍浪"
-        },
-        {
-          "tf": "日線",
-          "price": 7.97,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "衍浪"
-        }
-      ]
-    },
-    {
-      "ticker": "0136.HK",
-      "name": "00136",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 1.16,
-          "channel": "短多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 1.16,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 1.16,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0142.HK",
-      "name": "00142",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 4.86,
-          "channel": "中多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 4.86,
-          "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 4.86,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0144.HK",
-      "name": "00144",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 19.91,
-          "channel": "中多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 19.91,
-          "channel": "雙多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 19.91,
-          "channel": "雙多",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0148.HK",
-      "name": "00148",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 33.66,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 33.66,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 33.66,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0151.HK",
-      "name": "00151",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 2.35,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 2.35,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 2.35,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0152.HK",
-      "name": "00152",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 4.35,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 4.35,
-          "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 4.35,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0163.HK",
-      "name": "00163",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0165.HK",
-      "name": "00165",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 4.13,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 4.13,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 4.13,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0168.HK",
-      "name": "00168",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 44.56,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 44.56,
-          "channel": "雙多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 44.56,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0173.HK",
-      "name": "00173",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 1.8,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 1.8,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 1.8,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0175.HK",
-      "name": "吉利汽車",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 14.1,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 14.1,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 14.1,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0177.HK",
-      "name": "00177",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 11.67,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 11.67,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 11.67,
-          "channel": "雙多",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0178.HK",
-      "name": "00178",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 1.27,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 1.27,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 1.27,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0179.HK",
-      "name": "00179",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 13.43,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 13.43,
-          "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 13.43,
-          "channel": "短多",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0185.HK",
-      "name": "00185",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.05,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.06,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0187.HK",
-      "name": "00187",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 1.93,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 1.93,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 1.93,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0189.HK",
-      "name": "00189",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 9.05,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 9.05,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 9.05,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0200.HK",
-      "name": "00200",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 1.84,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 1.84,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 1.84,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0215.HK",
-      "name": "00215",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 1.09,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 1.09,
-          "channel": "短多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 1.09,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0220.HK",
-      "name": "00220",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 8.51,
-          "channel": "中多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 8.51,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "衍浪"
-        },
-        {
-          "tf": "日線",
-          "price": 8.51,
-          "channel": "雙多",
-          "volume": "一般",
-          "signal": "衍浪"
         }
       ]
     },
     {
       "ticker": "0241.HK",
-      "name": "00241",
+      "name": "阿里健康",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -1866,325 +674,253 @@
       ]
     },
     {
-      "ticker": "0242.HK",
-      "name": "00242",
+      "ticker": "3320.HK",
+      "name": "華潤醫藥",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 0.35,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.35,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.35,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0245.HK",
-      "name": "00245",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.77,
+          "price": 4.7,
           "channel": "短多",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.77,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.77,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0256.HK",
-      "name": "00256",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.09,
-          "channel": "偏空",
-          "volume": "一般",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0257.HK",
-      "name": "00257",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 5.36,
-          "channel": "中多",
           "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 5.36,
-          "channel": "雙多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 5.36,
+          "price": 4.7,
           "channel": "雙多",
           "volume": "放量",
           "signal": "衍浪"
+        },
+        {
+          "tf": "日線",
+          "price": 4.7,
+          "channel": "雙多",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0267.HK",
-      "name": "中信股份",
+      "ticker": "3933.HK",
+      "name": "聯邦制藥",
+      "sector": "生科醫藥 (HSBIO)",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 13.29,
-          "channel": "中多",
-          "volume": "放量",
+          "price": 6.61,
+          "channel": "偏空",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 13.29,
-          "channel": "雙多",
+          "price": 6.61,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 6.61,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0853.HK",
+      "name": "微創醫療",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.0,
+          "channel": "無資料",
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.0,
+          "channel": "無資料",
           "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 13.29,
+          "price": 6.07,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1066.HK",
+      "name": "威高股份",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 3.68,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 3.68,
           "channel": "雙多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 3.68,
+          "channel": "雙多",
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "9606.HK",
+      "name": "映恩生物-B",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 87.85,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 87.85,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 87.85,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0512.HK",
+      "name": "遠大醫藥",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 4.41,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 4.41,
+          "channel": "短多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 4.41,
+          "channel": "短多",
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2526.HK",
+      "name": "德適-B",
+      "sector": "生科醫藥 (HSBIO)",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 39.0,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 39.0,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 39.0,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0268.HK",
-      "name": "00268",
+      "ticker": "AS_OF_CONSTITUENTS.HK",
+      "name": "2026-12-26",
+      "sector": "機器人",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 8.38,
-          "channel": "偏空",
-          "volume": "放量",
+          "price": 0.0,
+          "channel": "無資料",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 8.38,
-          "channel": "雙多",
+          "price": 0.0,
+          "channel": "無資料",
           "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 8.38,
-          "channel": "短多",
-          "volume": "放量",
+          "price": 0.0,
+          "channel": "無資料",
+          "volume": "一般",
           "signal": "觀望"
         }
       ]
     },
     {
-      "ticker": "0270.HK",
-      "name": "00270",
+      "ticker": "UPDATED_AT_HKT.HK",
+      "name": "2026-12-26 00:37:55 HKT",
+      "sector": "機器人",
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 6.95,
-          "channel": "中多",
-          "volume": "放量",
+          "price": 0.0,
+          "channel": "無資料",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "4 小時",
-          "price": 6.95,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 6.95,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0272.HK",
-      "name": "00272",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.35,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.35,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.35,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0279.HK",
-      "name": "00279",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 0.38,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 0.38,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 0.38,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0285.HK",
-      "name": "比亞迪電子",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 17.88,
-          "channel": "偏空",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 17.88,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 17.88,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0288.HK",
-      "name": "00288",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 6.93,
-          "channel": "中多",
-          "volume": "放量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 6.93,
-          "channel": "雙多",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "日線",
-          "price": 6.93,
-          "channel": "短多",
-          "volume": "縮量",
-          "signal": "觀望"
-        }
-      ]
-    },
-    {
-      "ticker": "0290.HK",
-      "name": "00290",
-      "timeframes": [
-        {
-          "tf": "5 分鐘",
-          "price": 2.3,
-          "channel": "偏空",
-          "volume": "縮量",
-          "signal": "觀望"
-        },
-        {
-          "tf": "4 小時",
-          "price": 2.3,
-          "channel": "雙多",
+          "price": 0.0,
+          "channel": "無資料",
           "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
-          "price": 2.3,
-          "channel": "短多",
-          "volume": "縮量",
+          "price": 0.0,
+          "channel": "無資料",
+          "volume": "一般",
           "signal": "觀望"
         }
       ]
