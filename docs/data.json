@@ -1,30 +1,184 @@
 {
   "ticker": "9880.HK",
-  "updated_at": "2026-12-28 07:06 UTC",
+  "name": "優必選",
+  "timezone": "Asia/Hong_Kong",
+  "updated_at": "2026-12-28 15:16 HKT",
   "timeframes": [
     {
       "tf": "5 分鐘",
-      "price": 73.15,
+      "price": 73.1,
       "channel": "偏空",
-      "rs": -0.01,
+      "rs": -0.0,
       "volume": "縮量",
       "signal": "觀望"
     },
     {
       "tf": "4 小時",
-      "price": 73.15,
+      "price": 73.1,
       "channel": "雙多",
-      "rs": -0.07,
-      "volume": "放量",
+      "rs": -0.08,
+      "volume": "縮量",
       "signal": "觀望"
     },
     {
       "tf": "日線",
-      "price": 73.15,
+      "price": 73.1,
       "channel": "短多",
-      "rs": 0.68,
+      "rs": 0.67,
       "volume": "縮量",
       "signal": "觀望"
+    }
+  ],
+  "items": [
+    {
+      "ticker": "9880.HK",
+      "name": "優必選",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 73.1,
+          "channel": "偏空",
+          "rs": -0.0,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 73.1,
+          "channel": "雙多",
+          "rs": -0.08,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 73.1,
+          "channel": "短多",
+          "rs": 0.67,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2692.HK",
+      "name": "兆威機電",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 36.6,
+          "channel": "偏空",
+          "rs": -0.13,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 36.6,
+          "channel": "雙多",
+          "rs": 0.18,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 36.6,
+          "channel": "短多",
+          "rs": 1.15,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1177.HK",
+      "name": "中國生物製藥",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 6.11,
+          "channel": "偏空",
+          "rs": 0.01,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 6.11,
+          "channel": "雙多",
+          "rs": -0.05,
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 6.11,
+          "channel": "雙多",
+          "rs": 0.02,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0697.HK",
+      "name": "首程控股",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 1.34,
+          "channel": "短多",
+          "rs": -0.0,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 1.34,
+          "channel": "雙多",
+          "rs": -0.21,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 1.34,
+          "channel": "短多",
+          "rs": 0.2,
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1093.HK",
+      "name": "石藥集團",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 7.95,
+          "channel": "偏空",
+          "rs": -0.01,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 7.95,
+          "channel": "偏空",
+          "rs": -0.4,
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 7.95,
+          "channel": "偏空",
+          "rs": -0.52,
+          "volume": "一般",
+          "signal": "觀望"
+        }
+      ]
     }
   ]
 }
