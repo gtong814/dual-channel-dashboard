@@ -82,7 +82,10 @@ def load_override_map(path: str) -> dict[str, str]:
 
 
 def load_json_watchlist(
-    path: str, default_sector: str
+    path: str,
+    board: str,
+    board_label: str,
+    default_sector: str,
 ) -> tuple[list[dict], dict[str, str], dict[str, str]]:
     items: list[dict] = []
     names: dict[str, str] = {}
@@ -136,6 +139,8 @@ def load_json_watchlist(
                     "code5": code5,
                     "name": name,
                     "sector": sector,
+                    "board": board,
+                    "board_label": board_label,
                 })
             return items, names, sectors
 
@@ -153,6 +158,8 @@ def load_json_watchlist(
                     "code5": code5,
                     "name": v.strip() or code5,
                     "sector": sectors.get(code5, default_sector),
+                    "board": board,
+                    "board_label": board_label,
                 })
             elif isinstance(v, dict):
                 name = str(v.get("name") or names.get(code5) or code5).strip()
@@ -162,6 +169,8 @@ def load_json_watchlist(
                     "code5": code5,
                     "name": name,
                     "sector": sector,
+                    "board": board,
+                    "board_label": board_label,
                 })
     elif isinstance(raw, list):
         for c in raw:
@@ -179,6 +188,8 @@ def load_json_watchlist(
                 "code5": code5,
                 "name": str(c.get("name") or code5).strip(),
                 "sector": str(c.get("sector") or default_sector).strip(),
+                "board": board,
+                "board_label": board_label,
             })
 
     return items, names, sectors
@@ -188,25 +199,39 @@ def build_watchlist() -> list[dict]:
     name_overrides = load_override_map(STOCK_NAMES_PATH)
     sector_overrides = load_override_map(STOCK_SECTORS_PATH)
 
-    hsbio_items, hsbio_names, hsbio_sectors = load_json_watchlist(HSBIO_PATH, "生科醫藥 (HSBIO)")
-    robotics_items, robotics_names, robotics_sectors = load_json_watchlist(ROBOTICS_PATH, "機器人")
+    robotics_items, robotics_names, robotics_sectors = load_json_watchlist(
+        ROBOTICS_PATH,
+        board="robotics",
+        board_label="機器人板塊",
+        default_sector="機器人",
+    )
+    biotech_items, biotech_names, biotech_sectors = load_json_watchlist(
+        HSBIO_PATH,
+        board="biotech",
+        board_label="醫藥科技板塊",
+        default_sector="生科醫藥 (HSBIO)",
+    )
 
-    merged_names = {**hsbio_names, **robotics_names, **name_overrides}
-    merged_sectors = {**hsbio_sectors, **robotics_sectors, **sector_overrides}
+    merged_names = {**robotics_names, **biotech_names, **name_overrides}
+    merged_sectors = {**robotics_sectors, **biotech_sectors, **sector_overrides}
 
-    seen = set()
+    # 兩個板塊各自去重，再依序合併
+    seen_by_board: dict[str, set[str]] = {"robotics": set(), "biotech": set()}
     watchlist: list[dict] = []
 
-    for item in hsbio_items + robotics_items:
+    for item in robotics_items + biotech_items:
+        board = item["board"]
         sym = item["symbol"].upper()
-        if sym in seen:
+        if sym in seen_by_board.setdefault(board, set()):
             continue
-        seen.add(sym)
+        seen_by_board[board].add(sym)
         code5 = item.get("code5") or normalize_code5(raw_sym=sym)
         watchlist.append({
             "symbol": sym,
             "name": merged_names.get(code5, item["name"]),
             "sector": merged_sectors.get(code5, item.get("sector", "其他")),
+            "board": board,
+            "board_label": item["board_label"],
         })
 
     if MAX_STOCKS > 0:
@@ -323,6 +348,8 @@ def build_item(item: dict) -> dict:
         "ticker": ticker,
         "name": item["name"],
         "sector": item.get("sector", "其他"),
+        "board": item.get("board", "biotech"),
+        "board_label": item.get("board_label", "醫藥科技板塊"),
         "timeframes": [
             {"tf": "5 分鐘", **calc_tf(df_5m)},
             {"tf": "4 小時", **calc_tf(df_4h)},
@@ -334,24 +361,36 @@ def build_item(item: dict) -> dict:
 def main():
     watchlist = build_watchlist()
     now_hkt = datetime.now(TZ).strftime("%Y-%m-%d %H:%M HKT")
-    items_by_sym = {}
+    items_by_key: dict[tuple[str, str], dict] = {}
 
     with ThreadPoolExecutor(max_workers=WORKERS) as executor:
-        futures = {executor.submit(build_item, w): w["symbol"] for w in watchlist}
+        futures = {
+            executor.submit(build_item, w): (w["board"], w["symbol"])
+            for w in watchlist
+        }
         done = 0
         for fut in as_completed(futures):
-            sym = futures[fut]
+            key = futures[fut]
             done += 1
             try:
-                items_by_sym[sym] = fut.result()
+                items_by_key[key] = fut.result()
             except Exception as e:
-                print(f"[ERR] {done}/{len(watchlist)} {sym}: {e}")
+                print(f"[ERR] {done}/{len(watchlist)} {key}: {e}")
 
-    items = [items_by_sym[w["symbol"]] for w in watchlist if w["symbol"] in items_by_sym]
+    items = [
+        items_by_key[(w["board"], w["symbol"])]
+        for w in watchlist
+        if (w["board"], w["symbol"]) in items_by_key
+    ]
+    robotics_items = [x for x in items if x.get("board") == "robotics"]
+    biotech_items = [x for x in items if x.get("board") == "biotech"]
+
     first = items[0] if items else {
-        "ticker": "6160.HK",
-        "name": "百濟神州",
-        "sector": "生科醫藥 (HSBIO)",
+        "ticker": "09880.HK",
+        "name": "優必選",
+        "sector": "機器人",
+        "board": "robotics",
+        "board_label": "機器人板塊",
         "timeframes": [],
     }
 
@@ -360,9 +399,15 @@ def main():
         "name": first["name"],
         "timezone": "Asia/Hong_Kong",
         "updated_at": now_hkt,
-        "source": "data/hsbio.json + data/robotics_dashboard.json",
+        "source": "data/robotics_dashboard.json + data/hsbio.json",
         "count": len(items),
+        "robotics_count": len(robotics_items),
+        "biotech_count": len(biotech_items),
         "timeframes": first["timeframes"],
+        "boards": {
+            "robotics": robotics_items,
+            "biotech": biotech_items,
+        },
         "items": items,
     }
 
