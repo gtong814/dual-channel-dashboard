@@ -7,13 +7,87 @@ import yfinance as yf
 
 TZ = ZoneInfo("Asia/Hong_Kong")
 
-WATCHLIST = [
+RAW_WATCHLIST = [
+    # 原先追蹤
     {"symbol": "9880.HK", "name": "優必選"},
     {"symbol": "2692.HK", "name": "兆威機電"},
     {"symbol": "1177.HK", "name": "中國生物製藥"},
     {"symbol": "0697.HK", "name": "首程控股"},
     {"symbol": "1093.HK", "name": "石藥集團"},
+    # 新增自貼 JSON 股票
+    {"symbol": "2672.HK", "name": "02672"},
+    {"symbol": "2591.HK", "name": "02591"},
+    {"symbol": "2465.HK", "name": "02465"},
+    {"symbol": "0763.HK", "name": "00763"},
+    {"symbol": "1966.HK", "name": "01966"},
+    {"symbol": "3033.HK", "name": "03033"},
+    {"symbol": "1675.HK", "name": "01675"},
+    {"symbol": "2828.HK", "name": "02828"},
+    {"symbol": "3067.HK", "name": "03067"},
+    {"symbol": "0751.HK", "name": "00751"},
+    {"symbol": "3317.HK", "name": "03317"},
+    {"symbol": "2443.HK", "name": "02443"},
+    {"symbol": "2315.HK", "name": "02315"},
+    {"symbol": "2643.HK", "name": "02643"},
+    {"symbol": "0579.HK", "name": "00579"},
+    {"symbol": "2169.HK", "name": "02169"},
+    {"symbol": "0124.HK", "name": "00124"},
+    {"symbol": "0302.HK", "name": "00302"},
+    {"symbol": "2453.HK", "name": "02453"},
+    {"symbol": "2473.HK", "name": "02473"},
+    {"symbol": "0917.HK", "name": "00917"},
+    {"symbol": "2048.HK", "name": "02048"},
+    {"symbol": "3110.HK", "name": "03110"},
+    {"symbol": "2691.HK", "name": "02691"},
+    {"symbol": "0405.HK", "name": "00405"},
+    {"symbol": "0558.HK", "name": "00558"},
+    {"symbol": "3296.HK", "name": "03296"},
+    {"symbol": "1812.HK", "name": "01812"},
+    {"symbol": "0400.HK", "name": "00400"},
+    {"symbol": "1773.HK", "name": "01773"},
+    {"symbol": "0884.HK", "name": "00884"},
+    {"symbol": "1238.HK", "name": "01238"},
+    {"symbol": "2800.HK", "name": "盈富基金"},
+    {"symbol": "0861.HK", "name": "00861"},
+    {"symbol": "2477.HK", "name": "02477"},
+    {"symbol": "1709.HK", "name": "01709"},
+    {"symbol": "3169.HK", "name": "03169"},
+    {"symbol": "2718.HK", "name": "02718"},
+    {"symbol": "1196.HK", "name": "01196"},
+    {"symbol": "2723.HK", "name": "02723"},
+    {"symbol": "3069.HK", "name": "03069"},
+    {"symbol": "2590.HK", "name": "02590"},
+    {"symbol": "1053.HK", "name": "01053"},
+    {"symbol": "0358.HK", "name": "00358"},
+    {"symbol": "0081.HK", "name": "00081"},
+    {"symbol": "1385.HK", "name": "01385"},
+    {"symbol": "1989.HK", "name": "01989"},
+    {"symbol": "2522.HK", "name": "02522"},
+    {"symbol": "2656.HK", "name": "02656"},
+    {"symbol": "2837.HK", "name": "02837"},
+    {"symbol": "2553.HK", "name": "02553"},
+    {"symbol": "0563.HK", "name": "00563"},
+    {"symbol": "1269.HK", "name": "01269"},
+    {"symbol": "1916.HK", "name": "01916"},
+    {"symbol": "3115.HK", "name": "03115"},
+    {"symbol": "1688.HK", "name": "01688"},
+    {"symbol": "2685.HK", "name": "02685"},
+    {"symbol": "2202.HK", "name": "02202"},
 ]
+
+
+def dedupe_watchlist(items: list[dict]) -> list[dict]:
+    seen = set()
+    result = []
+    for item in items:
+        sym = item["symbol"].upper()
+        if sym not in seen:
+            seen.add(sym)
+            result.append({"symbol": sym, "name": item["name"]})
+    return result
+
+
+WATCHLIST = dedupe_watchlist(RAW_WATCHLIST)
 
 
 def fetch_ohlcv(ticker: str, period: str, interval: str) -> pd.DataFrame:
@@ -170,8 +244,6 @@ def build_item(item: dict) -> dict:
 def main():
     now_hkt = datetime.now(TZ).strftime("%Y-%m-%d %H:%M HKT")
     items = [build_item(item) for item in WATCHLIST]
-
-    # 保留最外層相容欄位（預設為第一檔 9880.HK），並附上 items 多檔清單
     first = items[0] if items else {"ticker": "9880.HK", "name": "優必選", "timeframes": []}
 
     payload = {
@@ -179,6 +251,7 @@ def main():
         "name": first["name"],
         "timezone": "Asia/Hong_Kong",
         "updated_at": now_hkt,
+        "count": len(items),
         "timeframes": first["timeframes"],
         "items": items,
     }
