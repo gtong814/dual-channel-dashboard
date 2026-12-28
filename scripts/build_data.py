@@ -1,20 +1,17 @@
 import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
-import numpy as np
 import pandas as pd
 import yfinance as yf
 
 TZ = ZoneInfo("Asia/Hong_Kong")
 
 RAW_WATCHLIST = [
-    # 原先追蹤
     {"symbol": "9880.HK", "name": "優必選"},
     {"symbol": "2692.HK", "name": "兆威機電"},
     {"symbol": "1177.HK", "name": "中國生物製藥"},
     {"symbol": "0697.HK", "name": "首程控股"},
     {"symbol": "1093.HK", "name": "石藥集團"},
-    # 新增自貼 JSON 股票
     {"symbol": "2672.HK", "name": "02672"},
     {"symbol": "2591.HK", "name": "02591"},
     {"symbol": "2465.HK", "name": "02465"},
@@ -120,7 +117,6 @@ def calc_tf(df: pd.DataFrame) -> dict:
         return {
             "price": 0.0,
             "channel": "無資料",
-            "rs": 0.0,
             "volume": "一般",
             "signal": "觀望",
         }
@@ -136,10 +132,6 @@ def calc_tf(df: pd.DataFrame) -> dict:
     ema_s1 = close.ewm(span=50, adjust=False).mean()
     ema_s2 = close.ewm(span=100, adjust=False).mean()
 
-    sma_rs = close.rolling(20).mean()
-    rs = (close - sma_rs) / sma_rs * 10
-    rs_bull = (rs > 0) & (rs > rs.shift(1))
-
     macro_bull = (ema_s1 > ema_s2) & (ema_s2 >= ema_s2.shift(5))
     short_bull = ema_f1 > ema_f2
     vol_sma = vol.rolling(20).mean()
@@ -148,14 +140,13 @@ def calc_tf(df: pd.DataFrame) -> dict:
     green = close > open_p
 
     cross_up = (ema_f1 > ema_f2) & (ema_f1.shift(1) <= ema_f2.shift(1))
-    cond_buy = cross_up & (close > ema_s1) & vol_surge & rs_bull & green
+    cond_buy = cross_up & (close > ema_s1) & vol_surge & green
     cond_wave = (
         macro_bull
         & short_bull
         & (low <= ema_f2 * 1.01)
         & (close > ema_f1)
         & green
-        & (rs > 0.05)
         & (~cond_buy)
     )
     cond_stab = (
@@ -163,7 +154,6 @@ def calc_tf(df: pd.DataFrame) -> dict:
         & (close.shift(1) < ema_f2.shift(1))
         & (close > ema_f2)
         & green
-        & (rs > 0.0)
         & (~cond_buy)
         & (~cond_wave)
     )
@@ -196,12 +186,9 @@ def calc_tf(df: pd.DataFrame) -> dict:
         else ("縮量" if bool(vol_dry.iloc[i]) else "一般")
     )
 
-    rs_val = float(rs.iloc[i]) if not np.isnan(rs.iloc[i]) else 0.0
-
     return {
         "price": round(float(close.iloc[i]), 2),
         "channel": ch,
-        "rs": round(rs_val, 2),
         "volume": vol_state,
         "signal": sig,
     }
