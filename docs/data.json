@@ -1,0 +1,30 @@
+{
+  "ticker": "9880.HK",
+  "updated_at": "2026-12-28 07:06 UTC",
+  "timeframes": [
+    {
+      "tf": "5 分鐘",
+      "price": 73.15,
+      "channel": "偏空",
+      "rs": -0.01,
+      "volume": "縮量",
+      "signal": "觀望"
+    },
+    {
+      "tf": "4 小時",
+      "price": 73.15,
+      "channel": "雙多",
+      "rs": -0.07,
+      "volume": "放量",
+      "signal": "觀望"
+    },
+    {
+      "tf": "日線",
+      "price": 73.15,
+      "channel": "短多",
+      "rs": 0.68,
+      "volume": "縮量",
+      "signal": "觀望"
+    }
+  ]
+}
