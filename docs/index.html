@@ -1,446 +1,299 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>雙通道多週期結構總覽（每列一隻股票）</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雙通道多週期儀表板｜機器人 × 醫藥科技</title>
   <style>
     :root {
-      --bg: #0f1419;
-      --card: #161d24;
-      --border: #2b3642;
-      --row-border: #24303c;
-      --text: #e6edf3;
-      --muted: #9fb3c8;
-      --green: #137333;
-      --teal: #00897b;
-      --amber: #ef6c00;
-      --gray: #5f6368;
-      --slate: #2b3642;
+      --bg: #0c141d;
+      --panel: #121d2a;
+      --row: #142232;
+      --row-alt: #101b28;
+      --border: #23374d;
+      --text: #e6eef7;
+      --muted: #93a7bd;
+      --bull: #27c281;
+      --bear: #ef5b5b;
+      --mid: #f2b84b;
+      --tag-bg: #203144;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      padding: 18px;
+      padding: 20px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
     }
-
-    .wrap {
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
     .topbar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-
-    h1 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.3;
-    }
-
-    .meta {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
+    .title { font-size: 20px; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 13px; }
     .controls {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
+      margin-bottom: 18px;
     }
-
-    .tf-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      border: 1px solid #3c4d5e;
-      border-radius: 8px;
-      background: #131920;
-    }
-
-    .tf-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      cursor: pointer;
-      padding: 3px 6px;
-      border-radius: 6px;
-      user-select: none;
-    }
-
-    .tf-toggle:hover { background: #222e3a; }
-    .tf-toggle input { accent-color: #29b6f6; cursor: pointer; }
-
-    input[type="search"], select, .btn {
-      appearance: none;
-      border: 1px solid #3c4d5e;
-      background: #1f2a35;
+    input, select, button {
+      background: var(--panel);
       color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-    }
-
-    input[type="search"] { width: 170px; }
-    .btn { cursor: pointer; }
-    .btn:hover, select:hover { background: #293847; }
-
-    .error-box {
-      display: none;
-      margin-bottom: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: rgba(239, 83, 80, 0.14);
-      border: 1px solid rgba(239, 83, 80, 0.45);
-      color: #ffcdd2;
-      font-size: 13px;
-    }
-
-    .panel {
-      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    button.active {
+      background: #234466;
+      border-color: #4a83bd;
+    }
+    .boards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .boards-grid.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (max-width: 1100px) {
+      .boards-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .board-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
     }
-
-    .table-wrap { overflow-x: auto; }
-
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #172739;
+      border-bottom: 1px solid var(--border);
+    }
+    .board-title { font-size: 16px; font-weight: 700; }
+    .board-count { font-size: 12px; color: var(--muted); }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 520px;
-    }
-
-    th, td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--row-border);
-      text-align: left;
       font-size: 13px;
-      white-space: nowrap;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      text-align: left;
       vertical-align: middle;
     }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      background: #1b242d;
-      position: sticky;
-      top: 0;
-    }
-
-    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
-
-    .stock-main { font-weight: 700; font-size: 14px; }
-    .stock-sub { color: var(--muted); font-size: 12px; margin-left: 6px; }
-
-    .cell-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      line-height: 1.25;
-    }
-
-    .sub-muted { color: var(--muted); font-size: 11px; }
-
-    .badge {
+    th { color: var(--muted); font-weight: 600; background: #132030; }
+    tr:nth-child(even) td { background: var(--row-alt); }
+    .stock-main { font-weight: 700; margin-right: 6px; }
+    .stock-sub { color: var(--muted); font-size: 12px; }
+    .sector-tag {
       display: inline-block;
-      padding: 3px 9px;
+      margin-left: 6px;
+      padding: 1px 7px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
+      font-size: 11px;
+      color: #b8d4f0;
+      background: var(--tag-bg);
+      border: 1px solid #354b63;
     }
-
-    .sig-buy  { background: var(--green); }
-    .sig-wave { background: var(--teal); }
-    .sig-stab { background: var(--amber); }
-    .sig-hot  { background: var(--gray); }
-    .sig-wait { background: var(--slate); color: #cfd8dc; }
-
-    .ch-bull { color: #81c784; font-weight: 600; }
-    .ch-bear { color: #ef9a9a; }
+    .price { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .bull { color: var(--bull); font-weight: 700; }
+    .bear { color: var(--bear); font-weight: 700; }
+    .mid { color: var(--mid); font-weight: 700; }
+    .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>
-        <h1>雙通道多週期結構總覽（每列一隻股票）</h1>
-        <div class="meta" id="meta">正在讀取 data.json...</div>
-      </div>
-      <div class="controls">
-        <div class="tf-group" aria-label="獨立選擇週期">
-          <label class="tf-toggle"><input type="checkbox" class="tf-chk" value="5 分鐘" checked />5 分鐘</label>
-          <label class="tf-toggle"><input type="checkbox" class="tf-chk" value="4 小時" checked />4 小時</label>
-          <label class="tf-toggle"><input type="checkbox" class="tf-chk" value="日線" checked />日線</label>
-        </div>
-        <input id="searchInput" type="search" placeholder="搜尋代號或名稱..." />
-        <select id="signalFilter" aria-label="篩選訊號">
-          <option value="ALL">全部訊號</option>
-          <option value="ACTIVE">已選週期有 買／衍浪／企穩</option>
-          <option value="買">買</option>
-          <option value="衍浪">衍浪</option>
-          <option value="企穩">企穩</option>
-          <option value="過熱">過熱</option>
-          <option value="觀望">觀望</option>
-        </select>
-        <select id="sortSelect" aria-label="排序">
-          <option value="DEFAULT">預設順序</option>
-          <option value="SIGNAL">訊號優先（買/衍浪/企穩）</option>
-        </select>
-        <button class="btn" id="refreshBtn" type="button">重新整理</button>
-      </div>
-    </div>
-
-    <div class="error-box" id="errorBox"></div>
-
-    <div class="panel">
-      <div class="table-wrap">
-        <table>
-          <thead id="thead"></thead>
-          <tbody id="rows">
-            <tr>
-              <td colspan="8" style="color:#9fb3c8;">載入中...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+  <div class="topbar">
+    <div>
+      <div class="title">雙通道多週期儀表板（分板塊顯示）</div>
+      <div class="meta" id="metaText">載入中...</div>
     </div>
   </div>
 
+  <div class="controls">
+    <button id="tabAll" class="active" data-board="ALL">雙板塊並列</button>
+    <button id="tabRobotics" data-board="robotics">機器人板塊</button>
+    <button id="tabBiotech" data-board="biotech">醫藥科技板塊</button>
+    <input id="searchInput" type="search" placeholder="搜尋名稱或代碼（如 9880 / 6160）" />
+    <select id="channelFilter" aria-label="篩選通道">
+      <option value="ALL">全部通道</option>
+      <option value="雙多">雙多</option>
+      <option value="中多">中多</option>
+      <option value="短多">短多</option>
+      <option value="偏空">偏空</option>
+      <option value="無資料">無資料</option>
+    </select>
+    <select id="tfSelect" aria-label="顯示週期">
+      <option value="0">5 分鐘</option>
+      <option value="1" selected>4 小時</option>
+      <option value="2">日線</option>
+    </select>
+  </div>
+
+  <div class="boards-grid" id="boardsGrid">
+    <section class="board-card" id="cardRobotics">
+      <div class="board-header">
+        <span class="board-title">機器人板塊</span>
+        <span class="board-count" id="roboticsCount">0 檔</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>股票</th>
+            <th>現價</th>
+            <th>通道 / 量能 / 訊號</th>
+          </tr>
+        </thead>
+        <tbody id="roboticsBody"></tbody>
+      </table>
+    </section>
+
+    <section class="board-card" id="cardBiotech">
+      <div class="board-header">
+        <span class="board-title">醫藥科技板塊</span>
+        <span class="board-count" id="biotechCount">0 檔</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>股票</th>
+            <th>現價</th>
+            <th>通道 / 量能 / 訊號</th>
+          </tr>
+        </thead>
+        <tbody id="biotechBody"></tbody>
+      </table>
+    </section>
+  </div>
+
   <script>
-    const TF_META = {
-      "5 分鐘": { label: "5 分鐘", sigLabel: "5m 訊號" },
-      "4 小時": { label: "4 小時", sigLabel: "4h 訊號" },
-      "日線":   { label: "日線",   sigLabel: "1D 訊號" }
-    };
-    const ALL_TFS = ["5 分鐘", "4 小時", "日線"];
-
-    const badgeClass = {
-      "買": "sig-buy",
-      "衍浪": "sig-wave",
-      "企穩": "sig-stab",
-      "過熱": "sig-hot",
-      "觀望": "sig-wait"
-    };
-    const activeSignals = new Set(["買", "衍浪", "企穩"]);
-    const signalRank = { "買": 1, "衍浪": 2, "企穩": 3, "過熱": 4, "觀望": 5 };
-
-    const metaEl = document.getElementById("meta");
-    const errorBox = document.getElementById("errorBox");
-    const theadEl = document.getElementById("thead");
-    const rowsEl = document.getElementById("rows");
-    const tfCheckboxes = Array.from(document.querySelectorAll(".tf-chk"));
+    const boardsGrid = document.getElementById("boardsGrid");
+    const cardRobotics = document.getElementById("cardRobotics");
+    const cardBiotech = document.getElementById("cardBiotech");
+    const roboticsBody = document.getElementById("roboticsBody");
+    const biotechBody = document.getElementById("biotechBody");
+    const roboticsCount = document.getElementById("roboticsCount");
+    const biotechCount = document.getElementById("biotechCount");
+    const metaText = document.getElementById("metaText");
     const searchInput = document.getElementById("searchInput");
-    const signalFilter = document.getElementById("signalFilter");
-    const sortSelect = document.getElementById("sortSelect");
-    const refreshBtn = document.getElementById("refreshBtn");
+    const channelFilter = document.getElementById("channelFilter");
+    const tfSelect = document.getElementById("tfSelect");
+    const tabButtons = Array.from(document.querySelectorAll(".controls button[data-board]"));
 
-    let dashboardData = null;
+    let activeBoard = "ALL";
+    let dataCache = { robotics: [], biotech: [] };
 
-    function showError(msg) {
-      errorBox.style.display = "block";
-      errorBox.textContent = msg;
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function clearError() {
-      errorBox.style.display = "none";
-      errorBox.textContent = "";
+    function channelClass(ch) {
+      if (ch === "雙多" || ch === "中多" || ch === "短多") return "bull";
+      if (ch === "偏空") return "bear";
+      return "mid";
     }
 
-    function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[ch]));
+    function filterList(list, q, chFilter, tfIdx) {
+      return list.filter((item) => {
+        const tfs = item.timeframes || [];
+        const tf = tfs[tfIdx] || tfs[0] || { price: 0, channel: "無資料", volume: "一般", signal: "觀望" };
+        if (chFilter !== "ALL" && tf.channel !== chFilter) return false;
+        if (!q) return true;
+        const hay = `${item.name || ""} ${item.ticker || ""} ${item.sector || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
     }
 
-    function formatHKT(updatedAt) {
-      if (!updatedAt) return "未知";
-      if (String(updatedAt).includes("HKT")) return String(updatedAt);
-      const iso = String(updatedAt).replace(" UTC", "Z").replace(" ", "T");
-      const dt = new Date(iso);
-      if (Number.isNaN(dt.getTime())) return String(updatedAt);
-      const parts = new Intl.DateTimeFormat("sv-SE", {
-        timeZone: "Asia/Hong_Kong",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      }).format(dt);
-      return `${parts} HKT`;
-    }
-
-    function getSelectedTfs(changedCheckbox = null) {
-      let selected = tfCheckboxes.filter((c) => c.checked).map((c) => c.value);
-      if (selected.length === 0) {
-        const fallback = changedCheckbox || tfCheckboxes.find((c) => c.value === "日線");
-        if (fallback) fallback.checked = true;
-        selected = ["日線"];
-      }
-      return ALL_TFS.filter((tf) => selected.includes(tf));
-    }
-
-    function pickTf(frames, label) {
-      return (frames || []).find((f) => f.tf === label) || {
-        tf: label, price: "-", channel: "-", volume: "-", signal: "觀望"
-      };
-    }
-
-    function renderTfSummary(f) {
-      const ch = String(f.channel || "-");
-      const chClass = ch.includes("多") ? "ch-bull" : (ch.includes("空") ? "ch-bear" : "");
-      return `
-        <div class="cell-stack">
-          <span class="${chClass}">${escapeHtml(ch)}</span>
-          <span class="sub-muted">量能：${escapeHtml(f.volume || "-")}</span>
-        </div>
-      `;
-    }
-
-    function renderBadge(sig) {
-      const s = String(sig || "觀望");
-      const cls = badgeClass[s] || "sig-wait";
-      return `<span class="badge ${cls}">${escapeHtml(s)}</span>`;
-    }
-
-    function renderHeader(selectedTfs) {
-      const tfCols = selectedTfs.map((tf) => {
-        const m = TF_META[tf];
-        return `<th>${escapeHtml(m.label)}（通道 / 量能）</th><th>${escapeHtml(m.sigLabel)}</th>`;
-      }).join("");
-
-      theadEl.innerHTML = `
-        <tr>
-          <th>股票</th>
-          <th>現價（日線）</th>
-          ${tfCols}
-        </tr>
-      `;
-    }
-
-    function renderRows(changedCheckbox = null) {
-      const selectedTfs = getSelectedTfs(changedCheckbox);
-      renderHeader(selectedTfs);
-
-      if (!dashboardData) return;
-
-      const rawItems = Array.isArray(dashboardData.items) && dashboardData.items.length > 0
-        ? dashboardData.items
-        : [{
-            ticker: dashboardData.ticker || "標的",
-            name: dashboardData.name || "",
-            timeframes: dashboardData.timeframes || []
-          }];
-
-      const q = searchInput.value.trim().toLowerCase();
-      const mode = signalFilter.value;
-      const sortMode = sortSelect.value;
-
-      let list = rawItems
-        .map((item) => {
-          const frames = Array.isArray(item.timeframes) ? item.timeframes : [];
-          const f1d = pickTf(frames, "日線");
-          const tfMap = {};
-          ALL_TFS.forEach((tf) => { tfMap[tf] = pickTf(frames, tf); });
-          return { item, f1d, tfMap };
-        })
-        .filter(({ item, tfMap }) => {
-          const hay = `${item.ticker || ""} ${item.name || ""}`.toLowerCase();
-          if (q && !hay.includes(q)) return false;
-          const sigs = selectedTfs.map((tf) => tfMap[tf].signal);
-          if (mode === "ALL") return true;
-          if (mode === "ACTIVE") return sigs.some((s) => activeSignals.has(s));
-          return sigs.includes(mode);
-        });
-
-      if (sortMode === "SIGNAL") {
-        list.sort((a, b) => {
-          const ra = Math.min(...selectedTfs.map((tf) => signalRank[a.tfMap[tf].signal] ?? 9));
-          const rb = Math.min(...selectedTfs.map((tf) => signalRank[b.tfMap[tf].signal] ?? 9));
-          return ra - rb;
-        });
-      }
-
-      const colSpan = 2 + selectedTfs.length * 2;
-      metaEl.textContent = `最後更新：${formatHKT(dashboardData.updated_at)}｜週期：${selectedTfs.join("、")}｜顯示 ${list.length} / ${rawItems.length} 檔`;
-
-      if (list.length === 0) {
-        rowsEl.innerHTML = `<tr><td colspan="${colSpan}" style="color:#9fb3c8;">沒有符合篩選條件的股票</td></tr>`;
+    function renderTable(tbody, list, tfIdx) {
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="color:#93a7bd;text-align:center;">沒有符合條件的股票</td></tr>`;
         return;
       }
-
-      rowsEl.innerHTML = list.map(({ item, f1d, tfMap }) => {
-        const tfCells = selectedTfs.map((tf) => {
-          const f = tfMap[tf];
-          return `<td>${renderTfSummary(f)}</td><td>${renderBadge(f.signal)}</td>`;
-        }).join("");
-
+      tbody.innerHTML = list.map((item) => {
+        const tfs = item.timeframes || [];
+        const tf = tfs[tfIdx] || tfs[0] || { price: 0, channel: "無資料", volume: "一般", signal: "觀望" };
+        const cls = channelClass(tf.channel);
         return `
           <tr>
             <td>
               <span class="stock-main">${escapeHtml(item.name || item.ticker)}</span>
               <span class="stock-sub">${escapeHtml(item.ticker || "")}</span>
+              <span class="sector-tag">${escapeHtml(item.sector || "")}</span>
             </td>
-            <td><strong>${escapeHtml(f1d.price ?? "-")}</strong></td>
-            ${tfCells}
+            <td class="price">${Number(tf.price || 0).toFixed(2)}</td>
+            <td>
+              <div class="${cls}">${escapeHtml(tf.channel || "無資料")}</div>
+              <div class="sub">量能：${escapeHtml(tf.volume || "一般")} · ${escapeHtml(tf.signal || "觀望")}</div>
+            </td>
           </tr>
         `;
       }).join("");
     }
 
-    async function loadDashboard() {
-      clearError();
-      metaEl.textContent = "正在讀取 data.json...";
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const chFilter = channelFilter.value;
+      const tfIdx = Number(tfSelect.value || 1);
 
+      cardRobotics.style.display = (activeBoard === "ALL" || activeBoard === "robotics") ? "" : "none";
+      cardBiotech.style.display = (activeBoard === "ALL" || activeBoard === "biotech") ? "" : "none";
+      boardsGrid.classList.toggle("single", activeBoard !== "ALL");
+
+      const rFiltered = filterList(dataCache.robotics, q, chFilter, tfIdx);
+      const bFiltered = filterList(dataCache.biotech, q, chFilter, tfIdx);
+
+      roboticsCount.textContent = `${rFiltered.length} / ${dataCache.robotics.length} 檔`;
+      biotechCount.textContent = `${bFiltered.length} / ${dataCache.biotech.length} 檔`;
+
+      renderTable(roboticsBody, rFiltered, tfIdx);
+      renderTable(biotechBody, bFiltered, tfIdx);
+    }
+
+    async function loadData() {
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        dashboardData = await res.json();
-        renderRows();
+        const payload = await res.json();
+        const boards = payload.boards || {};
+        const items = payload.items || [];
+        dataCache = {
+          robotics: boards.robotics || items.filter((x) => x.board === "robotics"),
+          biotech: boards.biotech || items.filter((x) => x.board !== "robotics"),
+        };
+        metaText.textContent = `更新時間：${payload.updated_at || "-"} | 機器人：${dataCache.robotics.length} 檔 | 醫藥科技：${dataCache.biotech.length} 檔`;
+        render();
       } catch (err) {
-        metaEl.textContent = "載入失敗";
-        const colSpan = 2 + getSelectedTfs().length * 2;
-        rowsEl.innerHTML = `<tr><td colspan="${colSpan}" style="color:#9fb3c8;">尚無可顯示資料</td></tr>`;
-        showError(`讀取 data.json 失敗：${err.message}`);
+        metaText.textContent = `載入失敗：${err.message}`;
       }
     }
 
-    tfCheckboxes.forEach((chk) => {
-      chk.addEventListener("change", () => renderRows(chk));
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeBoard = btn.dataset.board;
+        tabButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
     });
-    searchInput.addEventListener("input", () => renderRows());
-    signalFilter.addEventListener("change", () => renderRows());
-    sortSelect.addEventListener("change", () => renderRows());
-    refreshBtn.addEventListener("click", loadDashboard);
 
-    renderHeader(getSelectedTfs());
-    loadDashboard();
+    searchInput.addEventListener("input", render);
+    channelFilter.addEventListener("change", render);
+    tfSelect.addEventListener("change", render);
+
+    loadData();
   </script>
 </body>
 </html>
