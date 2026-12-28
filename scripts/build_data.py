@@ -1,8 +1,6 @@
 import json
 import os
-import re
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -11,153 +9,179 @@ import yfinance as yf
 
 TZ = ZoneInfo("Asia/Hong_Kong")
 
-CCASS_REPO = os.getenv("CCASS_REPO", "gtong814/hk-ccass-dashboard")
-CCASS_BRANCH = os.getenv("CCASS_BRANCH", "main")
-MAX_STOCKS = int(os.getenv("MAX_STOCKS", "80"))  # 0 代表全量，建議先用 80~150
+MAX_STOCKS = int(os.getenv("MAX_STOCKS", "0"))  # 0 代表全量抓取
 WORKERS = int(os.getenv("WORKERS", "3"))
 REQUEST_DELAY = float(os.getenv("REQUEST_DELAY", "0.2"))
+
+HSBIO_PATH = os.getenv("HSBIO_PATH", "data/hsbio.json")
+ROBOTICS_PATH = os.getenv("ROBOTICS_PATH", "data/robotics_dashboard.json")
+
 STOCK_NAMES_PATH = os.getenv("STOCK_NAMES_PATH", "data/stock_names.json")
-
-CORE_WATCHLIST = [
-    {"symbol": "9880.HK", "name": "優必選"},
-    {"symbol": "2692.HK", "name": "兆威機電"},
-    {"symbol": "1177.HK", "name": "中國生物製藥"},
-    {"symbol": "0697.HK", "name": "首程控股"},
-    {"symbol": "1093.HK", "name": "石藥集團"},
-    {"symbol": "2800.HK", "name": "盈富基金"},
-]
-
-KNOWN_NAMES = {
-    "00001": "長和",
-    "00002": "中電控股",
-    "00003": "香港中華煤氣",
-    "00004": "九龍倉集團",
-    "00005": "匯豐控股",
-    "00006": "電能實業",
-    "00008": "電訊盈科",
-    "00011": "恒生銀行",
-    "00012": "恒基地產",
-    "00016": "新鴻基地產",
-    "00017": "新世界發展",
-    "00019": "太古股份公司A",
-    "00020": "商湯-W",
-    "00027": "銀河娛樂",
-    "00066": "港鐵公司",
-    "00175": "吉利汽車",
-    "00267": "中信股份",
-    "00285": "比亞迪電子",
-    "00386": "中國石油化工股份",
-    "00388": "香港交易所",
-    "00697": "首程控股",
-    "00700": "騰訊控股",
-    "00728": "中國電信",
-    "00762": "中國聯通",
-    "00857": "中國石油股份",
-    "00883": "中國海洋石油",
-    "00939": "建設銀行",
-    "00941": "中國移動",
-    "00981": "中芯國際",
-    "00992": "聯想集團",
-    "01024": "快手-W",
-    "01093": "石藥集團",
-    "01177": "中國生物製藥",
-    "01211": "比亞迪股份",
-    "01299": "友邦保險",
-    "01398": "工商銀行",
-    "01810": "小米集團-W",
-    "02015": "理想汽車-W",
-    "02269": "藥明生物",
-    "02276": "康耐特光學",
-    "02318": "中國平安",
-    "02382": "舜宇光學科技",
-    "02692": "兆威機電",
-    "02729": "02729",
-    "02800": "盈富基金",
-    "02828": "恒生中國企業",
-    "03033": "南方恒生科技",
-    "03690": "美團-W",
-    "03988": "中國銀行",
-    "06693": "赤峰黃金",
-    "09618": "京東集團-SW",
-    "09868": "小鵬汽車-W",
-    "09880": "優必選",
-    "09988": "阿里巴巴-W",
-}
+STOCK_SECTORS_PATH = os.getenv("STOCK_SECTORS_PATH", "data/stock_sectors.json")
 
 
-def load_stock_names() -> dict[str, str]:
-    names = dict(KNOWN_NAMES)
-    if os.path.exists(STOCK_NAMES_PATH):
-        try:
-            with open(STOCK_NAMES_PATH, "r", encoding="utf-8") as f:
-                raw = json.load(f)
-            if isinstance(raw, dict):
-                for k, v in raw.items():
-                    code = str(k).upper().replace(".HK", "").strip()
-                    if code.isdigit():
-                        code = code.zfill(5)
-                    if v:
-                        names[code] = str(v).strip()
-        except Exception as e:
-            print(f"[WARN] 讀取 {STOCK_NAMES_PATH} 失敗: {e}")
-    return names
+def normalize_hk_symbol(raw_sym: str, code_5: str = "", code_4: str = "") -> str:
+    sym = str(raw_sym or "").strip().upper()
+    if sym:
+        if sym.endswith(".HK"):
+            base = sym[:-3].strip()
+            if base.isdigit():
+                return f"{int(base):04d}.HK"
+            return sym
+        if sym.isdigit():
+            return f"{int(sym):04d}.HK"
+        return f"{sym}.HK"
+
+    code = str(code_5 or code_4 or "").strip()
+    if code.startswith("0") and len(code) == 5:
+        code = code[1:]
+    return f"{int(code):04d}.HK" if code.isdigit() else f"{code}.HK"
 
 
-def code_to_hk_symbol(code5: str) -> str:
-    c = code5.strip()
-    if c.startswith("0") and len(c) == 5:
-        c = c[1:]
-    return f"{int(c):04d}.HK" if c.isdigit() else f"{c}.HK"
+def normalize_code5(raw_sym: str = "", code_5: str = "", code_4: str = "") -> str:
+    for val in (code_5, raw_sym.replace(".HK", ""), code_4):
+        s = str(val or "").strip().upper()
+        if s.isdigit():
+            return s.zfill(5)
+    return ""
 
 
-def fetch_ccass_codes(name_map: dict[str, str]) -> list[dict]:
-    url = f"https://api.github.com/repos/{CCASS_REPO}/git/trees/{CCASS_BRANCH}?recursive=1"
-    headers = {"User-Agent": "dual-channel-dashboard"}
-    token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-
-    req = urllib.request.Request(url, headers=headers)
+def load_override_map(path: str) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    if not os.path.exists(path):
+        return mapping
     try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
+        with open(path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        if isinstance(raw, dict):
+            for k, v in raw.items():
+                code = str(k).upper().replace(".HK", "").strip()
+                if code.isdigit():
+                    code = code.zfill(5)
+                if v:
+                    mapping[code] = str(v).strip()
     except Exception as e:
-        print(f"[WARN] 無法讀取 {CCASS_REPO} 清單: {e}")
-        return []
+        print(f"[WARN] 讀取 {path} 失敗: {e}")
+    return mapping
 
-    pattern = re.compile(r"^data/(\d{5})_ccass\.csv$")
-    codes = sorted({
-        m.group(1)
-        for node in payload.get("tree", [])
-        if (m := pattern.match(node.get("path", "")))
-    })
-    return [
-        {"symbol": code_to_hk_symbol(c), "name": name_map.get(c, c)}
-        for c in codes
-    ]
+
+def load_json_watchlist(path: str, default_sector: str) -> tuple[list[dict], dict[str, str], dict[str, str]]:
+    items: list[dict] = []
+    names: dict[str, str] = {}
+    sectors: dict[str, str] = {}
+
+    if not os.path.exists(path):
+        print(f"[WARN] 找不到 {path}")
+        return items, names, sectors
+
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+    except Exception as e:
+        print(f"[WARN] 讀取 {path} 失敗: {e}")
+        return items, names, sectors
+
+    if isinstance(raw, dict):
+        for k, v in raw.get("stock_names_5digit", {}).items():
+            if v:
+                names[str(k).strip().zfill(5)] = str(v).strip()
+
+        for k, v in raw.get("stock_names", {}).items():
+            c5 = normalize_code5(raw_sym=str(k))
+            if c5 and v:
+                names.setdefault(c5, str(v).strip())
+
+        for k, v in raw.get("sector_map", {}).items():
+            c5 = normalize_code5(raw_sym=str(k))
+            if c5 and v:
+                sectors[c5] = str(v).strip()
+
+        constituents = raw.get("constituents")
+        if isinstance(constituents, list):
+            for c in constituents:
+                if not isinstance(c, dict):
+                    continue
+                raw_sym = str(c.get("yf_ticker") or c.get("ticker") or c.get("symbol") or "").strip()
+                code5 = normalize_code5(
+                    raw_sym=raw_sym,
+                    code_5=str(c.get("code_5") or ""),
+                    code_4=str(c.get("code_4") or ""),
+                )
+                sym = normalize_hk_symbol(raw_sym, str(c.get("code_5") or ""), str(c.get("code_4") or ""))
+                if not sym:
+                    continue
+                name = str(c.get("name") or names.get(code5) or code5 or sym).strip()
+                sector = str(c.get("sector") or sectors.get(code5) or default_sector).strip()
+                if code5:
+                    names.setdefault(code5, name)
+                    sectors.setdefault(code5, sector)
+                items.append({
+                    "symbol": sym,
+                    "code5": code5,
+                    "name": name,
+                    "sector": sector,
+                })
+            return items, names, sectors
+
+        # 相容純字典格式 { "09880.HK": "優必選" }
+        for k, v in raw.items():
+            if k in ("index", "index_name", "as_of", "total_weight_pct", "stock_names", "stock_names_5digit", "sector_map"):
+                continue
+            if isinstance(v, str):
+                code5 = normalize_code5(raw_sym=str(k))
+                sym = normalize_hk_symbol(str(k))
+                items.append({
+                    "symbol": sym,
+                    "code5": code5,
+                    "name": v.strip(),
+                    "sector": default_sector,
+                })
+    elif isinstance(raw, list):
+        for c in raw:
+            if isinstance(c, dict):
+                raw_sym = str(c.get("yf_ticker") or c.get("ticker") or c.get("symbol") or "").strip()
+                code5 = normalize_code5(raw_sym=raw_sym, code_5=str(c.get("code_5") or ""))
+                sym = normalize_hk_symbol(raw_sym, str(c.get("code_5") or ""))
+                if sym:
+                    items.append({
+                        "symbol": sym,
+                        "code5": code5,
+                        "name": str(c.get("name") or code5 or sym).strip(),
+                        "sector": str(c.get("sector") or default_sector).strip(),
+                    })
+
+    return items, names, sectors
 
 
 def build_watchlist() -> list[dict]:
-    name_map = load_stock_names()
-    ccass_list = fetch_ccass_codes(name_map)
+    name_overrides = load_override_map(STOCK_NAMES_PATH)
+    sector_overrides = load_override_map(STOCK_SECTORS_PATH)
+
+    hsbio_items, hsbio_names, hsbio_sectors = load_json_watchlist(HSBIO_PATH, "生科醫藥 (HSBIO)")
+    robotics_items, robotics_names, robotics_sectors = load_json_watchlist(ROBOTICS_PATH, "機器人")
+
+    merged_names = {**hsbio_names, **robotics_names, **name_overrides}
+    merged_sectors = {**hsbio_sectors, **robotics_sectors, **sector_overrides}
+
     seen = set()
-    merged = []
-    for item in CORE_WATCHLIST + ccass_list:
+    watchlist: list[dict] = []
+
+    for item in hsbio_items + robotics_items:
         sym = item["symbol"].upper()
-        if sym not in seen:
-            seen.add(sym)
-            code5 = sym.replace(".HK", "").zfill(5)
-            merged.append({
-                "symbol": sym,
-                "name": name_map.get(code5, item["name"]),
-            })
+        if sym in seen:
+            continue
+        seen.add(sym)
+        code5 = item.get("code5") or normalize_code5(raw_sym=sym)
+        watchlist.append({
+            "symbol": sym,
+            "name": merged_names.get(code5, item["name"]),
+            "sector": merged_sectors.get(code5, item.get("sector", "其他")),
+        })
 
     if MAX_STOCKS > 0:
-        core_syms = {x["symbol"].upper() for x in CORE_WATCHLIST}
-        core = [x for x in merged if x["symbol"] in core_syms]
-        rest = [x for x in merged if x["symbol"] not in core_syms]
-        merged = core + rest[: max(0, MAX_STOCKS - len(core))]
-    return merged
+        watchlist = watchlist[:MAX_STOCKS]
+
+    return watchlist
 
 
 def fetch_ohlcv(ticker: str, period: str, interval: str) -> pd.DataFrame:
@@ -268,6 +292,7 @@ def build_item(item: dict) -> dict:
     return {
         "ticker": ticker,
         "name": item["name"],
+        "sector": item.get("sector", "其他"),
         "timeframes": [
             {"tf": "5 分鐘", **calc_tf(df_5m)},
             {"tf": "4 小時", **calc_tf(df_4h)},
@@ -293,14 +318,14 @@ def main():
                 print(f"[ERR] {done}/{len(watchlist)} {sym}: {e}")
 
     items = [items_by_sym[w["symbol"]] for w in watchlist if w["symbol"] in items_by_sym]
-    first = items[0] if items else {"ticker": "9880.HK", "name": "優必選", "timeframes": []}
+    first = items[0] if items else {"ticker": "6160.HK", "name": "百濟神州", "sector": "生科醫藥 (HSBIO)", "timeframes": []}
 
     payload = {
         "ticker": first["ticker"],
         "name": first["name"],
         "timezone": "Asia/Hong_Kong",
         "updated_at": now_hkt,
-        "source": f"{CCASS_REPO}/data/*_ccass.csv",
+        "source": "data/hsbio.json + data/robotics_dashboard.json",
         "count": len(items),
         "timeframes": first["timeframes"],
         "items": items,
