@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>雙通道多週期儀表板</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background:#0f1419; color:#e6edf3; margin:0; padding:24px; }
+    .card { max-width:900px; margin:0 auto; background:#161d24; border:1px solid #2b3642; border-radius:12px; padding:20px; }
+    h1 { margin:0 0 6px; font-size:20px; }
+    .meta { color:#8b949e; font-size:13px; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:12px 10px; border-bottom:1px solid #26303b; text-align:left; }
+    th { color:#9fb3c8; font-weight:600; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+    .buy, .wave, .stab { background:#137333; color:#fff; }
+    .hot { background:#5f6368; color:#fff; }
+    .wait { background:#2b3642; color:#cfd8dc; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">雙通道多週期結構儀表板</h1>
+    <div class="meta" id="meta">載入中...</div>
+    <table>
+      <thead>
+        <tr>
+          <th>週期</th>
+          <th>現價</th>
+          <th>通道結構</th>
+          <th>動能 RS</th>
+          <th>量能</th>
+          <th>核心訊號</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <script>
+    const clsMap = { "買": "buy", "衍浪": "wave", "企穩": "stab", "過熱": "hot", "觀望": "wait" };
+    fetch("./data.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("title").textContent = `${d.ticker}｜雙通道多週期儀表板`;
+        document.getElementById("meta").textContent = `最後更新：${d.updated_at}`;
+        const tbody = document.getElementById("rows");
+        tbody.innerHTML = d.timeframes.map(x => `
+          <tr>
+            <td><strong>${x.tf}</strong></td>
+            <td>${x.price}</td>
+            <td>${x.channel}</td>
+            <td>${x.rs}</td>
+            <td>${x.volume}</td>
+            <td><span class="badge ${clsMap[x.signal] || "wait"}">${x.signal}</span></td>
+          </tr>
+        `).join("");
+      });
+  </script>
+</body>
+</html>
+
