@@ -2,7 +2,7 @@
   "ticker": "6160.HK",
   "name": "百濟神州",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-28 20:58 HKT",
+  "updated_at": "2026-12-28 21:00 HKT",
   "source": "data/robotics_dashboard.json + data/hsbio.json",
   "count": 30,
   "robotics_count": 0,
