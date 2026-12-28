@@ -19,8 +19,34 @@ ROBOTICS_PATH = os.getenv("ROBOTICS_PATH", "data/robotics_dashboard.json")
 STOCK_NAMES_PATH = os.getenv("STOCK_NAMES_PATH", "data/stock_names.json")
 STOCK_SECTORS_PATH = os.getenv("STOCK_SECTORS_PATH", "data/stock_sectors.json")
 
+META_KEYS = {
+    "index",
+    "index_name",
+    "as_of",
+    "as_of_constituents",
+    "updated_at",
+    "updated_at_hkt",
+    "total_weight_pct",
+    "count",
+    "source",
+    "timezone",
+    "stock_names",
+    "stock_names_5digit",
+    "sector_map",
+    "constituents",
+    "items",
+}
 
-def normalize_hk_symbol(raw_sym: str, code_5: str = "", code_4: str = "") -> str:
+
+def normalize_code5(raw_sym: str = "", code_5: str = "", code_4: str = "") -> str:
+    for val in (code_5, str(raw_sym or "").replace(".HK", "").replace(".hk", ""), code_4):
+        s = str(val or "").strip().upper()
+        if s.isdigit():
+            return s.zfill(5)
+    return ""
+
+
+def normalize_hk_symbol(raw_sym: str = "", code_5: str = "", code_4: str = "") -> str:
     sym = str(raw_sym or "").strip().upper()
     if sym:
         if sym.endswith(".HK"):
@@ -30,19 +56,11 @@ def normalize_hk_symbol(raw_sym: str, code_5: str = "", code_4: str = "") -> str
             return sym
         if sym.isdigit():
             return f"{int(sym):04d}.HK"
-        return f"{sym}.HK"
+        return ""
 
-    code = str(code_5 or code_4 or "").strip()
-    if code.startswith("0") and len(code) == 5:
-        code = code[1:]
-    return f"{int(code):04d}.HK" if code.isdigit() else f"{code}.HK"
-
-
-def normalize_code5(raw_sym: str = "", code_5: str = "", code_4: str = "") -> str:
-    for val in (code_5, raw_sym.replace(".HK", ""), code_4):
-        s = str(val or "").strip().upper()
-        if s.isdigit():
-            return s.zfill(5)
+    code5 = normalize_code5(raw_sym="", code_5=code_5, code_4=code_4)
+    if code5:
+        return f"{int(code5):04d}.HK"
     return ""
 
 
@@ -55,17 +73,17 @@ def load_override_map(path: str) -> dict[str, str]:
             raw = json.load(f)
         if isinstance(raw, dict):
             for k, v in raw.items():
-                code = str(k).upper().replace(".HK", "").strip()
-                if code.isdigit():
-                    code = code.zfill(5)
-                if v:
-                    mapping[code] = str(v).strip()
+                code5 = normalize_code5(raw_sym=str(k))
+                if code5 and v:
+                    mapping[code5] = str(v).strip()
     except Exception as e:
         print(f"[WARN] 讀取 {path} 失敗: {e}")
     return mapping
 
 
-def load_json_watchlist(path: str, default_sector: str) -> tuple[list[dict], dict[str, str], dict[str, str]]:
+def load_json_watchlist(
+    path: str, default_sector: str
+) -> tuple[list[dict], dict[str, str], dict[str, str]]:
     items: list[dict] = []
     names: dict[str, str] = {}
     sectors: dict[str, str] = {}
@@ -82,16 +100,17 @@ def load_json_watchlist(path: str, default_sector: str) -> tuple[list[dict], dic
         return items, names, sectors
 
     if isinstance(raw, dict):
-        for k, v in raw.get("stock_names_5digit", {}).items():
-            if v:
-                names[str(k).strip().zfill(5)] = str(v).strip()
+        for k, v in (raw.get("stock_names_5digit") or {}).items():
+            c5 = normalize_code5(code_5=str(k))
+            if c5 and v:
+                names[c5] = str(v).strip()
 
-        for k, v in raw.get("stock_names", {}).items():
+        for k, v in (raw.get("stock_names") or {}).items():
             c5 = normalize_code5(raw_sym=str(k))
             if c5 and v:
                 names.setdefault(c5, str(v).strip())
 
-        for k, v in raw.get("sector_map", {}).items():
+        for k, v in (raw.get("sector_map") or {}).items():
             c5 = normalize_code5(raw_sym=str(k))
             if c5 and v:
                 sectors[c5] = str(v).strip()
@@ -102,19 +121,16 @@ def load_json_watchlist(path: str, default_sector: str) -> tuple[list[dict], dic
                 if not isinstance(c, dict):
                     continue
                 raw_sym = str(c.get("yf_ticker") or c.get("ticker") or c.get("symbol") or "").strip()
-                code5 = normalize_code5(
-                    raw_sym=raw_sym,
-                    code_5=str(c.get("code_5") or ""),
-                    code_4=str(c.get("code_4") or ""),
-                )
-                sym = normalize_hk_symbol(raw_sym, str(c.get("code_5") or ""), str(c.get("code_4") or ""))
-                if not sym:
+                c5 = str(c.get("code_5") or "").strip()
+                c4 = str(c.get("code_4") or "").strip()
+                code5 = normalize_code5(raw_sym=raw_sym, code_5=c5, code_4=c4)
+                sym = normalize_hk_symbol(raw_sym=raw_sym, code_5=c5, code_4=c4)
+                if not sym or not code5:
                     continue
-                name = str(c.get("name") or names.get(code5) or code5 or sym).strip()
+                name = str(c.get("name") or names.get(code5) or code5).strip()
                 sector = str(c.get("sector") or sectors.get(code5) or default_sector).strip()
-                if code5:
-                    names.setdefault(code5, name)
-                    sectors.setdefault(code5, sector)
+                names.setdefault(code5, name)
+                sectors.setdefault(code5, sector)
                 items.append({
                     "symbol": sym,
                     "code5": code5,
@@ -123,32 +139,47 @@ def load_json_watchlist(path: str, default_sector: str) -> tuple[list[dict], dic
                 })
             return items, names, sectors
 
-        # 相容純字典格式 { "09880.HK": "優必選" }
         for k, v in raw.items():
-            if k in ("index", "index_name", "as_of", "total_weight_pct", "stock_names", "stock_names_5digit", "sector_map"):
+            key_norm = str(k).strip().lower()
+            if key_norm in META_KEYS:
+                continue
+            code5 = normalize_code5(raw_sym=str(k))
+            sym = normalize_hk_symbol(raw_sym=str(k))
+            if not code5 or not sym:
                 continue
             if isinstance(v, str):
-                code5 = normalize_code5(raw_sym=str(k))
-                sym = normalize_hk_symbol(str(k))
                 items.append({
                     "symbol": sym,
                     "code5": code5,
-                    "name": v.strip(),
-                    "sector": default_sector,
+                    "name": v.strip() or code5,
+                    "sector": sectors.get(code5, default_sector),
+                })
+            elif isinstance(v, dict):
+                name = str(v.get("name") or names.get(code5) or code5).strip()
+                sector = str(v.get("sector") or sectors.get(code5) or default_sector).strip()
+                items.append({
+                    "symbol": sym,
+                    "code5": code5,
+                    "name": name,
+                    "sector": sector,
                 })
     elif isinstance(raw, list):
         for c in raw:
-            if isinstance(c, dict):
-                raw_sym = str(c.get("yf_ticker") or c.get("ticker") or c.get("symbol") or "").strip()
-                code5 = normalize_code5(raw_sym=raw_sym, code_5=str(c.get("code_5") or ""))
-                sym = normalize_hk_symbol(raw_sym, str(c.get("code_5") or ""))
-                if sym:
-                    items.append({
-                        "symbol": sym,
-                        "code5": code5,
-                        "name": str(c.get("name") or code5 or sym).strip(),
-                        "sector": str(c.get("sector") or default_sector).strip(),
-                    })
+            if not isinstance(c, dict):
+                continue
+            raw_sym = str(c.get("yf_ticker") or c.get("ticker") or c.get("symbol") or "").strip()
+            c5 = str(c.get("code_5") or "").strip()
+            c4 = str(c.get("code_4") or "").strip()
+            code5 = normalize_code5(raw_sym=raw_sym, code_5=c5, code_4=c4)
+            sym = normalize_hk_symbol(raw_sym=raw_sym, code_5=c5, code_4=c4)
+            if not sym or not code5:
+                continue
+            items.append({
+                "symbol": sym,
+                "code5": code5,
+                "name": str(c.get("name") or code5).strip(),
+                "sector": str(c.get("sector") or default_sector).strip(),
+            })
 
     return items, names, sectors
 
@@ -219,7 +250,6 @@ def calc_tf(df: pd.DataFrame) -> dict:
     close = df["Close"]
     open_p = df["Open"]
     high = df["High"]
-    low = df["Low"]
     vol = df["Volume"]
 
     ema_f1 = close.ewm(span=10, adjust=False).mean()
@@ -236,7 +266,7 @@ def calc_tf(df: pd.DataFrame) -> dict:
 
     cross_up = (ema_f1 > ema_f2) & (ema_f1.shift(1) <= ema_f2.shift(1))
     cond_buy = cross_up & (close > ema_s1) & vol_surge & green
-    cond_wave = macro_bull & short_bull & (low <= ema_f2 * 1.01) & (close > ema_f1) & green & (~cond_buy)
+    cond_wave = macro_bull & short_bull & (high >= ema_f2 * 0.99) & (close > ema_f1) & green & (~cond_buy)
     cond_stab = macro_bull & (close.shift(1) < ema_f2.shift(1)) & (close > ema_f2) & green & (~cond_buy) & (~cond_wave)
     over_ext = (close > ema_f1 * 1.15) & (high == high.rolling(10).max())
 
@@ -318,7 +348,12 @@ def main():
                 print(f"[ERR] {done}/{len(watchlist)} {sym}: {e}")
 
     items = [items_by_sym[w["symbol"]] for w in watchlist if w["symbol"] in items_by_sym]
-    first = items[0] if items else {"ticker": "6160.HK", "name": "百濟神州", "sector": "生科醫藥 (HSBIO)", "timeframes": []}
+    first = items[0] if items else {
+        "ticker": "6160.HK",
+        "name": "百濟神州",
+        "sector": "生科醫藥 (HSBIO)",
+        "timeframes": [],
+    }
 
     payload = {
         "ticker": first["ticker"],
