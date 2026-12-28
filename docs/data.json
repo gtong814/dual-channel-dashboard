@@ -2,15 +2,15 @@
   "ticker": "9880.HK",
   "name": "優必選",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-28 18:03 HKT",
+  "updated_at": "2026-12-28 20:07 HKT",
   "source": "gtong814/hk-ccass-dashboard/data/*_ccass.csv",
   "count": 80,
   "timeframes": [
     {
       "tf": "5 分鐘",
-      "price": 0.0,
-      "channel": "無資料",
-      "volume": "一般",
+      "price": 72.45,
+      "channel": "偏空",
+      "volume": "縮量",
       "signal": "觀望"
     },
     {
@@ -35,9 +35,9 @@
       "timeframes": [
         {
           "tf": "5 分鐘",
-          "price": 0.0,
-          "channel": "無資料",
-          "volume": "一般",
+          "price": 72.45,
+          "channel": "偏空",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -98,7 +98,7 @@
           "tf": "4 小時",
           "price": 6.08,
           "channel": "雙多",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -361,7 +361,7 @@
           "tf": "5 分鐘",
           "price": 4.95,
           "channel": "中多",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -382,7 +382,7 @@
     },
     {
       "ticker": "0010.HK",
-      "name": "00010",
+      "name": "恒隆集團",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -436,13 +436,13 @@
     },
     {
       "ticker": "0013.HK",
-      "name": "00013",
+      "name": "和黃醫藥",
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 21.6,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -463,13 +463,13 @@
     },
     {
       "ticker": "0014.HK",
-      "name": "00014",
+      "name": "希慎興業",
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 14.94,
           "channel": "偏空",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -598,7 +598,7 @@
     },
     {
       "ticker": "0023.HK",
-      "name": "00023",
+      "name": "東亞銀行",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -652,7 +652,7 @@
     },
     {
       "ticker": "0035.HK",
-      "name": "00035",
+      "name": "遠東發展",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -679,7 +679,7 @@
     },
     {
       "ticker": "0038.HK",
-      "name": "00038",
+      "name": "第一拖拉機股份",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -706,7 +706,7 @@
     },
     {
       "ticker": "0041.HK",
-      "name": "00041",
+      "name": "鷹君",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -733,7 +733,7 @@
     },
     {
       "ticker": "0042.HK",
-      "name": "00042",
+      "name": "東北電氣",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -787,7 +787,7 @@
     },
     {
       "ticker": "0059.HK",
-      "name": "00059",
+      "name": "安捷利實業",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -841,7 +841,7 @@
     },
     {
       "ticker": "0068.HK",
-      "name": "00068",
+      "name": "利興發展",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -868,7 +868,7 @@
     },
     {
       "ticker": "0069.HK",
-      "name": "00069",
+      "name": "香格里拉（亞洲）",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -895,7 +895,7 @@
     },
     {
       "ticker": "0081.HK",
-      "name": "00081",
+      "name": "中國海外諾德安達",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -922,7 +922,7 @@
     },
     {
       "ticker": "0083.HK",
-      "name": "00083",
+      "name": "信和置業",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -949,7 +949,7 @@
     },
     {
       "ticker": "0086.HK",
-      "name": "00086",
+      "name": "新鴻基公司",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -976,7 +976,7 @@
     },
     {
       "ticker": "0087.HK",
-      "name": "00087",
+      "name": "太古地產",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -1003,7 +1003,7 @@
     },
     {
       "ticker": "0095.HK",
-      "name": "00095",
+      "name": "綠景中國地產",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -1030,7 +1030,7 @@
     },
     {
       "ticker": "0100.HK",
-      "name": "00100",
+      "name": "白花油",
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -1063,7 +1063,7 @@
           "tf": "5 分鐘",
           "price": 6.07,
           "channel": "中多",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -1198,7 +1198,7 @@
           "tf": "5 分鐘",
           "price": 2.72,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -1475,7 +1475,7 @@
           "tf": "4 小時",
           "price": 0.09,
           "channel": "偏空",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -1603,7 +1603,7 @@
           "tf": "5 分鐘",
           "price": 11.67,
           "channel": "雙多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -1630,7 +1630,7 @@
           "tf": "5 分鐘",
           "price": 1.27,
           "channel": "偏空",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -1792,7 +1792,7 @@
           "tf": "5 分鐘",
           "price": 1.09,
           "channel": "中多",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
