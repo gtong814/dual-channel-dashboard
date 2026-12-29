@@ -63,13 +63,13 @@
     }
     .boards-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
     .boards-grid.single {
       grid-template-columns: minmax(0, 1fr);
     }
-    @media (max-width: 1280px) {
+    @media (max-width: 1440px) {
       .boards-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .board-card {
@@ -158,11 +158,12 @@
   </div>
 
   <div class="controls">
-    <button id="tabAll" class="active" data-board="ALL">雙板塊並列</button>
+    <button id="tabAll" class="active" data-board="ALL">三板塊並列</button>
     <button id="tabRobotics" data-board="robotics">機器人板塊</button>
     <button id="tabBiotech" data-board="biotech">醫藥科技板塊</button>
+    <button id="tabShipping" data-board="shipping">航運板塊</button>
     <button id="btn4h1dDouble" type="button">只看 4h + 1d 雙多</button>
-    <input id="searchInput" type="search" placeholder="搜尋名稱或代碼（如 9880 / 6160）" />
+    <input id="searchInput" type="search" placeholder="搜尋名稱或代碼（如 9880 / 6160 / 1919）" />
     <select id="channelFilter" aria-label="篩選通道">
       <option value="ALL">全部通道</option>
       <option value="雙多">雙多</option>
@@ -220,16 +221,39 @@
         </table>
       </div>
     </section>
+
+    <section class="board-card" id="cardShipping">
+      <div class="board-header">
+        <span class="board-title">航運板塊</span>
+        <span class="board-count" id="shippingCount">0 檔</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>股票</th>
+              <th class="tf-col">5 分鐘</th>
+              <th class="tf-col">4 小時</th>
+              <th class="tf-col">日線</th>
+            </tr>
+          </thead>
+          <tbody id="shippingBody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
   <script>
     const boardsGrid = document.getElementById("boardsGrid");
     const cardRobotics = document.getElementById("cardRobotics");
     const cardBiotech = document.getElementById("cardBiotech");
+    const cardShipping = document.getElementById("cardShipping");
     const roboticsBody = document.getElementById("roboticsBody");
     const biotechBody = document.getElementById("biotechBody");
+    const shippingBody = document.getElementById("shippingBody");
     const roboticsCount = document.getElementById("roboticsCount");
     const biotechCount = document.getElementById("biotechCount");
+    const shippingCount = document.getElementById("shippingCount");
     const metaText = document.getElementById("metaText");
     const searchInput = document.getElementById("searchInput");
     const channelFilter = document.getElementById("channelFilter");
@@ -239,7 +263,7 @@
 
     let activeBoard = "ALL";
     let only4h1dDouble = false;
-    let dataCache = { robotics: [], biotech: [] };
+    let dataCache = { robotics: [], biotech: [], shipping: [] };
 
     function escapeHtml(s) {
       return String(s ?? "")
@@ -343,16 +367,20 @@
 
       cardRobotics.style.display = (activeBoard === "ALL" || activeBoard === "robotics") ? "" : "none";
       cardBiotech.style.display = (activeBoard === "ALL" || activeBoard === "biotech") ? "" : "none";
+      cardShipping.style.display = (activeBoard === "ALL" || activeBoard === "shipping") ? "" : "none";
       boardsGrid.classList.toggle("single", activeBoard !== "ALL");
 
       const rFiltered = filterList(dataCache.robotics, q, chFilter, mode);
       const bFiltered = filterList(dataCache.biotech, q, chFilter, mode);
+      const sFiltered = filterList(dataCache.shipping, q, chFilter, mode);
 
       roboticsCount.textContent = `${rFiltered.length} / ${dataCache.robotics.length} 檔`;
       biotechCount.textContent = `${bFiltered.length} / ${dataCache.biotech.length} 檔`;
+      shippingCount.textContent = `${sFiltered.length} / ${dataCache.shipping.length} 檔`;
 
       renderTable(roboticsBody, rFiltered);
       renderTable(biotechBody, bFiltered);
+      renderTable(shippingBody, sFiltered);
       syncPresetButton();
     }
 
@@ -364,9 +392,14 @@
         const items = payload.items || [];
         dataCache = {
           robotics: boards.robotics || items.filter((x) => x.board === "robotics"),
-          biotech: boards.biotech || items.filter((x) => x.board !== "robotics"),
+          biotech: boards.biotech || items.filter((x) => x.board === "biotech"),
+          shipping: boards.shipping || items.filter((x) => x.board === "shipping"),
         };
-        metaText.textContent = `更新時間：${payload.updated_at || "-"} | 機器人：${dataCache.robotics.length} 檔 | 醫藥科技：${dataCache.biotech.length} 檔`;
+        metaText.textContent =
+          `更新時間：${payload.updated_at || "-"} | ` +
+          `機器人：${dataCache.robotics.length} 檔 | ` +
+          `醫藥科技：${dataCache.biotech.length} 檔 | ` +
+          `航運：${dataCache.shipping.length} 檔`;
         render();
       } catch (err) {
         metaText.textContent = `載入失敗：${err.message}`;
