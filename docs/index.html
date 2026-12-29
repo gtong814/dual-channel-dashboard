@@ -56,6 +56,11 @@
       background: #234466;
       border-color: #4a83bd;
     }
+    button.preset-active {
+      background: #144d38;
+      border-color: #27c281;
+      color: #c9f7e3;
+    }
     .boards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -156,6 +161,7 @@
     <button id="tabAll" class="active" data-board="ALL">雙板塊並列</button>
     <button id="tabRobotics" data-board="robotics">機器人板塊</button>
     <button id="tabBiotech" data-board="biotech">醫藥科技板塊</button>
+    <button id="btn4h1dDouble" type="button">只看 4h + 1d 雙多</button>
     <input id="searchInput" type="search" placeholder="搜尋名稱或代碼（如 9880 / 6160）" />
     <select id="channelFilter" aria-label="篩選通道">
       <option value="ALL">全部通道</option>
@@ -228,9 +234,11 @@
     const searchInput = document.getElementById("searchInput");
     const channelFilter = document.getElementById("channelFilter");
     const matchMode = document.getElementById("matchMode");
+    const btn4h1dDouble = document.getElementById("btn4h1dDouble");
     const tabButtons = Array.from(document.querySelectorAll(".controls button[data-board]"));
 
     let activeBoard = "ALL";
+    let only4h1dDouble = false;
     let dataCache = { robotics: [], biotech: [] };
 
     function escapeHtml(s) {
@@ -256,6 +264,9 @@
     }
 
     function matchChannel(tf5, tf4, tf1d, chFilter, mode) {
+      if (only4h1dDouble) {
+        return tf4.channel === "雙多" && tf1d.channel === "雙多";
+      }
       if (chFilter === "ALL") return true;
       if (mode === "5M") return tf5.channel === chFilter;
       if (mode === "4H") return tf4.channel === chFilter;
@@ -296,7 +307,7 @@
       `;
     }
 
-    function renderTable(tbody, list, chFilter, mode) {
+    function renderTable(tbody, list) {
       if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="4" style="color:#93a7bd;text-align:center;">沒有符合條件的股票</td></tr>`;
         return;
@@ -321,6 +332,10 @@
       }).join("");
     }
 
+    function syncPresetButton() {
+      btn4h1dDouble.classList.toggle("preset-active", only4h1dDouble);
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const chFilter = channelFilter.value;
@@ -336,8 +351,9 @@
       roboticsCount.textContent = `${rFiltered.length} / ${dataCache.robotics.length} 檔`;
       biotechCount.textContent = `${bFiltered.length} / ${dataCache.biotech.length} 檔`;
 
-      renderTable(roboticsBody, rFiltered, chFilter, mode);
-      renderTable(biotechBody, bFiltered, chFilter, mode);
+      renderTable(roboticsBody, rFiltered);
+      renderTable(biotechBody, bFiltered);
+      syncPresetButton();
     }
 
     async function loadData() {
@@ -357,6 +373,15 @@
       }
     }
 
+    btn4h1dDouble.addEventListener("click", () => {
+      only4h1dDouble = !only4h1dDouble;
+      if (only4h1dDouble) {
+        channelFilter.value = "雙多";
+        matchMode.value = "ALL_TF";
+      }
+      render();
+    });
+
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeBoard = btn.dataset.board;
@@ -366,8 +391,14 @@
     });
 
     searchInput.addEventListener("input", render);
-    channelFilter.addEventListener("change", render);
-    matchMode.addEventListener("change", render);
+    channelFilter.addEventListener("change", () => {
+      only4h1dDouble = false;
+      render();
+    });
+    matchMode.addEventListener("change", () => {
+      only4h1dDouble = false;
+      render();
+    });
 
     loadData();
   </script>
