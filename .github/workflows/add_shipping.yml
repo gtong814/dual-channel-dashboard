@@ -1,0 +1,64 @@
+name: Add HK Shipping Stocks
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-shipping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+
+          SHIPPING = [
+              ("01919.HK", "中遠海控", "集裝箱航運"),
+              ("00316.HK", "東方海外國際", "集裝箱航運"),
+              ("01308.HK", "海豐國際", "集裝箱航運"),
+              ("02510.HK", "德翔海運", "集裝箱航運"),
+              ("02343.HK", "太平洋航運", "乾散貨航運"),
+              ("02409.HK", "洲際船務", "乾散貨航運"),
+              ("01138.HK", "中遠海能", "油輪/能源運輸"),
+              ("01199.HK", "中遠海運港口", "港口/設備"),
+              ("00144.HK", "招商局港口", "港口/設備"),
+              ("06198.HK", "青島港", "港口/設備"),
+              ("00716.HK", "勝獅貨櫃", "港口/設備"),
+          ]
+
+          p = Path("docs/data.json")
+          raw = json.loads(p.read_text(encoding="utf-8"))
+          items = raw if isinstance(raw, list) else next(v for v in raw.values() if isinstance(v, list))
+          existing = {x.get("ticker") for x in items}
+
+          for ticker, name, sub in SHIPPING:
+              if ticker in existing:
+                  continue
+              items.append({
+                  "ticker": ticker,
+                  "name": name,
+                  "sector": "航運/港口",
+                  "board": "shipping",
+                  "board_label": f"航運板塊（{sub}）",
+                  "timeframes": [
+                      {"tf": "5 分鐘", "price": None, "channel": "觀望", "volume": "一般", "signal": "觀望"},
+                      {"tf": "4 小時", "price": None, "channel": "觀望", "volume": "一般", "signal": "觀望"},
+                      {"tf": "日線",   "price": None, "channel": "觀望", "volume": "一般", "signal": "觀望"},
+                  ],
+              })
+
+          p.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Total:", len(items))
+          EOF
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json
+          git diff --quiet || git commit -m "chore: add HK shipping stocks"
+          git push
