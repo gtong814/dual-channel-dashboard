@@ -15,6 +15,7 @@ REQUEST_DELAY = float(os.getenv("REQUEST_DELAY", "0.2"))
 
 HSBIO_PATH = os.getenv("HSBIO_PATH", "data/hsbio.json")
 ROBOTICS_PATH = os.getenv("ROBOTICS_PATH", "data/robotics_dashboard.json")
+SHIPPING_PATH = os.getenv("SHIPPING_PATH", "data/shipping_dashboard.json")
 
 STOCK_NAMES_PATH = os.getenv("STOCK_NAMES_PATH", "data/stock_names.json")
 STOCK_SECTORS_PATH = os.getenv("STOCK_SECTORS_PATH", "data/stock_sectors.json")
@@ -224,14 +225,20 @@ def build_watchlist() -> list[dict]:
         board_label="醫藥科技板塊",
         default_sector="生科醫藥 (HSBIO)",
     )
+    shipping_items, shipping_names, shipping_sectors = load_json_watchlist(
+        SHIPPING_PATH,
+        board="shipping",
+        board_label="航運板塊",
+        default_sector="航運/港口",
+    )
 
-    merged_names = {**robotics_names, **biotech_names, **name_overrides}
-    merged_sectors = {**robotics_sectors, **biotech_sectors, **sector_overrides}
+    merged_names = {**robotics_names, **biotech_names, **shipping_names, **name_overrides}
+    merged_sectors = {**robotics_sectors, **biotech_sectors, **shipping_sectors, **sector_overrides}
 
-    seen_by_board: dict[str, set[str]] = {"robotics": set(), "biotech": set()}
+    seen_by_board: dict[str, set[str]] = {"robotics": set(), "biotech": set(), "shipping": set()}
     watchlist: list[dict] = []
 
-    for item in robotics_items + biotech_items:
+    for item in robotics_items + biotech_items + shipping_items:
         board = item["board"]
         sym = item["symbol"].upper()
         if sym in seen_by_board.setdefault(board, set()):
@@ -249,7 +256,11 @@ def build_watchlist() -> list[dict]:
     if MAX_STOCKS > 0:
         watchlist = watchlist[:MAX_STOCKS]
 
-    print(f"[INFO] 載入完成：機器人 {len(seen_by_board['robotics'])} 檔，醫藥科技 {len(seen_by_board['biotech'])} 檔")
+    print(
+        f"[INFO] 載入完成：機器人 {len(seen_by_board['robotics'])} 檔，"
+        f"醫藥科技 {len(seen_by_board['biotech'])} 檔，"
+        f"航運 {len(seen_by_board['shipping'])} 檔"
+    )
     return watchlist
 
 
@@ -397,6 +408,7 @@ def main():
     ]
     robotics_items = [x for x in items if x.get("board") == "robotics"]
     biotech_items = [x for x in items if x.get("board") == "biotech"]
+    shipping_items = [x for x in items if x.get("board") == "shipping"]
 
     first = items[0] if items else {
         "ticker": "9880.HK",
@@ -412,14 +424,16 @@ def main():
         "name": first["name"],
         "timezone": "Asia/Hong_Kong",
         "updated_at": now_hkt,
-        "source": "data/robotics_dashboard.json + data/hsbio.json",
+        "source": "data/robotics_dashboard.json + data/hsbio.json + data/shipping_dashboard.json",
         "count": len(items),
         "robotics_count": len(robotics_items),
         "biotech_count": len(biotech_items),
+        "shipping_count": len(shipping_items),
         "timeframes": first["timeframes"],
         "boards": {
             "robotics": robotics_items,
             "biotech": biotech_items,
+            "shipping": shipping_items,
         },
         "items": items,
     }
