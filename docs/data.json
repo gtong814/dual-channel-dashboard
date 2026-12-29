@@ -2,11 +2,12 @@
   "ticker": "9880.HK",
   "name": "優必選",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2026-12-29 19:11 HKT",
-  "source": "data/robotics_dashboard.json + data/hsbio.json",
-  "count": 73,
+  "updated_at": "2026-12-29 20:50 HKT",
+  "source": "data/robotics_dashboard.json + data/hsbio.json + data/shipping_dashboard.json",
+  "count": 84,
   "robotics_count": 43,
   "biotech_count": 30,
+  "shipping_count": 11,
   "timeframes": [
     {
       "tf": "5 分鐘",
@@ -2224,6 +2225,338 @@
           }
         ]
       }
+    ],
+    "shipping": [
+      {
+        "ticker": "1919.HK",
+        "name": "中遠海控",
+        "sector": "集裝箱航運",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 18.72,
+            "channel": "中多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 18.72,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
+          },
+          {
+            "tf": "日線",
+            "price": 18.72,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
+          }
+        ]
+      },
+      {
+        "ticker": "0316.HK",
+        "name": "東方海外國際",
+        "sector": "集裝箱航運",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 152.4,
+            "channel": "中多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 152.4,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 152.4,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
+          }
+        ]
+      },
+      {
+        "ticker": "1308.HK",
+        "name": "海豐國際",
+        "sector": "集裝箱航運",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 45.16,
+            "channel": "中多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 45.16,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 45.16,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
+          }
+        ]
+      },
+      {
+        "ticker": "2510.HK",
+        "name": "德翔海運",
+        "sector": "集裝箱航運",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 12.9,
+            "channel": "中多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 12.9,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 12.9,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
+          }
+        ]
+      },
+      {
+        "ticker": "2343.HK",
+        "name": "太平洋航運",
+        "sector": "乾散貨航運",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 3.67,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 3.67,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 3.67,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
+          }
+        ]
+      },
+      {
+        "ticker": "2409.HK",
+        "name": "洲際船務",
+        "sector": "乾散貨航運",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 5.63,
+            "channel": "雙多",
+            "volume": "放量",
+            "signal": "衍浪"
+          },
+          {
+            "tf": "4 小時",
+            "price": 5.63,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 5.63,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
+          }
+        ]
+      },
+      {
+        "ticker": "1138.HK",
+        "name": "中遠海能",
+        "sector": "油輪/能源運輸",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 15.86,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 15.86,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 15.86,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          }
+        ]
+      },
+      {
+        "ticker": "1199.HK",
+        "name": "中遠海運港口",
+        "sector": "港口/設備",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 7.25,
+            "channel": "中多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 7.25,
+            "channel": "雙多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 7.25,
+            "channel": "雙多",
+            "volume": "一般",
+            "signal": "衍浪"
+          }
+        ]
+      },
+      {
+        "ticker": "0144.HK",
+        "name": "招商局港口",
+        "sector": "港口/設備",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 20.02,
+            "channel": "雙多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 20.02,
+            "channel": "雙多",
+            "volume": "放量",
+            "signal": "衍浪"
+          },
+          {
+            "tf": "日線",
+            "price": 20.02,
+            "channel": "雙多",
+            "volume": "一般",
+            "signal": "衍浪"
+          }
+        ]
+      },
+      {
+        "ticker": "6198.HK",
+        "name": "青島港",
+        "sector": "港口/設備",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 8.8,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 8.8,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 8.8,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
+          }
+        ]
+      },
+      {
+        "ticker": "0716.HK",
+        "name": "勝獅貨櫃",
+        "sector": "港口/設備",
+        "board": "shipping",
+        "board_label": "航運板塊",
+        "timeframes": [
+          {
+            "tf": "5 分鐘",
+            "price": 0.37,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "4 小時",
+            "price": 0.37,
+            "channel": "短多",
+            "volume": "放量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "日線",
+            "price": 0.37,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
+          }
+        ]
+      }
     ]
   },
   "items": [
@@ -4413,6 +4746,336 @@
           "price": 41.6,
           "channel": "偏空",
           "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1919.HK",
+      "name": "中遠海控",
+      "sector": "集裝箱航運",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 18.72,
+          "channel": "中多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 18.72,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
+        },
+        {
+          "tf": "日線",
+          "price": 18.72,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
+        }
+      ]
+    },
+    {
+      "ticker": "0316.HK",
+      "name": "東方海外國際",
+      "sector": "集裝箱航運",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 152.4,
+          "channel": "中多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 152.4,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 152.4,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1308.HK",
+      "name": "海豐國際",
+      "sector": "集裝箱航運",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 45.16,
+          "channel": "中多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 45.16,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 45.16,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
+        }
+      ]
+    },
+    {
+      "ticker": "2510.HK",
+      "name": "德翔海運",
+      "sector": "集裝箱航運",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 12.9,
+          "channel": "中多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 12.9,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 12.9,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
+        }
+      ]
+    },
+    {
+      "ticker": "2343.HK",
+      "name": "太平洋航運",
+      "sector": "乾散貨航運",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 3.67,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 3.67,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 3.67,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "2409.HK",
+      "name": "洲際船務",
+      "sector": "乾散貨航運",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 5.63,
+          "channel": "雙多",
+          "volume": "放量",
+          "signal": "衍浪"
+        },
+        {
+          "tf": "4 小時",
+          "price": 5.63,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 5.63,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1138.HK",
+      "name": "中遠海能",
+      "sector": "油輪/能源運輸",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 15.86,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 15.86,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 15.86,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "1199.HK",
+      "name": "中遠海運港口",
+      "sector": "港口/設備",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 7.25,
+          "channel": "中多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 7.25,
+          "channel": "雙多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 7.25,
+          "channel": "雙多",
+          "volume": "一般",
+          "signal": "衍浪"
+        }
+      ]
+    },
+    {
+      "ticker": "0144.HK",
+      "name": "招商局港口",
+      "sector": "港口/設備",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 20.02,
+          "channel": "雙多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 20.02,
+          "channel": "雙多",
+          "volume": "放量",
+          "signal": "衍浪"
+        },
+        {
+          "tf": "日線",
+          "price": 20.02,
+          "channel": "雙多",
+          "volume": "一般",
+          "signal": "衍浪"
+        }
+      ]
+    },
+    {
+      "ticker": "6198.HK",
+      "name": "青島港",
+      "sector": "港口/設備",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 8.8,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 8.8,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 8.8,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        }
+      ]
+    },
+    {
+      "ticker": "0716.HK",
+      "name": "勝獅貨櫃",
+      "sector": "港口/設備",
+      "board": "shipping",
+      "board_label": "航運板塊",
+      "timeframes": [
+        {
+          "tf": "5 分鐘",
+          "price": 0.37,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "4 小時",
+          "price": 0.37,
+          "channel": "短多",
+          "volume": "放量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "日線",
+          "price": 0.37,
+          "channel": "偏空",
+          "volume": "一般",
           "signal": "觀望"
         }
       ]
