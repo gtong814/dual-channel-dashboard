@@ -125,6 +125,24 @@
       width: 148px;
       border-left: 1px solid rgba(255,255,255,0.05);
     }
+    th.tf-col.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    th.tf-col.sortable:hover {
+      background: #1b2d42;
+      color: var(--text);
+    }
+    th.tf-col.sorted {
+      color: #8fd3ff;
+      background: #193048;
+    }
+    .sort-indicator {
+      margin-left: 5px;
+      font-size: 10px;
+      opacity: 0.75;
+    }
     tr:nth-child(even) td { background: var(--row-alt); }
     .stock-main { font-weight: 700; display: block; margin-bottom: 2px; }
     .stock-sub { color: var(--muted); font-size: 11px; }
@@ -215,9 +233,9 @@
           <thead>
             <tr>
               <th>股票</th>
-              <th class="tf-col">5 分鐘</th>
-              <th class="tf-col">4 小時</th>
-              <th class="tf-col">日線</th>
+              <th class="tf-col sortable" data-tf="5m">5 分鐘<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="4h">4 小時<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="1d">日線<span class="sort-indicator"></span></th>
             </tr>
           </thead>
           <tbody id="roboticsBody"></tbody>
@@ -235,9 +253,9 @@
           <thead>
             <tr>
               <th>股票</th>
-              <th class="tf-col">5 分鐘</th>
-              <th class="tf-col">4 小時</th>
-              <th class="tf-col">日線</th>
+              <th class="tf-col sortable" data-tf="5m">5 分鐘<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="4h">4 小時<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="1d">日線<span class="sort-indicator"></span></th>
             </tr>
           </thead>
           <tbody id="biotechBody"></tbody>
@@ -255,9 +273,9 @@
           <thead>
             <tr>
               <th>股票</th>
-              <th class="tf-col">5 分鐘</th>
-              <th class="tf-col">4 小時</th>
-              <th class="tf-col">日線</th>
+              <th class="tf-col sortable" data-tf="5m">5 分鐘<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="4h">4 小時<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="1d">日線<span class="sort-indicator"></span></th>
             </tr>
           </thead>
           <tbody id="shippingBody"></tbody>
@@ -289,9 +307,18 @@
     const sumShown = document.getElementById("sumShown");
     const tabButtons = Array.from(document.querySelectorAll(".controls button[data-board]"));
 
+    const CHANNEL_RANK = {
+      "雙多": 5,
+      "中多": 4,
+      "短多": 3,
+      "無資料": 2,
+      "偏空": 1,
+    };
+
     let activeBoard = "ALL";
     let only4h1dDouble = false;
     let timerId = null;
+    let sortState = { tfKey: null, dir: null };
     let dataCache = { robotics: [], biotech: [], shipping: [] };
 
     function escapeHtml(s) {
@@ -314,6 +341,22 @@
         (tfs || [])[fallbackIdx] ||
         { price: null, channel: "無資料", volume: "一般", signal: "觀望" }
       );
+    }
+
+    function getTfByKey(item, tfKey) {
+      const tfs = item.timeframes || [];
+      if (tfKey === "5m") return pickTf(tfs, "5", 0);
+      if (tfKey === "4h") return pickTf(tfs, "4", 1);
+      return pickTf(tfs, "日", 2);
+    }
+
+    function tfRank(tf) {
+      return CHANNEL_RANK[tf?.channel] ?? 2;
+    }
+
+    function tfPriceValue(tf) {
+      const n = Number(tf?.price);
+      return Number.isFinite(n) && n > 0 ? n : -1;
     }
 
     function formatPrice(v) {
@@ -346,6 +389,40 @@
         if (!q) return true;
         const hay = `${item.name || ""} ${item.ticker || ""} ${item.sector || ""}`.toLowerCase();
         return hay.includes(q);
+      });
+    }
+
+    function sortList(list) {
+      if (!sortState.tfKey || !sortState.dir) return list;
+      const factor = sortState.dir === "desc" ? 1 : -1;
+      return [...list].sort((a, b) => {
+        const tfA = getTfByKey(a, sortState.tfKey);
+        const tfB = getTfByKey(b, sortState.tfKey);
+
+        const rankDiff = tfRank(tfB) - tfRank(tfA);
+        if (rankDiff !== 0) return rankDiff * factor;
+
+        const pA = tfPriceValue(tfA);
+        const pB = tfPriceValue(tfB);
+        if (pA < 0 && pB < 0) return 0;
+        if (pA < 0) return 1;
+        if (pB < 0) return -1;
+        return (pB - pA) * factor;
+      });
+    }
+
+    function syncSortHeaders() {
+      document.querySelectorAll("th.tf-col.sortable").forEach((th) => {
+        const key = th.dataset.tf;
+        const indicator = th.querySelector(".sort-indicator");
+        const active = sortState.tfKey === key && sortState.dir;
+        th.classList.toggle("sorted", Boolean(active));
+        if (!indicator) return;
+        if (!active) {
+          indicator.textContent = "⇅";
+        } else {
+          indicator.textContent = sortState.dir === "desc" ? "▼" : "▲";
+        }
       });
     }
 
@@ -424,9 +501,9 @@
       cardShipping.style.display = (activeBoard === "ALL" || activeBoard === "shipping") ? "" : "none";
       boardsGrid.classList.toggle("single", activeBoard !== "ALL");
 
-      const rFiltered = filterList(dataCache.robotics, q, chFilter, mode);
-      const bFiltered = filterList(dataCache.biotech, q, chFilter, mode);
-      const sFiltered = filterList(dataCache.shipping, q, chFilter, mode);
+      const rFiltered = sortList(filterList(dataCache.robotics, q, chFilter, mode));
+      const bFiltered = sortList(filterList(dataCache.biotech, q, chFilter, mode));
+      const sFiltered = sortList(filterList(dataCache.shipping, q, chFilter, mode));
 
       roboticsCount.textContent = `${rFiltered.length} / ${dataCache.robotics.length} 檔`;
       biotechCount.textContent = `${bFiltered.length} / ${dataCache.biotech.length} 檔`;
@@ -437,6 +514,7 @@
       renderTable(shippingBody, sFiltered);
       updateSummary(rFiltered, bFiltered, sFiltered);
       syncPresetButton();
+      syncSortHeaders();
     }
 
     async function loadData() {
@@ -470,6 +548,20 @@
       const ms = Number(autoRefresh.value || 0);
       if (ms > 0) timerId = setInterval(loadData, ms);
     }
+
+    document.querySelectorAll("th.tf-col.sortable").forEach((th) => {
+      th.addEventListener("click", () => {
+        const tfKey = th.dataset.tf;
+        if (sortState.tfKey !== tfKey) {
+          sortState = { tfKey, dir: "desc" };
+        } else if (sortState.dir === "desc") {
+          sortState = { tfKey, dir: "asc" };
+        } else {
+          sortState = { tfKey: null, dir: null };
+        }
+        render();
+      });
+    });
 
     btn4h1dDouble.addEventListener("click", () => {
       only4h1dDouble = !only4h1dDouble;
