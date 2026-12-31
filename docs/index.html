@@ -12,8 +12,8 @@
       --border: #23374d;
       --text: #e6eef7;
       --muted: #93a7bd;
-      --bull: #27c281;   /* 綠升 */
-      --bear: #ef5b5b;   /* 紅跌 */
+      --bull: #27c281;
+      --bear: #ef5b5b;
       --mid: #f2b84b;
       --tag-bg: #203144;
       --tf-bg: #172636;
@@ -32,10 +32,27 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .title { font-size: 20px; font-weight: 700; }
     .meta { color: var(--muted); font-size: 13px; }
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); }
+    .pill.bull strong { color: var(--bull); }
+    .pill.bear strong { color: var(--bear); }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -52,10 +69,7 @@
     }
     input { min-width: 220px; }
     button { cursor: pointer; }
-    button.active {
-      background: #234466;
-      border-color: #4a83bd;
-    }
+    button.active { background: #234466; border-color: #4a83bd; }
     button.preset-active {
       background: #144d38;
       border-color: #27c281;
@@ -66,9 +80,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
-    .boards-grid.single {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .boards-grid.single { grid-template-columns: minmax(0, 1fr); }
     @media (max-width: 1440px) {
       .boards-grid { grid-template-columns: minmax(0, 1fr); }
     }
@@ -88,10 +100,7 @@
     }
     .board-title { font-size: 16px; font-weight: 700; }
     .board-count { font-size: 12px; color: var(--muted); }
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; }
     table {
       width: 100%;
       min-width: 720px;
@@ -155,13 +164,27 @@
       <div class="title">雙通道多週期儀表板（5m · 4h · 1d 並排）</div>
       <div class="meta" id="metaText">載入中...</div>
     </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="refreshBtn" type="button">立即更新</button>
+      <select id="autoRefresh" aria-label="自動更新頻率">
+        <option value="0">自動更新：關閉</option>
+        <option value="30000">每 30 秒</option>
+        <option value="60000">每 60 秒</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="summary-strip" id="summaryStrip">
+    <span class="pill bull">4h+1d 雙多：<strong id="sumDouble">0</strong></span>
+    <span class="pill bear">日線偏空：<strong id="sumBear">0</strong></span>
+    <span class="pill">顯示中：<strong id="sumShown">0</strong></span>
   </div>
 
   <div class="controls">
-    <button id="tabAll" class="active" data-board="ALL">三板塊並列</button>
-    <button id="tabRobotics" data-board="robotics">機器人板塊</button>
-    <button id="tabBiotech" data-board="biotech">醫藥科技板塊</button>
-    <button id="tabShipping" data-board="shipping">航運板塊</button>
+    <button class="active" data-board="ALL">三板塊並列</button>
+    <button data-board="robotics">機器人板塊</button>
+    <button data-board="biotech">醫藥科技板塊</button>
+    <button data-board="shipping">航運板塊</button>
     <button id="btn4h1dDouble" type="button">只看 4h + 1d 雙多</button>
     <input id="searchInput" type="search" placeholder="搜尋名稱或代碼（如 9880 / 6160 / 1919）" />
     <select id="channelFilter" aria-label="篩選通道">
@@ -259,10 +282,16 @@
     const channelFilter = document.getElementById("channelFilter");
     const matchMode = document.getElementById("matchMode");
     const btn4h1dDouble = document.getElementById("btn4h1dDouble");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const autoRefresh = document.getElementById("autoRefresh");
+    const sumDouble = document.getElementById("sumDouble");
+    const sumBear = document.getElementById("sumBear");
+    const sumShown = document.getElementById("sumShown");
     const tabButtons = Array.from(document.querySelectorAll(".controls button[data-board]"));
 
     let activeBoard = "ALL";
     let only4h1dDouble = false;
+    let timerId = null;
     let dataCache = { robotics: [], biotech: [], shipping: [] };
 
     function escapeHtml(s) {
@@ -281,10 +310,16 @@
 
     function pickTf(tfs, label, fallbackIdx) {
       return (
-        tfs.find((t) => String(t.tf || "").includes(label)) ||
-        tfs[fallbackIdx] ||
-        { price: 0, channel: "無資料", volume: "一般", signal: "觀望" }
+        (tfs || []).find((t) => String(t.tf || "").includes(label)) ||
+        (tfs || [])[fallbackIdx] ||
+        { price: null, channel: "無資料", volume: "一般", signal: "觀望" }
       );
+    }
+
+    function formatPrice(v) {
+      if (v === null || v === undefined || v === "") return "—";
+      const n = Number(v);
+      return Number.isFinite(n) && n > 0 ? n.toFixed(2) : "—";
     }
 
     function matchChannel(tf5, tf4, tf1d, chFilter, mode) {
@@ -317,12 +352,11 @@
     function renderTfCell(tf) {
       const ch = tf.channel || "無資料";
       const cls = channelClass(ch);
-      const price = Number(tf.price || 0).toFixed(2);
       return `
         <td class="tf-col">
           <div class="tf-box">
             <div class="tf-top">
-              <span class="price">${price}</span>
+              <span class="price">${formatPrice(tf.price)}</span>
               <span class="${cls}">${escapeHtml(ch)}</span>
             </div>
             <div class="sub">${escapeHtml(tf.volume || "一般")} · ${escapeHtml(tf.signal || "觀望")}</div>
@@ -360,6 +394,26 @@
       btn4h1dDouble.classList.toggle("preset-active", only4h1dDouble);
     }
 
+    function updateSummary(rF, bF, sF) {
+      const visibleBoards = [
+        ...(activeBoard === "ALL" || activeBoard === "robotics" ? rF : []),
+        ...(activeBoard === "ALL" || activeBoard === "biotech" ? bF : []),
+        ...(activeBoard === "ALL" || activeBoard === "shipping" ? sF : []),
+      ];
+      let doubleCount = 0;
+      let bearCount = 0;
+      for (const item of visibleBoards) {
+        const tfs = item.timeframes || [];
+        const tf4 = pickTf(tfs, "4", 1);
+        const tf1d = pickTf(tfs, "日", 2);
+        if (tf4.channel === "雙多" && tf1d.channel === "雙多") doubleCount++;
+        if (tf1d.channel === "偏空") bearCount++;
+      }
+      sumDouble.textContent = String(doubleCount);
+      sumBear.textContent = String(bearCount);
+      sumShown.textContent = String(visibleBoards.length);
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const chFilter = channelFilter.value;
@@ -381,12 +435,15 @@
       renderTable(roboticsBody, rFiltered);
       renderTable(biotechBody, bFiltered);
       renderTable(shippingBody, sFiltered);
+      updateSummary(rFiltered, bFiltered, sFiltered);
       syncPresetButton();
     }
 
     async function loadData() {
+      refreshBtn.disabled = true;
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const payload = await res.json();
         const boards = payload.boards || {};
         const items = payload.items || [];
@@ -402,8 +459,16 @@
           `航運：${dataCache.shipping.length} 檔`;
         render();
       } catch (err) {
-        metaText.textContent = `載入失敗：${err.message}`;
+        metaText.textContent = `載入失敗：${err.message}（請確認透過 HTTP Server 啟動且同目錄有 data.json）`;
+      } finally {
+        refreshBtn.disabled = false;
       }
+    }
+
+    function resetAutoRefresh() {
+      if (timerId) clearInterval(timerId);
+      const ms = Number(autoRefresh.value || 0);
+      if (ms > 0) timerId = setInterval(loadData, ms);
     }
 
     btn4h1dDouble.addEventListener("click", () => {
@@ -411,6 +476,9 @@
       if (only4h1dDouble) {
         channelFilter.value = "雙多";
         matchMode.value = "ALL_TF";
+      } else {
+        channelFilter.value = "ALL";
+        matchMode.value = "ANY";
       }
       render();
     });
@@ -424,16 +492,13 @@
     });
 
     searchInput.addEventListener("input", render);
-    channelFilter.addEventListener("change", () => {
-      only4h1dDouble = false;
-      render();
-    });
-    matchMode.addEventListener("change", () => {
-      only4h1dDouble = false;
-      render();
-    });
+    channelFilter.addEventListener("change", () => { only4h1dDouble = false; render(); });
+    matchMode.addEventListener("change", () => { only4h1dDouble = false; render(); });
+    refreshBtn.addEventListener("click", loadData);
+    autoRefresh.addEventListener("change", resetAutoRefresh);
 
     loadData();
+    resetAutoRefresh();
   </script>
 </body>
 </html>
