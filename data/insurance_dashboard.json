@@ -1,0 +1,29 @@
+{
+  "board": "insurance",
+  "title": "保險板塊",
+  "updated_at": "2026-12-31 17:45",
+  "items": [
+    { "ticker": "00376.HK", "name": "雲鋒金融", "sector": "保險", "price": 1.59 },
+    { "ticker": "06060.HK", "name": "眾安在綫", "sector": "保險", "price": 8.18 },
+    { "ticker": "02672.HK", "name": "白鴿在線", "sector": "保險", "price": 13.35 },
+    { "ticker": "06963.HK", "name": "陽光保險", "sector": "保險", "price": 3.64 },
+    { "ticker": "01828.HK", "name": "富衛集團", "sector": "保險", "price": 37.16 },
+    { "ticker": "01339.HK", "name": "中國人民保險集團", "sector": "保險", "price": 5.63 },
+    { "ticker": "00966.HK", "name": "中國太平", "sector": "保險", "price": 17.69 },
+    { "ticker": "02328.HK", "name": "中國財險", "sector": "保險", "price": 17.87 },
+    { "ticker": "02378.HK", "name": "保誠", "sector": "保險", "price": 96.3 },
+    { "ticker": "02318.HK", "name": "中國平安", "sector": "保險", "price": 52.65 },
+    { "ticker": "02628.HK", "name": "中國人壽", "sector": "保險", "price": 23.46 },
+    { "ticker": "00662.HK", "name": "亞洲金融", "sector": "保險", "price": 4.5 },
+    { "ticker": "01471.HK", "name": "眾淼控股", "sector": "保險", "price": 8.5 },
+    { "ticker": "02601.HK", "name": "中國太保", "sector": "保險", "price": 27.56 },
+    { "ticker": "01299.HK", "name": "友邦保險", "sector": "保險", "price": 73.7 },
+    { "ticker": "81299.HK", "name": "友邦保險 - R", "sector": "保險", "price": 62.55 },
+    { "ticker": "82318.HK", "name": "中國平安 - R", "sector": "保險", "price": 44.56 },
+    { "ticker": "02621.HK", "name": "手回集團", "sector": "保險", "price": 1.865 },
+    { "ticker": "01336.HK", "name": "新華保險", "sector": "保險", "price": 36.98 },
+    { "ticker": "01508.HK", "name": "中國再保險", "sector": "保險", "price": 1.195 },
+    { "ticker": "00945.HK", "name": "宏利金融 - S", "sector": "保險", "price": 318.8 },
+    { "ticker": "00222.HK", "name": "閩信集團", "sector": "保險", "price": 3.4 }
+  ]
+}
