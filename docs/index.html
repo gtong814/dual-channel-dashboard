@@ -77,11 +77,11 @@
     }
     .boards-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
     .boards-grid.single { grid-template-columns: minmax(0, 1fr); }
-    @media (max-width: 1440px) {
+    @media (max-width: 1100px) {
       .boards-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .board-card {
@@ -199,12 +199,13 @@
   </div>
 
   <div class="controls">
-    <button class="active" data-board="ALL">三板塊並列</button>
+    <button class="active" data-board="ALL">四板塊並列</button>
     <button data-board="robotics">機器人板塊</button>
     <button data-board="biotech">醫藥科技板塊</button>
     <button data-board="shipping">航運板塊</button>
+    <button data-board="insurance">保險板塊</button>
     <button id="btn4h1dDouble" type="button">只看 4h + 1d 雙多</button>
-    <input id="searchInput" type="search" placeholder="搜尋名稱或代碼（如 9880 / 6160 / 1919）" />
+    <input id="searchInput" type="search" placeholder="搜尋名稱或代碼（如 01299 / 02318 / 9880）" />
     <select id="channelFilter" aria-label="篩選通道">
       <option value="ALL">全部通道</option>
       <option value="雙多">雙多</option>
@@ -282,19 +283,72 @@
         </table>
       </div>
     </section>
+
+    <section class="board-card" id="cardInsurance">
+      <div class="board-header">
+        <span class="board-title">保險板塊</span>
+        <span class="board-count" id="insuranceCount">0 檔</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>股票</th>
+              <th class="tf-col sortable" data-tf="5m">5 分鐘<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="4h">4 小時<span class="sort-indicator"></span></th>
+              <th class="tf-col sortable" data-tf="1d">日線<span class="sort-indicator"></span></th>
+            </tr>
+          </thead>
+          <tbody id="insuranceBody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
   <script>
+    const FALLBACK_INSURANCE = [
+      ["00376.HK", "雲鋒金融", 1.590],
+      ["06060.HK", "眾安在綫", 8.180],
+      ["02672.HK", "白鴿在線", 13.350],
+      ["06963.HK", "陽光保險", 3.640],
+      ["01828.HK", "富衛集團", 37.160],
+      ["01339.HK", "中國人民保險集團", 5.630],
+      ["00966.HK", "中國太平", 17.690],
+      ["02328.HK", "中國財險", 17.870],
+      ["02378.HK", "保誠", 96.300],
+      ["02318.HK", "中國平安", 52.650],
+      ["02628.HK", "中國人壽", 23.460],
+      ["00662.HK", "亞洲金融", 4.500],
+      ["01471.HK", "眾淼控股", 8.500],
+      ["02601.HK", "中國太保", 27.560],
+      ["01299.HK", "友邦保險", 73.700],
+      ["81299.HK", "友邦保險 - R", 62.550],
+      ["82318.HK", "中國平安 - R", 44.560],
+      ["02621.HK", "手回集團", 1.865],
+      ["01336.HK", "新華保險", 36.980],
+      ["01508.HK", "中國再保險", 1.195],
+      ["00945.HK", "宏利金融 - S", 318.800],
+      ["00222.HK", "閩信集團", 3.400],
+    ].map(([ticker, name, price]) => ({
+      board: "insurance",
+      ticker,
+      name,
+      sector: "保險",
+      timeframes: [
+        { tf: "5m", price, channel: "無資料", volume: "一般", signal: "觀望" },
+        { tf: "4h", price, channel: "無資料", volume: "一般", signal: "觀望" },
+        { tf: "日線", price, channel: "無資料", volume: "一般", signal: "觀望" },
+      ],
+    }));
+
+    const BOARD_DEFS = [
+      { key: "robotics", card: document.getElementById("cardRobotics"), body: document.getElementById("roboticsBody"), count: document.getElementById("roboticsCount") },
+      { key: "biotech", card: document.getElementById("cardBiotech"), body: document.getElementById("biotechBody"), count: document.getElementById("biotechCount") },
+      { key: "shipping", card: document.getElementById("cardShipping"), body: document.getElementById("shippingBody"), count: document.getElementById("shippingCount") },
+      { key: "insurance", card: document.getElementById("cardInsurance"), body: document.getElementById("insuranceBody"), count: document.getElementById("insuranceCount") },
+    ];
+
     const boardsGrid = document.getElementById("boardsGrid");
-    const cardRobotics = document.getElementById("cardRobotics");
-    const cardBiotech = document.getElementById("cardBiotech");
-    const cardShipping = document.getElementById("cardShipping");
-    const roboticsBody = document.getElementById("roboticsBody");
-    const biotechBody = document.getElementById("biotechBody");
-    const shippingBody = document.getElementById("shippingBody");
-    const roboticsCount = document.getElementById("roboticsCount");
-    const biotechCount = document.getElementById("biotechCount");
-    const shippingCount = document.getElementById("shippingCount");
     const metaText = document.getElementById("metaText");
     const searchInput = document.getElementById("searchInput");
     const channelFilter = document.getElementById("channelFilter");
@@ -307,19 +361,13 @@
     const sumShown = document.getElementById("sumShown");
     const tabButtons = Array.from(document.querySelectorAll(".controls button[data-board]"));
 
-    const CHANNEL_RANK = {
-      "雙多": 5,
-      "中多": 4,
-      "短多": 3,
-      "無資料": 2,
-      "偏空": 1,
-    };
+    const CHANNEL_RANK = { "雙多": 5, "中多": 4, "短多": 3, "無資料": 2, "偏空": 1 };
 
     let activeBoard = "ALL";
     let only4h1dDouble = false;
     let timerId = null;
     let sortState = { tfKey: null, dir: null };
-    let dataCache = { robotics: [], biotech: [], shipping: [] };
+    let dataCache = { robotics: [], biotech: [], shipping: [], insurance: FALLBACK_INSURANCE };
 
     function escapeHtml(s) {
       return String(s ?? "")
@@ -350,10 +398,7 @@
       return pickTf(tfs, "日", 2);
     }
 
-    function tfRank(tf) {
-      return CHANNEL_RANK[tf?.channel] ?? 2;
-    }
-
+    function tfRank(tf) { return CHANNEL_RANK[tf?.channel] ?? 2; }
     function tfPriceValue(tf) {
       const n = Number(tf?.price);
       return Number.isFinite(n) && n > 0 ? n : -1;
@@ -362,20 +407,16 @@
     function formatPrice(v) {
       if (v === null || v === undefined || v === "") return "—";
       const n = Number(v);
-      return Number.isFinite(n) && n > 0 ? n.toFixed(2) : "—";
+      return Number.isFinite(n) && n > 0 ? n.toFixed(3) : "—";
     }
 
     function matchChannel(tf5, tf4, tf1d, chFilter, mode) {
-      if (only4h1dDouble) {
-        return tf4.channel === "雙多" && tf1d.channel === "雙多";
-      }
+      if (only4h1dDouble) return tf4.channel === "雙多" && tf1d.channel === "雙多";
       if (chFilter === "ALL") return true;
       if (mode === "5M") return tf5.channel === chFilter;
       if (mode === "4H") return tf4.channel === chFilter;
       if (mode === "1D") return tf1d.channel === chFilter;
-      if (mode === "ALL_TF") {
-        return tf5.channel === chFilter && tf4.channel === chFilter && tf1d.channel === chFilter;
-      }
+      if (mode === "ALL_TF") return tf5.channel === chFilter && tf4.channel === chFilter && tf1d.channel === chFilter;
       return tf5.channel === chFilter || tf4.channel === chFilter || tf1d.channel === chFilter;
     }
 
@@ -398,10 +439,8 @@
       return [...list].sort((a, b) => {
         const tfA = getTfByKey(a, sortState.tfKey);
         const tfB = getTfByKey(b, sortState.tfKey);
-
         const rankDiff = tfRank(tfB) - tfRank(tfA);
         if (rankDiff !== 0) return rankDiff * factor;
-
         const pA = tfPriceValue(tfA);
         const pB = tfPriceValue(tfB);
         if (pA < 0 && pB < 0) return 0;
@@ -417,24 +456,18 @@
         const indicator = th.querySelector(".sort-indicator");
         const active = sortState.tfKey === key && sortState.dir;
         th.classList.toggle("sorted", Boolean(active));
-        if (!indicator) return;
-        if (!active) {
-          indicator.textContent = "⇅";
-        } else {
-          indicator.textContent = sortState.dir === "desc" ? "▼" : "▲";
-        }
+        if (indicator) indicator.textContent = !active ? "⇅" : (sortState.dir === "desc" ? "▼" : "▲");
       });
     }
 
     function renderTfCell(tf) {
       const ch = tf.channel || "無資料";
-      const cls = channelClass(ch);
       return `
         <td class="tf-col">
           <div class="tf-box">
             <div class="tf-top">
               <span class="price">${formatPrice(tf.price)}</span>
-              <span class="${cls}">${escapeHtml(ch)}</span>
+              <span class="${channelClass(ch)}">${escapeHtml(ch)}</span>
             </div>
             <div class="sub">${escapeHtml(tf.volume || "一般")} · ${escapeHtml(tf.signal || "觀望")}</div>
           </div>
@@ -467,53 +500,37 @@
       }).join("");
     }
 
-    function syncPresetButton() {
-      btn4h1dDouble.classList.toggle("preset-active", only4h1dDouble);
-    }
-
-    function updateSummary(rF, bF, sF) {
-      const visibleBoards = [
-        ...(activeBoard === "ALL" || activeBoard === "robotics" ? rF : []),
-        ...(activeBoard === "ALL" || activeBoard === "biotech" ? bF : []),
-        ...(activeBoard === "ALL" || activeBoard === "shipping" ? sF : []),
-      ];
-      let doubleCount = 0;
-      let bearCount = 0;
-      for (const item of visibleBoards) {
-        const tfs = item.timeframes || [];
-        const tf4 = pickTf(tfs, "4", 1);
-        const tf1d = pickTf(tfs, "日", 2);
-        if (tf4.channel === "雙多" && tf1d.channel === "雙多") doubleCount++;
-        if (tf1d.channel === "偏空") bearCount++;
-      }
-      sumDouble.textContent = String(doubleCount);
-      sumBear.textContent = String(bearCount);
-      sumShown.textContent = String(visibleBoards.length);
-    }
-
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const chFilter = channelFilter.value;
       const mode = matchMode.value;
 
-      cardRobotics.style.display = (activeBoard === "ALL" || activeBoard === "robotics") ? "" : "none";
-      cardBiotech.style.display = (activeBoard === "ALL" || activeBoard === "biotech") ? "" : "none";
-      cardShipping.style.display = (activeBoard === "ALL" || activeBoard === "shipping") ? "" : "none";
       boardsGrid.classList.toggle("single", activeBoard !== "ALL");
+      let doubleCount = 0, bearCount = 0, shownCount = 0;
 
-      const rFiltered = sortList(filterList(dataCache.robotics, q, chFilter, mode));
-      const bFiltered = sortList(filterList(dataCache.biotech, q, chFilter, mode));
-      const sFiltered = sortList(filterList(dataCache.shipping, q, chFilter, mode));
+      for (const def of BOARD_DEFS) {
+        const visible = activeBoard === "ALL" || activeBoard === def.key;
+        def.card.style.display = visible ? "" : "none";
+        const rawList = dataCache[def.key] || [];
+        const filtered = sortList(filterList(rawList, q, chFilter, mode));
+        def.count.textContent = `${filtered.length} / ${rawList.length} 檔`;
+        renderTable(def.body, filtered);
+        if (visible) {
+          shownCount += filtered.length;
+          for (const item of filtered) {
+            const tfs = item.timeframes || [];
+            const tf4 = pickTf(tfs, "4", 1);
+            const tf1d = pickTf(tfs, "日", 2);
+            if (tf4.channel === "雙多" && tf1d.channel === "雙多") doubleCount++;
+            if (tf1d.channel === "偏空") bearCount++;
+          }
+        }
+      }
 
-      roboticsCount.textContent = `${rFiltered.length} / ${dataCache.robotics.length} 檔`;
-      biotechCount.textContent = `${bFiltered.length} / ${dataCache.biotech.length} 檔`;
-      shippingCount.textContent = `${sFiltered.length} / ${dataCache.shipping.length} 檔`;
-
-      renderTable(roboticsBody, rFiltered);
-      renderTable(biotechBody, bFiltered);
-      renderTable(shippingBody, sFiltered);
-      updateSummary(rFiltered, bFiltered, sFiltered);
-      syncPresetButton();
+      sumDouble.textContent = String(doubleCount);
+      sumBear.textContent = String(bearCount);
+      sumShown.textContent = String(shownCount);
+      btn4h1dDouble.classList.toggle("preset-active", only4h1dDouble);
       syncSortHeaders();
     }
 
@@ -525,21 +542,25 @@
         const payload = await res.json();
         const boards = payload.boards || {};
         const items = payload.items || [];
+        const ins = boards.insurance || items.filter((x) => x.board === "insurance");
         dataCache = {
           robotics: boards.robotics || items.filter((x) => x.board === "robotics"),
           biotech: boards.biotech || items.filter((x) => x.board === "biotech"),
           shipping: boards.shipping || items.filter((x) => x.board === "shipping"),
+          insurance: ins.length ? ins : FALLBACK_INSURANCE,
         };
         metaText.textContent =
           `更新時間：${payload.updated_at || "-"} | ` +
-          `機器人：${dataCache.robotics.length} 檔 | ` +
-          `醫藥科技：${dataCache.biotech.length} 檔 | ` +
-          `航運：${dataCache.shipping.length} 檔`;
-        render();
+          `機器人：${dataCache.robotics.length} | ` +
+          `醫藥科技：${dataCache.biotech.length} | ` +
+          `航運：${dataCache.shipping.length} | ` +
+          `保險：${dataCache.insurance.length}`;
       } catch (err) {
-        metaText.textContent = `載入失敗：${err.message}（請確認透過 HTTP Server 啟動且同目錄有 data.json）`;
+        dataCache.insurance = dataCache.insurance.length ? dataCache.insurance : FALLBACK_INSURANCE;
+        metaText.textContent = `載入失敗（保險已用相中名單後備）：${err.message}`;
       } finally {
         refreshBtn.disabled = false;
+        render();
       }
     }
 
@@ -552,26 +573,17 @@
     document.querySelectorAll("th.tf-col.sortable").forEach((th) => {
       th.addEventListener("click", () => {
         const tfKey = th.dataset.tf;
-        if (sortState.tfKey !== tfKey) {
-          sortState = { tfKey, dir: "desc" };
-        } else if (sortState.dir === "desc") {
-          sortState = { tfKey, dir: "asc" };
-        } else {
-          sortState = { tfKey: null, dir: null };
-        }
+        if (sortState.tfKey !== tfKey) sortState = { tfKey, dir: "desc" };
+        else if (sortState.dir === "desc") sortState = { tfKey, dir: "asc" };
+        else sortState = { tfKey: null, dir: null };
         render();
       });
     });
 
     btn4h1dDouble.addEventListener("click", () => {
       only4h1dDouble = !only4h1dDouble;
-      if (only4h1dDouble) {
-        channelFilter.value = "雙多";
-        matchMode.value = "ALL_TF";
-      } else {
-        channelFilter.value = "ALL";
-        matchMode.value = "ANY";
-      }
+      channelFilter.value = only4h1dDouble ? "雙多" : "ALL";
+      matchMode.value = only4h1dDouble ? "ALL_TF" : "ANY";
       render();
     });
 
