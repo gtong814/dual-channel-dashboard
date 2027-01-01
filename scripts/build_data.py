@@ -376,7 +376,27 @@ def calc_tf(df: pd.DataFrame) -> dict:
     }
 
 
-def build_item(item: dict) -> dict:
+def calc_rs_score(df_1d: pd.DataFrame) -> float | None:
+    if df_1d is None or df_1d.empty or len(df_1d) < 63:
+        return None
+    close = df_1d["Close"].dropna()
+    if len(close) < 63:
+        return None
+
+    last = float(close.iloc[-1])
+
+    def ret_n(days: int) -> float:
+        base = float(close.iloc[-(days + 1)]) if len(close) > days else float(close.iloc[0])
+        return (last / base - 1.0) if base > 0 else 0.0
+
+    r_3m = ret_n(63)
+    r_6m = ret_n(126)
+    r_9m = ret_n(189)
+    r_12m = ret_n(252)
+    return 0.4 * r_3m + 0.2 * r_6m + 0.2 * r_9m + 0.2 * r_12m
+
+
+def build_item(item: dict) -> tuple[dict, float | None]:
     ticker = item["symbol"]
     df_5m = fetch_ohlcv(ticker, "5d", "5m")
     df_1h = fetch_ohlcv(ticker, "60d", "60m")
@@ -395,12 +415,15 @@ def build_item(item: dict) -> dict:
     if REQUEST_DELAY > 0:
         time.sleep(REQUEST_DELAY)
 
-    return {
+    rs_score = calc_rs_score(df_1d)
+    payload_item = {
         "ticker": ticker,
         "name": item["name"],
         "sector": item.get("sector", "其他"),
         "board": item.get("board", "biotech"),
         "board_label": item.get("board_label", "醫藥科技板塊"),
+        "rs_rating": None,
+        "rs_score_pct": round(rs_score * 100, 2) if rs_score is not None else None,
         "timeframes": [
             {"tf": "5 分鐘", **calc_tf(df_5m)},
             {"tf": "4 小時", **calc_tf(df_4h)},
@@ -408,12 +431,24 @@ def build_item(item: dict) -> dict:
             {"tf": "週線", **calc_tf(df_1w)},
         ],
     }
+    return payload_item, rs_score
+
+
+def attach_rs_ratings(records: list[tuple[dict, float | None]]) -> None:
+    valid = [(item, score) for item, score in records if score is not None]
+    if not valid:
+        return
+    ordered = sorted(valid, key=lambda x: x[1])
+    n = len(ordered)
+    for idx, (item, _) in enumerate(ordered):
+        pct = (idx + 1) / n
+        item["rs_rating"] = max(1, min(99, int(round(pct * 99))))
 
 
 def main():
     watchlist = build_watchlist()
     now_hkt = datetime.now(TZ).strftime("%Y-%m-%d %H:%M HKT")
-    items_by_key: dict[tuple[str, str], dict] = {}
+    records_by_key: dict[tuple[str, str], tuple[dict, float | None]] = {}
 
     with ThreadPoolExecutor(max_workers=WORKERS) as executor:
         futures = {
@@ -425,15 +460,18 @@ def main():
             key = futures[fut]
             done += 1
             try:
-                items_by_key[key] = fut.result()
+                records_by_key[key] = fut.result()
             except Exception as e:
                 print(f"[ERR] {done}/{len(watchlist)} {key}: {e}")
 
-    items = [
-        items_by_key[(w["board"], w["symbol"])]
+    ordered_records = [
+        records_by_key[(w["board"], w["symbol"])]
         for w in watchlist
-        if (w["board"], w["symbol"]) in items_by_key
+        if (w["board"], w["symbol"]) in records_by_key
     ]
+    attach_rs_ratings(ordered_records)
+
+    items = [item for item, _ in ordered_records]
     robotics_items = [x for x in items if x.get("board") == "robotics"]
     biotech_items = [x for x in items if x.get("board") == "biotech"]
     shipping_items = [x for x in items if x.get("board") == "shipping"]
