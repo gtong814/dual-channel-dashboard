@@ -21,6 +21,8 @@ INSURANCE_PATH = os.getenv("INSURANCE_PATH", "data/insurance_dashboard.json")
 STOCK_NAMES_PATH = os.getenv("STOCK_NAMES_PATH", "data/stock_names.json")
 STOCK_SECTORS_PATH = os.getenv("STOCK_SECTORS_PATH", "data/stock_sectors.json")
 
+BOARD_PRIORITY = ("biotech", "robotics", "shipping", "insurance")
+
 META_KEYS = {
     "index",
     "index_name",
@@ -71,21 +73,35 @@ def normalize_hk_symbol(raw_sym: str = "", code_5: str = "", code_4: str = "") -
     return ""
 
 
-def load_override_map(path: str) -> dict[str, str]:
-    mapping: dict[str, str] = {}
+def load_scoped_override_map(path: str) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
+    """回傳 ((board, code5) -> value, code5 -> value)。"""
+    scoped: dict[tuple[str, str], str] = {}
+    global_map: dict[str, str] = {}
     if not os.path.exists(path):
-        return mapping
+        return scoped, global_map
     try:
         with open(path, "r", encoding="utf-8") as f:
             raw = json.load(f)
-        if isinstance(raw, dict):
-            for k, v in raw.items():
-                code5 = normalize_code5(raw_sym=str(k))
-                if code5 and v:
-                    mapping[code5] = str(v).strip()
+        if not isinstance(raw, dict):
+            return scoped, global_map
+        for k, v in raw.items():
+            if not v:
+                continue
+            key_str = str(k).strip()
+            val_str = str(v).strip()
+            if ":" in key_str:
+                board_part, code_part = key_str.split(":", 1)
+                board_norm = board_part.strip().lower()
+                code5 = normalize_code5(raw_sym=code_part, code_5=code_part)
+                if board_norm and code5:
+                    scoped[(board_norm, code5)] = val_str
+            else:
+                code5 = normalize_code5(raw_sym=key_str, code_5=key_str)
+                if code5:
+                    global_map[code5] = val_str
     except Exception as e:
         print(f"[WARN] 讀取 {path} 失敗: {e}")
-    return mapping
+    return scoped, global_map
 
 
 def load_json_watchlist(
@@ -212,8 +228,8 @@ def load_json_watchlist(
 
 
 def build_watchlist() -> list[dict]:
-    name_overrides = load_override_map(STOCK_NAMES_PATH)
-    sector_overrides = load_override_map(STOCK_SECTORS_PATH)
+    scoped_names, global_names = load_scoped_override_map(STOCK_NAMES_PATH)
+    scoped_sectors, global_sectors = load_scoped_override_map(STOCK_SECTORS_PATH)
 
     robotics_items, robotics_names, robotics_sectors = load_json_watchlist(
         ROBOTICS_PATH,
@@ -240,52 +256,70 @@ def build_watchlist() -> list[dict]:
         default_sector="保險",
     )
 
-    merged_names = {
-        **robotics_names,
-        **biotech_names,
-        **shipping_names,
-        **insurance_names,
-        **name_overrides,
-    }
-    merged_sectors = {
-        **robotics_sectors,
-        **biotech_sectors,
-        **shipping_sectors,
-        **insurance_sectors,
-        **sector_overrides,
-    }
+    board_bundles = [
+        ("biotech", biotech_items, biotech_names, biotech_sectors),
+        ("robotics", robotics_items, robotics_names, robotics_sectors),
+        ("shipping", shipping_items, shipping_names, shipping_sectors),
+        ("insurance", insurance_items, insurance_names, insurance_sectors),
+    ]
 
-    seen_by_board: dict[str, set[str]] = {
-        "robotics": set(),
-        "biotech": set(),
-        "shipping": set(),
-        "insurance": set(),
-    }
+    boards_by_sym: dict[str, list[str]] = {}
+    for board, items, _, _ in board_bundles:
+        for it in items:
+            sym = it["symbol"].upper()
+            boards_by_sym.setdefault(sym, [])
+            if board not in boards_by_sym[sym]:
+                boards_by_sym[sym].append(board)
+
+    for sym, b_list in boards_by_sym.items():
+        if len(b_list) > 1:
+            print(f"[CONFLICT] {sym} 同時出現在 {b_list}，將依優先級 {BOARD_PRIORITY} 決定歸屬")
+
+    seen_syms: set[str] = set()
+    board_counts: dict[str, int] = {b: 0 for b in BOARD_PRIORITY}
     watchlist: list[dict] = []
 
-    for item in robotics_items + biotech_items + shipping_items + insurance_items:
-        board = item["board"]
-        sym = item["symbol"].upper()
-        if sym in seen_by_board.setdefault(board, set()):
+    for board in BOARD_PRIORITY:
+        bundle = next((b for b in board_bundles if b[0] == board), None)
+        if not bundle:
             continue
-        seen_by_board[board].add(sym)
-        code5 = item.get("code5") or normalize_code5(raw_sym=sym)
-        watchlist.append({
-            "symbol": sym,
-            "name": merged_names.get(code5, item["name"]),
-            "sector": merged_sectors.get(code5, item.get("sector", "其他")),
-            "board": board,
-            "board_label": item["board_label"],
-        })
+        _, items, b_names, b_sectors = bundle
+        for item in items:
+            sym = item["symbol"].upper()
+            if sym in seen_syms:
+                continue
+            seen_syms.add(sym)
+            board_counts[board] = board_counts.get(board, 0) + 1
+            code5 = item.get("code5") or normalize_code5(raw_sym=sym)
+
+            name = (
+                scoped_names.get((board, code5))
+                or b_names.get(code5)
+                or global_names.get(code5)
+                or item["name"]
+            )
+            sector = (
+                scoped_sectors.get((board, code5))
+                or b_sectors.get(code5)
+                or global_sectors.get(code5)
+                or item.get("sector", "其他")
+            )
+            watchlist.append({
+                "symbol": sym,
+                "name": name,
+                "sector": sector,
+                "board": board,
+                "board_label": item["board_label"],
+            })
 
     if MAX_STOCKS > 0:
         watchlist = watchlist[:MAX_STOCKS]
 
     print(
-        f"[INFO] 載入完成：機器人 {len(seen_by_board['robotics'])} 檔，"
-        f"醫藥科技 {len(seen_by_board['biotech'])} 檔，"
-        f"航運 {len(seen_by_board['shipping'])} 檔，"
-        f"保險 {len(seen_by_board['insurance'])} 檔"
+        f"[INFO] 載入完成：機器人 {board_counts.get('robotics', 0)} 檔，"
+        f"醫藥科技 {board_counts.get('biotech', 0)} 檔，"
+        f"航運 {board_counts.get('shipping', 0)} 檔，"
+        f"保險 {board_counts.get('insurance', 0)} 檔"
     )
     return watchlist
 
@@ -448,26 +482,26 @@ def attach_rs_ratings(records: list[tuple[dict, float | None]]) -> None:
 def main():
     watchlist = build_watchlist()
     now_hkt = datetime.now(TZ).strftime("%Y-%m-%d %H:%M HKT")
-    records_by_key: dict[tuple[str, str], tuple[dict, float | None]] = {}
+    records_by_sym: dict[str, tuple[dict, float | None]] = {}
 
     with ThreadPoolExecutor(max_workers=WORKERS) as executor:
         futures = {
-            executor.submit(build_item, w): (w["board"], w["symbol"])
+            executor.submit(build_item, w): w["symbol"]
             for w in watchlist
         }
         done = 0
         for fut in as_completed(futures):
-            key = futures[fut]
+            sym = futures[fut]
             done += 1
             try:
-                records_by_key[key] = fut.result()
+                records_by_sym[sym] = fut.result()
             except Exception as e:
-                print(f"[ERR] {done}/{len(watchlist)} {key}: {e}")
+                print(f"[ERR] {done}/{len(watchlist)} {sym}: {e}")
 
     ordered_records = [
-        records_by_key[(w["board"], w["symbol"])]
+        records_by_sym[w["symbol"]]
         for w in watchlist
-        if (w["board"], w["symbol"]) in records_by_key
+        if w["symbol"] in records_by_sym
     ]
     attach_rs_ratings(ordered_records)
 
