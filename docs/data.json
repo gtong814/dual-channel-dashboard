@@ -2,7 +2,7 @@
   "ticker": "9880.HK",
   "name": "優必選",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2027-01-01 16:56 HKT",
+  "updated_at": "2027-01-01 21:20 HKT",
   "source": "data/robotics_dashboard.json + data/hsbio.json + data/shipping_dashboard.json + data/insurance_dashboard.json",
   "count": 106,
   "robotics_count": 43,
@@ -29,6 +29,13 @@
       "price": 68.35,
       "channel": "短多",
       "volume": "縮量",
+      "signal": "觀望"
+    },
+    {
+      "tf": "週線",
+      "price": 68.35,
+      "channel": "偏空",
+      "volume": "一般",
       "signal": "觀望"
     }
   ],
@@ -61,6 +68,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 68.35,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -89,6 +103,13 @@
             "tf": "日線",
             "price": 16.39,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 16.53,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -121,6 +142,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 5.96,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       },
@@ -148,6 +176,13 @@
           {
             "tf": "日線",
             "price": 10.93,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 10.89,
             "channel": "偏空",
             "volume": "一般",
             "signal": "觀望"
@@ -181,6 +216,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 13.98,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       },
@@ -211,6 +253,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "過熱"
+          },
+          {
+            "tf": "週線",
+            "price": 5.29,
+            "channel": "短多",
+            "volume": "放量",
+            "signal": "買"
           }
         ]
       },
@@ -240,6 +289,13 @@
             "price": 21.18,
             "channel": "偏空",
             "volume": "一般",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 21.18,
+            "channel": "偏空",
+            "volume": "縮量",
             "signal": "觀望"
           }
         ]
@@ -271,6 +327,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 21.84,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -285,7 +348,7 @@
             "tf": "5 分鐘",
             "price": 29.96,
             "channel": "偏空",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
@@ -300,6 +363,13 @@
             "price": 29.9,
             "channel": "短多",
             "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 29.98,
+            "channel": "偏空",
+            "volume": "放量",
             "signal": "觀望"
           }
         ]
@@ -329,6 +399,13 @@
             "tf": "日線",
             "price": 22.5,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 22.5,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -361,6 +438,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 35.8,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -391,6 +475,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 13.89,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -405,7 +496,7 @@
             "tf": "5 分鐘",
             "price": 26.04,
             "channel": "雙多",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
@@ -419,6 +510,13 @@
             "tf": "日線",
             "price": 26.02,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 26.16,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -451,6 +549,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 0.8,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -481,6 +586,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 5.065,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -508,6 +620,13 @@
           {
             "tf": "日線",
             "price": 4.52,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 4.505,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -541,6 +660,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 13.95,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -570,6 +696,13 @@
             "price": 17.19,
             "channel": "短多",
             "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 17.19,
+            "channel": "偏空",
+            "volume": "放量",
             "signal": "觀望"
           }
         ]
@@ -601,6 +734,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 68.95,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -615,7 +755,7 @@
             "tf": "5 分鐘",
             "price": 35.76,
             "channel": "雙多",
-            "volume": "一般",
+            "volume": "放量",
             "signal": "衍浪"
           },
           {
@@ -629,6 +769,13 @@
             "tf": "日線",
             "price": 35.7,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 35.8,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -661,6 +808,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 4.03,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -687,6 +841,13 @@
           },
           {
             "tf": "日線",
+            "price": 20.38,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
             "price": 20.38,
             "channel": "偏空",
             "volume": "縮量",
@@ -721,6 +882,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 2.21,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -751,6 +919,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 3.64,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -772,12 +947,19 @@
             "tf": "4 小時",
             "price": 4.375,
             "channel": "偏空",
-            "volume": "一般",
+            "volume": "放量",
             "signal": "觀望"
           },
           {
             "tf": "日線",
             "price": 4.46,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 4.465,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -807,6 +989,13 @@
           },
           {
             "tf": "日線",
+            "price": 0.935,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
             "price": 0.935,
             "channel": "偏空",
             "volume": "縮量",
@@ -841,6 +1030,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 2.925,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -868,6 +1064,13 @@
           {
             "tf": "日線",
             "price": 3.02,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 3.03,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -901,6 +1104,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 20.48,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -928,6 +1138,13 @@
           {
             "tf": "日線",
             "price": 277.6,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 289.0,
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
@@ -961,6 +1178,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 4.38,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       },
@@ -989,6 +1213,13 @@
             "tf": "日線",
             "price": 41.3,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 41.32,
+            "channel": "中多",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -1021,6 +1252,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 18.22,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1050,6 +1288,13 @@
             "price": 5.705,
             "channel": "短多",
             "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 5.72,
+            "channel": "偏空",
+            "volume": "一般",
             "signal": "觀望"
           }
         ]
@@ -1081,6 +1326,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 9.515,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "過熱"
           }
         ]
       },
@@ -1108,6 +1360,13 @@
           {
             "tf": "日線",
             "price": 17.93,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 17.96,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -1141,6 +1400,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 36.62,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1162,12 +1428,19 @@
             "tf": "4 小時",
             "price": 24.38,
             "channel": "偏空",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
             "tf": "日線",
             "price": 24.46,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 24.52,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -1185,7 +1458,7 @@
             "tf": "5 分鐘",
             "price": 48.44,
             "channel": "中多",
-            "volume": "放量",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -1199,6 +1472,13 @@
             "tf": "日線",
             "price": 48.44,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 48.5,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -1215,7 +1495,7 @@
             "tf": "5 分鐘",
             "price": 14.64,
             "channel": "中多",
-            "volume": "縮量",
+            "volume": "放量",
             "signal": "觀望"
           },
           {
@@ -1229,6 +1509,13 @@
             "tf": "日線",
             "price": 14.64,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 14.66,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -1261,6 +1548,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 59.9,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -1291,6 +1585,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 1.39,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1305,7 +1606,7 @@
             "tf": "5 分鐘",
             "price": 19.46,
             "channel": "偏空",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -1319,6 +1620,13 @@
             "tf": "日線",
             "price": 19.43,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 19.46,
+            "channel": "中多",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -1353,6 +1661,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 279.6,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -1383,6 +1698,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 210.4,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -1413,6 +1735,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 54.65,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -1434,13 +1763,20 @@
             "tf": "4 小時",
             "price": 82.5,
             "channel": "偏空",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
             "tf": "日線",
             "price": 82.7,
             "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 82.9,
+            "channel": "中多",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -1473,6 +1809,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 8.15,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1500,6 +1843,13 @@
           {
             "tf": "日線",
             "price": 6.22,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 6.245,
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
@@ -1533,6 +1883,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 33.08,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1563,6 +1920,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 38.42,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -1593,6 +1957,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 78.7,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1607,7 +1978,7 @@
             "tf": "5 分鐘",
             "price": 439.8,
             "channel": "雙多",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "衍浪"
           },
           {
@@ -1621,6 +1992,13 @@
             "tf": "日線",
             "price": 439.8,
             "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 441.2,
+            "channel": "中多",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -1650,6 +2028,13 @@
           {
             "tf": "日線",
             "price": 13.02,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 13.1,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -1683,6 +2068,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 69.6,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1711,6 +2103,13 @@
             "tf": "日線",
             "price": 18.35,
             "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 18.45,
+            "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -1743,6 +2142,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 37.2,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1773,6 +2179,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "過熱"
+          },
+          {
+            "tf": "週線",
+            "price": 6.36,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1800,6 +2213,13 @@
           {
             "tf": "日線",
             "price": 29.12,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 29.14,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -1833,6 +2253,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 10.21,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1860,6 +2287,13 @@
           {
             "tf": "日線",
             "price": 9.285,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 9.31,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -1893,6 +2327,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 17.95,
+            "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -1922,6 +2363,13 @@
             "price": 21.18,
             "channel": "偏空",
             "volume": "一般",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 21.18,
+            "channel": "偏空",
+            "volume": "縮量",
             "signal": "觀望"
           }
         ]
@@ -1953,6 +2401,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 9.49,
+            "channel": "偏空",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -1983,6 +2438,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 31.06,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2010,6 +2472,13 @@
           {
             "tf": "日線",
             "price": 2.695,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 2.7,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -2043,6 +2512,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 4.87,
+            "channel": "短多",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -2070,6 +2546,13 @@
           {
             "tf": "日線",
             "price": 6.765,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 6.79,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -2103,6 +2586,13 @@
             "channel": "偏空",
             "volume": "一般",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 6.075,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2133,6 +2623,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 3.64,
+            "channel": "短多",
+            "volume": "一般",
+            "signal": "觀望"
           }
         ]
       },
@@ -2160,6 +2657,13 @@
           {
             "tf": "日線",
             "price": 88.9,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 89.3,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -2193,6 +2697,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 4.38,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2223,6 +2734,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 35.48,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       }
@@ -2239,7 +2757,7 @@
             "tf": "5 分鐘",
             "price": 19.35,
             "channel": "雙多",
-            "volume": "縮量",
+            "volume": "放量",
             "signal": "觀望"
           },
           {
@@ -2255,6 +2773,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 19.46,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2285,6 +2810,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 159.7,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2315,6 +2847,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 46.98,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2345,6 +2884,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 13.9,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2375,6 +2921,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 3.89,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2396,7 +2949,7 @@
             "tf": "4 小時",
             "price": 5.37,
             "channel": "短多",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -2404,6 +2957,13 @@
             "price": 5.38,
             "channel": "中多",
             "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 5.355,
+            "channel": "雙多",
+            "volume": "放量",
             "signal": "觀望"
           }
         ]
@@ -2435,6 +2995,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 17.38,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "企穩"
           }
         ]
       },
@@ -2465,6 +3032,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 7.395,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2495,6 +3069,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 20.44,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2525,6 +3106,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 9.14,
+            "channel": "雙多",
+            "volume": "一般",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2554,6 +3142,13 @@
             "price": 0.36,
             "channel": "短多",
             "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 0.36,
+            "channel": "偏空",
+            "volume": "放量",
             "signal": "觀望"
           }
         ]
@@ -2587,6 +3182,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 1.59,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2614,6 +3216,13 @@
           {
             "tf": "日線",
             "price": 8.16,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 8.18,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -2647,6 +3256,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 13.35,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2677,6 +3293,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 3.64,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2691,7 +3314,7 @@
             "tf": "5 分鐘",
             "price": 37.12,
             "channel": "雙多",
-            "volume": "縮量",
+            "volume": "放量",
             "signal": "衍浪"
           },
           {
@@ -2705,6 +3328,13 @@
             "tf": "日線",
             "price": 37.12,
             "channel": "雙多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 37.16,
+            "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -2737,6 +3367,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 5.63,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2767,6 +3404,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 17.69,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2789,7 +3433,7 @@
             "price": 17.78,
             "channel": "雙多",
             "volume": "縮量",
-            "signal": "衍浪"
+            "signal": "觀望"
           },
           {
             "tf": "日線",
@@ -2797,6 +3441,13 @@
             "channel": "雙多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 17.87,
+            "channel": "雙多",
+            "volume": "縮量",
+            "signal": "衍浪"
           }
         ]
       },
@@ -2824,6 +3475,13 @@
           {
             "tf": "日線",
             "price": 95.85,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 96.3,
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
@@ -2857,6 +3515,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 52.65,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -2872,7 +3537,7 @@
             "price": 23.4,
             "channel": "雙多",
             "volume": "放量",
-            "signal": "衍浪"
+            "signal": "觀望"
           },
           {
             "tf": "4 小時",
@@ -2885,6 +3550,13 @@
             "tf": "日線",
             "price": 23.4,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 23.46,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -2917,6 +3589,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 4.5,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "企穩"
           }
         ]
       },
@@ -2938,13 +3617,20 @@
             "tf": "4 小時",
             "price": 8.5,
             "channel": "雙多",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
             "tf": "日線",
             "price": 8.5,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 8.5,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -2977,6 +3663,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 27.56,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -3007,6 +3700,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 73.7,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -3033,6 +3733,13 @@
           },
           {
             "tf": "日線",
+            "price": 62.55,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
             "price": 62.55,
             "channel": "偏空",
             "volume": "縮量",
@@ -3067,6 +3774,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 44.56,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -3097,6 +3811,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 1.865,
+            "channel": "偏空",
+            "volume": "放量",
+            "signal": "觀望"
           }
         ]
       },
@@ -3125,6 +3846,13 @@
             "tf": "日線",
             "price": 36.84,
             "channel": "短多",
+            "volume": "縮量",
+            "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 36.98,
+            "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
           }
@@ -3157,6 +3885,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 1.195,
+            "channel": "偏空",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -3187,6 +3922,13 @@
             "channel": "偏空",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 318.8,
+            "channel": "中多",
+            "volume": "縮量",
+            "signal": "觀望"
           }
         ]
       },
@@ -3206,7 +3948,7 @@
           },
           {
             "tf": "4 小時",
-            "price": 3.05,
+            "price": 3.07,
             "channel": "雙多",
             "volume": "放量",
             "signal": "觀望"
@@ -3217,6 +3959,13 @@
             "channel": "短多",
             "volume": "縮量",
             "signal": "觀望"
+          },
+          {
+            "tf": "週線",
+            "price": 3.4,
+            "channel": "雙多",
+            "volume": "放量",
+            "signal": "買"
           }
         ]
       }
@@ -3250,6 +3999,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 68.35,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -3278,6 +4034,13 @@
           "tf": "日線",
           "price": 16.39,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 16.53,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -3310,6 +4073,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 5.96,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3337,6 +4107,13 @@
         {
           "tf": "日線",
           "price": 10.93,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 10.89,
           "channel": "偏空",
           "volume": "一般",
           "signal": "觀望"
@@ -3370,6 +4147,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 13.98,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3400,6 +4184,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "過熱"
+        },
+        {
+          "tf": "週線",
+          "price": 5.29,
+          "channel": "短多",
+          "volume": "放量",
+          "signal": "買"
         }
       ]
     },
@@ -3429,6 +4220,13 @@
           "price": 21.18,
           "channel": "偏空",
           "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 21.18,
+          "channel": "偏空",
+          "volume": "縮量",
           "signal": "觀望"
         }
       ]
@@ -3460,6 +4258,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 21.84,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3474,7 +4279,7 @@
           "tf": "5 分鐘",
           "price": 29.96,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -3489,6 +4294,13 @@
           "price": 29.9,
           "channel": "短多",
           "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 29.98,
+          "channel": "偏空",
+          "volume": "放量",
           "signal": "觀望"
         }
       ]
@@ -3518,6 +4330,13 @@
           "tf": "日線",
           "price": 22.5,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 22.5,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -3550,6 +4369,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 35.8,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -3580,6 +4406,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 13.89,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3594,7 +4427,7 @@
           "tf": "5 分鐘",
           "price": 26.04,
           "channel": "雙多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -3608,6 +4441,13 @@
           "tf": "日線",
           "price": 26.02,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 26.16,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -3640,6 +4480,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 0.8,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -3670,6 +4517,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 5.065,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3697,6 +4551,13 @@
         {
           "tf": "日線",
           "price": 4.52,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 4.505,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -3730,6 +4591,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 13.95,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3759,6 +4627,13 @@
           "price": 17.19,
           "channel": "短多",
           "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 17.19,
+          "channel": "偏空",
+          "volume": "放量",
           "signal": "觀望"
         }
       ]
@@ -3790,6 +4665,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 68.95,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3804,7 +4686,7 @@
           "tf": "5 分鐘",
           "price": 35.76,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "衍浪"
         },
         {
@@ -3818,6 +4700,13 @@
           "tf": "日線",
           "price": 35.7,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 35.8,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -3850,6 +4739,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 4.03,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -3876,6 +4772,13 @@
         },
         {
           "tf": "日線",
+          "price": 20.38,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
           "price": 20.38,
           "channel": "偏空",
           "volume": "縮量",
@@ -3910,6 +4813,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 2.21,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3940,6 +4850,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 3.64,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -3961,12 +4878,19 @@
           "tf": "4 小時",
           "price": 4.375,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
           "tf": "日線",
           "price": 4.46,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 4.465,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -3996,6 +4920,13 @@
         },
         {
           "tf": "日線",
+          "price": 0.935,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
           "price": 0.935,
           "channel": "偏空",
           "volume": "縮量",
@@ -4030,6 +4961,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 2.925,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4057,6 +4995,13 @@
         {
           "tf": "日線",
           "price": 3.02,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 3.03,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -4090,6 +5035,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 20.48,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4117,6 +5069,13 @@
         {
           "tf": "日線",
           "price": 277.6,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 289.0,
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
@@ -4150,6 +5109,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 4.38,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4178,6 +5144,13 @@
           "tf": "日線",
           "price": 41.3,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 41.32,
+          "channel": "中多",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -4210,6 +5183,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 18.22,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4239,6 +5219,13 @@
           "price": 5.705,
           "channel": "短多",
           "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 5.72,
+          "channel": "偏空",
+          "volume": "一般",
           "signal": "觀望"
         }
       ]
@@ -4270,6 +5257,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 9.515,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "過熱"
         }
       ]
     },
@@ -4297,6 +5291,13 @@
         {
           "tf": "日線",
           "price": 17.93,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 17.96,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -4330,6 +5331,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 36.62,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4351,12 +5359,19 @@
           "tf": "4 小時",
           "price": 24.38,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
           "price": 24.46,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 24.52,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -4374,7 +5389,7 @@
           "tf": "5 分鐘",
           "price": 48.44,
           "channel": "中多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -4388,6 +5403,13 @@
           "tf": "日線",
           "price": 48.44,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 48.5,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -4404,7 +5426,7 @@
           "tf": "5 分鐘",
           "price": 14.64,
           "channel": "中多",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -4418,6 +5440,13 @@
           "tf": "日線",
           "price": 14.64,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 14.66,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -4450,6 +5479,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 59.9,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -4480,6 +5516,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 1.39,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4494,7 +5537,7 @@
           "tf": "5 分鐘",
           "price": 19.46,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -4508,6 +5551,13 @@
           "tf": "日線",
           "price": 19.43,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 19.46,
+          "channel": "中多",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -4540,6 +5590,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 279.6,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -4570,6 +5627,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 210.4,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -4600,6 +5664,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 54.65,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -4621,13 +5692,20 @@
           "tf": "4 小時",
           "price": 82.5,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
           "price": 82.7,
           "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 82.9,
+          "channel": "中多",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -4660,6 +5738,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 8.15,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4687,6 +5772,13 @@
         {
           "tf": "日線",
           "price": 6.22,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 6.245,
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
@@ -4720,6 +5812,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 33.08,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4750,6 +5849,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 38.42,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -4780,6 +5886,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 78.7,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4794,7 +5907,7 @@
           "tf": "5 分鐘",
           "price": 439.8,
           "channel": "雙多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "衍浪"
         },
         {
@@ -4808,6 +5921,13 @@
           "tf": "日線",
           "price": 439.8,
           "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 441.2,
+          "channel": "中多",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -4837,6 +5957,13 @@
         {
           "tf": "日線",
           "price": 13.02,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 13.1,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -4870,6 +5997,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 69.6,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4898,6 +6032,13 @@
           "tf": "日線",
           "price": 18.35,
           "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 18.45,
+          "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -4930,6 +6071,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 37.2,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4960,6 +6108,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "過熱"
+        },
+        {
+          "tf": "週線",
+          "price": 6.36,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -4987,6 +6142,13 @@
         {
           "tf": "日線",
           "price": 29.12,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 29.14,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -5020,6 +6182,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 10.21,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5047,6 +6216,13 @@
         {
           "tf": "日線",
           "price": 9.285,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 9.31,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -5080,6 +6256,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 17.95,
+          "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5109,6 +6292,13 @@
           "price": 21.18,
           "channel": "偏空",
           "volume": "一般",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 21.18,
+          "channel": "偏空",
+          "volume": "縮量",
           "signal": "觀望"
         }
       ]
@@ -5140,6 +6330,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 9.49,
+          "channel": "偏空",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -5170,6 +6367,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 31.06,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5197,6 +6401,13 @@
         {
           "tf": "日線",
           "price": 2.695,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 2.7,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -5230,6 +6441,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 4.87,
+          "channel": "短多",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -5257,6 +6475,13 @@
         {
           "tf": "日線",
           "price": 6.765,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 6.79,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -5290,6 +6515,13 @@
           "channel": "偏空",
           "volume": "一般",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 6.075,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5320,6 +6552,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 3.64,
+          "channel": "短多",
+          "volume": "一般",
+          "signal": "觀望"
         }
       ]
     },
@@ -5347,6 +6586,13 @@
         {
           "tf": "日線",
           "price": 88.9,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 89.3,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -5380,6 +6626,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 4.38,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5410,6 +6663,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 35.48,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5424,7 +6684,7 @@
           "tf": "5 分鐘",
           "price": 19.35,
           "channel": "雙多",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -5440,6 +6700,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 19.46,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5470,6 +6737,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 159.7,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5500,6 +6774,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 46.98,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5530,6 +6811,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 13.9,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5560,6 +6848,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 3.89,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5581,7 +6876,7 @@
           "tf": "4 小時",
           "price": 5.37,
           "channel": "短多",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -5589,6 +6884,13 @@
           "price": 5.38,
           "channel": "中多",
           "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 5.355,
+          "channel": "雙多",
+          "volume": "放量",
           "signal": "觀望"
         }
       ]
@@ -5620,6 +6922,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 17.38,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "企穩"
         }
       ]
     },
@@ -5650,6 +6959,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 7.395,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5680,6 +6996,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 20.44,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5710,6 +7033,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 9.14,
+          "channel": "雙多",
+          "volume": "一般",
+          "signal": "衍浪"
         }
       ]
     },
@@ -5740,6 +7070,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 0.36,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5767,6 +7104,13 @@
         {
           "tf": "日線",
           "price": 1.56,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 1.59,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -5800,6 +7144,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 8.18,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5829,6 +7180,13 @@
           "price": 13.31,
           "channel": "偏空",
           "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 13.35,
+          "channel": "偏空",
+          "volume": "放量",
           "signal": "觀望"
         }
       ]
@@ -5860,6 +7218,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 3.64,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5874,7 +7239,7 @@
           "tf": "5 分鐘",
           "price": 37.12,
           "channel": "雙多",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "衍浪"
         },
         {
@@ -5888,6 +7253,13 @@
           "tf": "日線",
           "price": 37.12,
           "channel": "雙多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 37.16,
+          "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -5920,6 +7292,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 5.63,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5950,6 +7329,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 17.69,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -5972,7 +7358,7 @@
           "price": 17.78,
           "channel": "雙多",
           "volume": "縮量",
-          "signal": "衍浪"
+          "signal": "觀望"
         },
         {
           "tf": "日線",
@@ -5980,6 +7366,13 @@
           "channel": "雙多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 17.87,
+          "channel": "雙多",
+          "volume": "縮量",
+          "signal": "衍浪"
         }
       ]
     },
@@ -6007,6 +7400,13 @@
         {
           "tf": "日線",
           "price": 95.85,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 96.3,
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
@@ -6040,6 +7440,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 52.65,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -6055,7 +7462,7 @@
           "price": 23.4,
           "channel": "雙多",
           "volume": "放量",
-          "signal": "衍浪"
+          "signal": "觀望"
         },
         {
           "tf": "4 小時",
@@ -6068,6 +7475,13 @@
           "tf": "日線",
           "price": 23.4,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 23.46,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -6100,6 +7514,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 4.5,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "企穩"
         }
       ]
     },
@@ -6121,13 +7542,20 @@
           "tf": "4 小時",
           "price": 8.5,
           "channel": "雙多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
           "tf": "日線",
           "price": 8.5,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 8.5,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -6160,6 +7588,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 27.56,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -6190,6 +7625,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 73.7,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -6216,6 +7658,13 @@
         },
         {
           "tf": "日線",
+          "price": 62.55,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
           "price": 62.55,
           "channel": "偏空",
           "volume": "縮量",
@@ -6250,6 +7699,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 44.56,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -6280,6 +7736,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 1.865,
+          "channel": "偏空",
+          "volume": "放量",
+          "signal": "觀望"
         }
       ]
     },
@@ -6308,6 +7771,13 @@
           "tf": "日線",
           "price": 36.84,
           "channel": "短多",
+          "volume": "縮量",
+          "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 36.98,
+          "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
         }
@@ -6340,6 +7810,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 1.195,
+          "channel": "偏空",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -6370,6 +7847,13 @@
           "channel": "偏空",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 318.8,
+          "channel": "中多",
+          "volume": "縮量",
+          "signal": "觀望"
         }
       ]
     },
@@ -6389,7 +7873,7 @@
         },
         {
           "tf": "4 小時",
-          "price": 3.05,
+          "price": 3.07,
           "channel": "雙多",
           "volume": "放量",
           "signal": "觀望"
@@ -6400,6 +7884,13 @@
           "channel": "短多",
           "volume": "縮量",
           "signal": "觀望"
+        },
+        {
+          "tf": "週線",
+          "price": 3.4,
+          "channel": "雙多",
+          "volume": "放量",
+          "signal": "買"
         }
       ]
     }
