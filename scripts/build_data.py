@@ -381,6 +381,7 @@ def build_item(item: dict) -> dict:
     df_5m = fetch_ohlcv(ticker, "5d", "5m")
     df_1h = fetch_ohlcv(ticker, "60d", "60m")
     df_1d = fetch_ohlcv(ticker, "2y", "1d")
+    df_1w = fetch_ohlcv(ticker, "5y", "1wk")
 
     if not df_1h.empty:
         df_4h = (
@@ -404,6 +405,7 @@ def build_item(item: dict) -> dict:
             {"tf": "5 分鐘", **calc_tf(df_5m)},
             {"tf": "4 小時", **calc_tf(df_4h)},
             {"tf": "日線", **calc_tf(df_1d)},
+            {"tf": "週線", **calc_tf(df_1w)},
         ],
     }
 
