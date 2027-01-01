@@ -81,7 +81,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px;
+      min-width: 880px;
       background: var(--panel);
     }
 
@@ -113,6 +113,20 @@
 
     .stock-name { font-weight: 700; font-size: 14px; }
     .stock-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .rs-col { min-width: 96px; }
+    .rs-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+    }
+    .rs-high { background: rgba(34, 197, 94, 0.2); color: var(--bull); }
+    .rs-mid { background: rgba(56, 189, 248, 0.2); color: var(--mid); }
+    .rs-low { background: rgba(100, 116, 139, 0.2); color: var(--muted); }
 
     .tf-col { min-width: 122px; }
     .cell .price { font-weight: 700; font-size: 14px; }
@@ -152,6 +166,13 @@
       <button data-board="shipping">航運板塊</button>
       <button data-board="insurance">保險板塊</button>
       <input id="searchInput" type="search" placeholder="搜尋名稱或代碼" />
+      <select id="rsFilter">
+        <option value="0">全部 RS</option>
+        <option value="90">RS ≥ 90</option>
+        <option value="80">RS ≥ 80</option>
+        <option value="70">RS ≥ 70</option>
+        <option value="60">RS ≥ 60</option>
+      </select>
       <select id="channelFilter">
         <option value="all">全部通道</option>
         <option value="雙多">雙多</option>
@@ -176,10 +197,11 @@
       <thead>
         <tr>
           <th class="stock-col">股票</th>
-          <th class="tf-col sortable" data-tf="5 分鐘">5 分鐘 ↑↓</th>
-          <th class="tf-col sortable" data-tf="4 小時">4 小時 ↑↓</th>
-          <th class="tf-col sortable" data-tf="日線">日線 ↑↓</th>
-          <th class="tf-col sortable" data-tf="週線">週線 ↑↓</th>
+          <th class="rs-col sortable" data-sort="rs">RS ↑↓</th>
+          <th class="tf-col sortable" data-sort="tf" data-tf="5 分鐘">5 分鐘 ↑↓</th>
+          <th class="tf-col sortable" data-sort="tf" data-tf="4 小時">4 小時 ↑↓</th>
+          <th class="tf-col sortable" data-sort="tf" data-tf="日線">日線 ↑↓</th>
+          <th class="tf-col sortable" data-sort="tf" data-tf="週線">週線 ↑↓</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -193,6 +215,7 @@
 
     let rawData = null;
     let activeBoard = "all";
+    let sortType = null; // "rs" | "tf" | null
     let sortTf = null;
     let sortAsc = false;
 
@@ -202,6 +225,19 @@
         if (row && row.tf) map.set(row.tf, row);
       }
       return map;
+    }
+
+    function renderRsCell(item) {
+      const rs = item.rs_rating;
+      if (rs === null || rs === undefined || Number.isNaN(Number(rs))) {
+        return `<span class="rs-badge rs-low">—</span>`;
+      }
+      const val = Number(rs);
+      const cls = val >= 80 ? "rs-high" : (val >= 60 ? "rs-mid" : "rs-low");
+      const title = item.rs_score_pct !== undefined && item.rs_score_pct !== null
+        ? `加權報酬：${item.rs_score_pct}%`
+        : "";
+      return `<span class="rs-badge ${cls}" title="${title}">RS ${val}</span>`;
     }
 
     function renderCell(tfData) {
@@ -233,6 +269,12 @@
 
       if (activeBoard !== "all" && item.board !== activeBoard) return false;
 
+      const minRs = Number(document.getElementById("rsFilter").value || 0);
+      if (minRs > 0) {
+        const rs = Number(item.rs_rating ?? -1);
+        if (rs < minRs) return false;
+      }
+
       const chFilter = document.getElementById("channelFilter").value;
       const mode = document.getElementById("matchMode").value;
       const tfMap = getTfMap(item);
@@ -249,8 +291,13 @@
     }
 
     function sortItems(items) {
-      if (!sortTf) return items;
+      if (!sortType) return items;
       return [...items].sort((a, b) => {
+        if (sortType === "rs") {
+          const ra = Number(a.rs_rating ?? -1);
+          const rb = Number(b.rs_rating ?? -1);
+          return sortAsc ? ra - rb : rb - ra;
+        }
         const ta = getTfMap(a).get(sortTf) || {};
         const tb = getTfMap(b).get(sortTf) || {};
         const ra = CHANNEL_RANK[ta.channel] ?? 0;
@@ -289,7 +336,7 @@
 
       const html = [];
       for (const [, group] of groups) {
-        html.push(`<tr class="board-row"><td colspan="5">${group.label} (${group.rows.length} 檔)</td></tr>`);
+        html.push(`<tr class="board-row"><td colspan="6">${group.label} (${group.rows.length} 檔)</td></tr>`);
         for (const item of group.rows) {
           const tfMap = getTfMap(item);
           html.push(`
@@ -298,13 +345,14 @@
                 <div class="stock-name">${item.name || item.ticker}</div>
                 <div class="stock-sub">${item.ticker || ""} · ${item.sector || ""}</div>
               </td>
+              <td class="rs-col">${renderRsCell(item)}</td>
               ${TF_ORDER.map(tf => `<td class="tf-col">${renderCell(tfMap.get(tf))}</td>`).join("")}
             </tr>
           `);
         }
       }
 
-      tbody.innerHTML = html.join("") || `<tr><td colspan="5">無符合條件的股票</td></tr>`;
+      tbody.innerHTML = html.join("") || `<tr><td colspan="6">無符合條件的股票</td></tr>`;
     }
 
     async function loadData() {
@@ -324,10 +372,12 @@
 
     document.querySelectorAll("th.sortable").forEach(th => {
       th.addEventListener("click", () => {
-        const tf = th.dataset.tf;
-        if (sortTf === tf) {
+        const type = th.dataset.sort;
+        const tf = th.dataset.tf || null;
+        if (sortType === type && sortTf === tf) {
           sortAsc = !sortAsc;
         } else {
+          sortType = type;
           sortTf = tf;
           sortAsc = false;
         }
@@ -335,7 +385,7 @@
       });
     });
 
-    ["searchInput", "channelFilter", "matchMode"].forEach(id => {
+    ["searchInput", "rsFilter", "channelFilter", "matchMode"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
