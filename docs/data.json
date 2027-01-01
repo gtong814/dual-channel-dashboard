@@ -2,7 +2,7 @@
   "ticker": "9880.HK",
   "name": "優必選",
   "timezone": "Asia/Hong_Kong",
-  "updated_at": "2027-01-01 21:20 HKT",
+  "updated_at": "2027-01-01 21:47 HKT",
   "source": "data/robotics_dashboard.json + data/hsbio.json + data/shipping_dashboard.json + data/insurance_dashboard.json",
   "count": 106,
   "robotics_count": 43,
@@ -47,6 +47,8 @@
         "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 34,
+        "rs_score_pct": -23.66,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -84,6 +86,8 @@
         "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 13,
+        "rs_score_pct": -37.8,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -121,6 +125,8 @@
         "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 11,
+        "rs_score_pct": -47.63,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -158,6 +164,8 @@
         "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": null,
+        "rs_score_pct": null,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -195,6 +203,8 @@
         "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 4,
+        "rs_score_pct": -77.07,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -232,6 +242,8 @@
         "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 88,
+        "rs_score_pct": 27.65,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -269,6 +281,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 53,
+        "rs_score_pct": -7.95,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -306,6 +320,8 @@
         "sector": "本體",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 9,
+        "rs_score_pct": -50.65,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -343,12 +359,14 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 10,
+        "rs_score_pct": -49.44,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 29.96,
             "channel": "偏空",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -380,6 +398,8 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 40,
+        "rs_score_pct": -19.37,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -417,6 +437,8 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 27,
+        "rs_score_pct": -27.95,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -454,6 +476,8 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 21,
+        "rs_score_pct": -33.72,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -491,12 +515,14 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 65,
+        "rs_score_pct": -4.6,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 26.04,
             "channel": "雙多",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -528,6 +554,8 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 8,
+        "rs_score_pct": -50.87,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -565,6 +593,8 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 74,
+        "rs_score_pct": 4.57,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -602,6 +632,8 @@
         "sector": "零部件",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 22,
+        "rs_score_pct": -31.83,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -639,6 +671,8 @@
         "sector": "感測器",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 12,
+        "rs_score_pct": -39.9,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -676,6 +710,8 @@
         "sector": "感測器",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 64,
+        "rs_score_pct": -4.93,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -713,6 +749,8 @@
         "sector": "感測器",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 81,
+        "rs_score_pct": 13.95,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -750,12 +788,14 @@
         "sector": "感測器",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 58,
+        "rs_score_pct": -7.02,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 35.76,
             "channel": "雙多",
-            "volume": "放量",
+            "volume": "一般",
             "signal": "衍浪"
           },
           {
@@ -787,6 +827,8 @@
         "sector": "感測器",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 19,
+        "rs_score_pct": -33.99,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -824,6 +866,8 @@
         "sector": "感測器",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 44,
+        "rs_score_pct": -14.49,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -861,6 +905,8 @@
         "sector": "感測器",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 8,
+        "rs_score_pct": -61.73,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -898,6 +944,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 23,
+        "rs_score_pct": -31.54,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -935,6 +983,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 6,
+        "rs_score_pct": -64.25,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -947,7 +997,7 @@
             "tf": "4 小時",
             "price": 4.375,
             "channel": "偏空",
-            "volume": "放量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
@@ -972,6 +1022,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 14,
+        "rs_score_pct": -36.82,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1009,6 +1061,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 5,
+        "rs_score_pct": -71.87,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1046,6 +1100,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 33,
+        "rs_score_pct": -24.74,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1083,6 +1139,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 18,
+        "rs_score_pct": -34.04,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1120,6 +1178,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 99,
+        "rs_score_pct": 355.27,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1157,6 +1217,8 @@
         "sector": "AI晶片",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 2,
+        "rs_score_pct": -81.17,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1194,6 +1256,8 @@
         "sector": "自動化",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 70,
+        "rs_score_pct": -0.89,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1231,6 +1295,8 @@
         "sector": "自動化",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 62,
+        "rs_score_pct": -5.09,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1268,6 +1334,8 @@
         "sector": "自動化",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 43,
+        "rs_score_pct": -14.85,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1305,6 +1373,8 @@
         "sector": "自動化",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 78,
+        "rs_score_pct": 12.38,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1342,6 +1412,8 @@
         "sector": "自動化",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 24,
+        "rs_score_pct": -30.11,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1379,6 +1451,8 @@
         "sector": "跨界生態",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 28,
+        "rs_score_pct": -27.43,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1416,6 +1490,8 @@
         "sector": "跨界生態",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 46,
+        "rs_score_pct": -12.81,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1428,7 +1504,7 @@
             "tf": "4 小時",
             "price": 24.38,
             "channel": "偏空",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -1453,12 +1529,14 @@
         "sector": "跨界生態",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 52,
+        "rs_score_pct": -8.03,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 48.44,
             "channel": "中多",
-            "volume": "縮量",
+            "volume": "放量",
             "signal": "觀望"
           },
           {
@@ -1490,12 +1568,14 @@
         "sector": "跨界生態",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 47,
+        "rs_score_pct": -11.62,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 14.64,
             "channel": "中多",
-            "volume": "放量",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -1527,6 +1607,8 @@
         "sector": "跨界生態",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 25,
+        "rs_score_pct": -29.98,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1564,6 +1646,8 @@
         "sector": "跨界生態",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 49,
+        "rs_score_pct": -9.28,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1601,12 +1685,14 @@
         "sector": "跨界生態",
         "board": "robotics",
         "board_label": "機器人板塊",
+        "rs_rating": 87,
+        "rs_score_pct": 25.98,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 19.46,
             "channel": "偏空",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
@@ -1640,6 +1726,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 95,
+        "rs_score_pct": 41.65,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1677,6 +1765,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 96,
+        "rs_score_pct": 44.46,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1714,6 +1804,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 92,
+        "rs_score_pct": 34.24,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1751,6 +1843,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 55,
+        "rs_score_pct": -7.86,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1763,7 +1857,7 @@
             "tf": "4 小時",
             "price": 82.5,
             "channel": "偏空",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -1788,6 +1882,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 56,
+        "rs_score_pct": -7.57,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1825,6 +1921,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 77,
+        "rs_score_pct": 11.29,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1862,6 +1960,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 63,
+        "rs_score_pct": -4.98,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1899,6 +1999,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 98,
+        "rs_score_pct": 117.71,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1936,6 +2038,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 25,
+        "rs_score_pct": -29.87,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -1973,12 +2077,14 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 61,
+        "rs_score_pct": -5.73,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 439.8,
             "channel": "雙多",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "衍浪"
           },
           {
@@ -2010,6 +2116,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 20,
+        "rs_score_pct": -33.92,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2047,6 +2155,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 71,
+        "rs_score_pct": 0.78,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2084,6 +2194,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 79,
+        "rs_score_pct": 12.45,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2121,6 +2233,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 48,
+        "rs_score_pct": -10.49,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2158,6 +2272,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 30,
+        "rs_score_pct": -26.62,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2195,6 +2311,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 15,
+        "rs_score_pct": -35.43,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2232,6 +2350,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 31,
+        "rs_score_pct": -25.88,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2269,6 +2389,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 39,
+        "rs_score_pct": -20.07,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2306,6 +2428,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 76,
+        "rs_score_pct": 7.29,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2343,6 +2467,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 54,
+        "rs_score_pct": -7.95,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2380,6 +2506,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 38,
+        "rs_score_pct": -20.78,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2417,6 +2545,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 42,
+        "rs_score_pct": -18.22,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2454,6 +2584,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 37,
+        "rs_score_pct": -22.0,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2491,6 +2623,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 75,
+        "rs_score_pct": 6.97,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2528,6 +2662,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 32,
+        "rs_score_pct": -25.72,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2565,6 +2701,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 41,
+        "rs_score_pct": -18.38,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2602,6 +2740,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 69,
+        "rs_score_pct": -0.9,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2639,6 +2779,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 7,
+        "rs_score_pct": -62.48,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2676,6 +2818,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 35,
+        "rs_score_pct": -23.52,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2713,6 +2857,8 @@
         "sector": "生科醫藥 (HSBIO)",
         "board": "biotech",
         "board_label": "醫藥科技板塊",
+        "rs_rating": 1,
+        "rs_score_pct": -85.38,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2752,12 +2898,14 @@
         "sector": "集裝箱航運",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 91,
+        "rs_score_pct": 33.91,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 19.35,
             "channel": "雙多",
-            "volume": "放量",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -2789,6 +2937,8 @@
         "sector": "集裝箱航運",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 85,
+        "rs_score_pct": 21.22,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2826,6 +2976,8 @@
         "sector": "集裝箱航運",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 93,
+        "rs_score_pct": 37.19,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2863,6 +3015,8 @@
         "sector": "集裝箱航運",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 97,
+        "rs_score_pct": 55.55,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2900,6 +3054,8 @@
         "sector": "乾散貨航運",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 89,
+        "rs_score_pct": 31.01,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2937,6 +3093,8 @@
         "sector": "乾散貨航運",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 86,
+        "rs_score_pct": 23.33,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -2949,7 +3107,7 @@
             "tf": "4 小時",
             "price": 5.37,
             "channel": "短多",
-            "volume": "縮量",
+            "volume": "一般",
             "signal": "觀望"
           },
           {
@@ -2974,6 +3132,8 @@
         "sector": "油輪/能源運輸",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 84,
+        "rs_score_pct": 18.91,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3011,6 +3171,8 @@
         "sector": "港口/設備",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 94,
+        "rs_score_pct": 38.48,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3048,6 +3210,8 @@
         "sector": "港口/設備",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 91,
+        "rs_score_pct": 34.0,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3085,6 +3249,8 @@
         "sector": "港口/設備",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 90,
+        "rs_score_pct": 32.04,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3122,6 +3288,8 @@
         "sector": "港口/設備",
         "board": "shipping",
         "board_label": "航運板塊",
+        "rs_rating": 36,
+        "rs_score_pct": -22.8,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3161,6 +3329,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 26,
+        "rs_score_pct": -29.84,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3198,6 +3368,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 29,
+        "rs_score_pct": -27.1,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3235,6 +3407,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 3,
+        "rs_score_pct": -78.52,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3272,6 +3446,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 72,
+        "rs_score_pct": 2.67,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3309,12 +3485,14 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 80,
+        "rs_score_pct": 13.23,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 37.12,
             "channel": "雙多",
-            "volume": "放量",
+            "volume": "縮量",
             "signal": "衍浪"
           },
           {
@@ -3346,6 +3524,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 74,
+        "rs_score_pct": 4.07,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3383,6 +3563,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 57,
+        "rs_score_pct": -7.46,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3420,6 +3602,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 83,
+        "rs_score_pct": 18.02,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3433,7 +3617,7 @@
             "price": 17.78,
             "channel": "雙多",
             "volume": "縮量",
-            "signal": "觀望"
+            "signal": "衍浪"
           },
           {
             "tf": "日線",
@@ -3457,6 +3641,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 50,
+        "rs_score_pct": -9.17,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3494,6 +3680,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 67,
+        "rs_score_pct": -3.83,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3531,13 +3719,15 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 45,
+        "rs_score_pct": -12.82,
         "timeframes": [
           {
             "tf": "5 分鐘",
             "price": 23.4,
             "channel": "雙多",
             "volume": "放量",
-            "signal": "觀望"
+            "signal": "衍浪"
           },
           {
             "tf": "4 小時",
@@ -3568,6 +3758,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 68,
+        "rs_score_pct": -1.29,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3605,6 +3797,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 17,
+        "rs_score_pct": -35.04,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3617,7 +3811,7 @@
             "tf": "4 小時",
             "price": 8.5,
             "channel": "雙多",
-            "volume": "一般",
+            "volume": "縮量",
             "signal": "觀望"
           },
           {
@@ -3642,6 +3836,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 59,
+        "rs_score_pct": -6.09,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3679,6 +3875,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 66,
+        "rs_score_pct": -4.04,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3716,6 +3914,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 60,
+        "rs_score_pct": -6.05,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3753,6 +3953,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 58,
+        "rs_score_pct": -6.36,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3790,6 +3992,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 16,
+        "rs_score_pct": -35.35,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3827,6 +4031,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 41,
+        "rs_score_pct": -18.8,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3864,6 +4070,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 51,
+        "rs_score_pct": -8.58,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3901,6 +4109,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 73,
+        "rs_score_pct": 3.69,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3938,6 +4148,8 @@
         "sector": "保險",
         "board": "insurance",
         "board_label": "保險板塊",
+        "rs_rating": 82,
+        "rs_score_pct": 17.29,
         "timeframes": [
           {
             "tf": "5 分鐘",
@@ -3948,7 +4160,7 @@
           },
           {
             "tf": "4 小時",
-            "price": 3.07,
+            "price": 3.05,
             "channel": "雙多",
             "volume": "放量",
             "signal": "觀望"
@@ -3978,6 +4190,8 @@
       "sector": "本體",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 34,
+      "rs_score_pct": -23.66,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4015,6 +4229,8 @@
       "sector": "本體",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 13,
+      "rs_score_pct": -37.8,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4052,6 +4268,8 @@
       "sector": "本體",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 11,
+      "rs_score_pct": -47.63,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4089,6 +4307,8 @@
       "sector": "本體",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": null,
+      "rs_score_pct": null,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4126,6 +4346,8 @@
       "sector": "本體",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 4,
+      "rs_score_pct": -77.07,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4163,6 +4385,8 @@
       "sector": "本體",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 88,
+      "rs_score_pct": 27.65,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4200,6 +4424,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 53,
+      "rs_score_pct": -7.95,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4237,6 +4463,8 @@
       "sector": "本體",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 9,
+      "rs_score_pct": -50.65,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4274,12 +4502,14 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 10,
+      "rs_score_pct": -49.44,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 29.96,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -4311,6 +4541,8 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 40,
+      "rs_score_pct": -19.37,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4348,6 +4580,8 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 27,
+      "rs_score_pct": -27.95,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4385,6 +4619,8 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 21,
+      "rs_score_pct": -33.72,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4422,12 +4658,14 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 65,
+      "rs_score_pct": -4.6,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 26.04,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -4459,6 +4697,8 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 8,
+      "rs_score_pct": -50.87,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4496,6 +4736,8 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 74,
+      "rs_score_pct": 4.57,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4533,6 +4775,8 @@
       "sector": "零部件",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 22,
+      "rs_score_pct": -31.83,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4570,6 +4814,8 @@
       "sector": "感測器",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 12,
+      "rs_score_pct": -39.9,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4607,6 +4853,8 @@
       "sector": "感測器",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 64,
+      "rs_score_pct": -4.93,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4644,6 +4892,8 @@
       "sector": "感測器",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 81,
+      "rs_score_pct": 13.95,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4681,12 +4931,14 @@
       "sector": "感測器",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 58,
+      "rs_score_pct": -7.02,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 35.76,
           "channel": "雙多",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "衍浪"
         },
         {
@@ -4718,6 +4970,8 @@
       "sector": "感測器",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 19,
+      "rs_score_pct": -33.99,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4755,6 +5009,8 @@
       "sector": "感測器",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 44,
+      "rs_score_pct": -14.49,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4792,6 +5048,8 @@
       "sector": "感測器",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 8,
+      "rs_score_pct": -61.73,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4829,6 +5087,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 23,
+      "rs_score_pct": -31.54,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4866,6 +5126,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 6,
+      "rs_score_pct": -64.25,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4878,7 +5140,7 @@
           "tf": "4 小時",
           "price": 4.375,
           "channel": "偏空",
-          "volume": "放量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -4903,6 +5165,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 14,
+      "rs_score_pct": -36.82,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4940,6 +5204,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 5,
+      "rs_score_pct": -71.87,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -4977,6 +5243,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 33,
+      "rs_score_pct": -24.74,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5014,6 +5282,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 18,
+      "rs_score_pct": -34.04,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5051,6 +5321,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 99,
+      "rs_score_pct": 355.27,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5088,6 +5360,8 @@
       "sector": "AI晶片",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 2,
+      "rs_score_pct": -81.17,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5125,6 +5399,8 @@
       "sector": "自動化",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 70,
+      "rs_score_pct": -0.89,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5162,6 +5438,8 @@
       "sector": "自動化",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 62,
+      "rs_score_pct": -5.09,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5199,6 +5477,8 @@
       "sector": "自動化",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 43,
+      "rs_score_pct": -14.85,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5236,6 +5516,8 @@
       "sector": "自動化",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 78,
+      "rs_score_pct": 12.38,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5273,6 +5555,8 @@
       "sector": "自動化",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 24,
+      "rs_score_pct": -30.11,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5310,6 +5594,8 @@
       "sector": "跨界生態",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 28,
+      "rs_score_pct": -27.43,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5347,6 +5633,8 @@
       "sector": "跨界生態",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 46,
+      "rs_score_pct": -12.81,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5359,7 +5647,7 @@
           "tf": "4 小時",
           "price": 24.38,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -5384,12 +5672,14 @@
       "sector": "跨界生態",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 52,
+      "rs_score_pct": -8.03,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 48.44,
           "channel": "中多",
-          "volume": "縮量",
+          "volume": "放量",
           "signal": "觀望"
         },
         {
@@ -5421,12 +5711,14 @@
       "sector": "跨界生態",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 47,
+      "rs_score_pct": -11.62,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 14.64,
           "channel": "中多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -5458,6 +5750,8 @@
       "sector": "跨界生態",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 25,
+      "rs_score_pct": -29.98,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5495,6 +5789,8 @@
       "sector": "跨界生態",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 49,
+      "rs_score_pct": -9.28,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5532,12 +5828,14 @@
       "sector": "跨界生態",
       "board": "robotics",
       "board_label": "機器人板塊",
+      "rs_rating": 87,
+      "rs_score_pct": 25.98,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 19.46,
           "channel": "偏空",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -5569,6 +5867,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 95,
+      "rs_score_pct": 41.65,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5606,6 +5906,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 96,
+      "rs_score_pct": 44.46,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5643,6 +5945,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 92,
+      "rs_score_pct": 34.24,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5680,6 +5984,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 55,
+      "rs_score_pct": -7.86,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5692,7 +5998,7 @@
           "tf": "4 小時",
           "price": 82.5,
           "channel": "偏空",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -5717,6 +6023,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 56,
+      "rs_score_pct": -7.57,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5754,6 +6062,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 77,
+      "rs_score_pct": 11.29,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5791,6 +6101,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 63,
+      "rs_score_pct": -4.98,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5828,6 +6140,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 98,
+      "rs_score_pct": 117.71,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5865,6 +6179,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 25,
+      "rs_score_pct": -29.87,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5902,12 +6218,14 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 61,
+      "rs_score_pct": -5.73,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 439.8,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "衍浪"
         },
         {
@@ -5939,6 +6257,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 20,
+      "rs_score_pct": -33.92,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -5976,6 +6296,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 71,
+      "rs_score_pct": 0.78,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6013,6 +6335,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 79,
+      "rs_score_pct": 12.45,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6050,6 +6374,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 48,
+      "rs_score_pct": -10.49,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6087,6 +6413,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 30,
+      "rs_score_pct": -26.62,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6124,6 +6452,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 15,
+      "rs_score_pct": -35.43,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6161,6 +6491,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 31,
+      "rs_score_pct": -25.88,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6198,6 +6530,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 39,
+      "rs_score_pct": -20.07,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6235,6 +6569,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 76,
+      "rs_score_pct": 7.29,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6272,6 +6608,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 54,
+      "rs_score_pct": -7.95,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6309,6 +6647,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 38,
+      "rs_score_pct": -20.78,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6346,6 +6686,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 42,
+      "rs_score_pct": -18.22,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6383,6 +6725,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 37,
+      "rs_score_pct": -22.0,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6420,6 +6764,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 75,
+      "rs_score_pct": 6.97,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6457,6 +6803,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 32,
+      "rs_score_pct": -25.72,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6494,6 +6842,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 41,
+      "rs_score_pct": -18.38,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6531,6 +6881,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 69,
+      "rs_score_pct": -0.9,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6568,6 +6920,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 7,
+      "rs_score_pct": -62.48,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6605,6 +6959,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 35,
+      "rs_score_pct": -23.52,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6642,6 +6998,8 @@
       "sector": "生科醫藥 (HSBIO)",
       "board": "biotech",
       "board_label": "醫藥科技板塊",
+      "rs_rating": 1,
+      "rs_score_pct": -85.38,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6679,12 +7037,14 @@
       "sector": "集裝箱航運",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 91,
+      "rs_score_pct": 33.91,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 19.35,
           "channel": "雙多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -6716,6 +7076,8 @@
       "sector": "集裝箱航運",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 85,
+      "rs_score_pct": 21.22,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6753,6 +7115,8 @@
       "sector": "集裝箱航運",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 93,
+      "rs_score_pct": 37.19,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6790,6 +7154,8 @@
       "sector": "集裝箱航運",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 97,
+      "rs_score_pct": 55.55,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6827,6 +7193,8 @@
       "sector": "乾散貨航運",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 89,
+      "rs_score_pct": 31.01,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6864,6 +7232,8 @@
       "sector": "乾散貨航運",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 86,
+      "rs_score_pct": 23.33,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6876,7 +7246,7 @@
           "tf": "4 小時",
           "price": 5.37,
           "channel": "短多",
-          "volume": "縮量",
+          "volume": "一般",
           "signal": "觀望"
         },
         {
@@ -6901,6 +7271,8 @@
       "sector": "油輪/能源運輸",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 84,
+      "rs_score_pct": 18.91,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6938,6 +7310,8 @@
       "sector": "港口/設備",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 94,
+      "rs_score_pct": 38.48,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -6975,6 +7349,8 @@
       "sector": "港口/設備",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 91,
+      "rs_score_pct": 34.0,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7012,6 +7388,8 @@
       "sector": "港口/設備",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 90,
+      "rs_score_pct": 32.04,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7049,6 +7427,8 @@
       "sector": "港口/設備",
       "board": "shipping",
       "board_label": "航運板塊",
+      "rs_rating": 36,
+      "rs_score_pct": -22.8,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7086,6 +7466,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 26,
+      "rs_score_pct": -29.84,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7123,6 +7505,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 29,
+      "rs_score_pct": -27.1,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7160,6 +7544,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 3,
+      "rs_score_pct": -78.52,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7197,6 +7583,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 72,
+      "rs_score_pct": 2.67,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7234,12 +7622,14 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 80,
+      "rs_score_pct": 13.23,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 37.12,
           "channel": "雙多",
-          "volume": "放量",
+          "volume": "縮量",
           "signal": "衍浪"
         },
         {
@@ -7271,6 +7661,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 74,
+      "rs_score_pct": 4.07,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7308,6 +7700,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 57,
+      "rs_score_pct": -7.46,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7345,6 +7739,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 83,
+      "rs_score_pct": 18.02,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7358,7 +7754,7 @@
           "price": 17.78,
           "channel": "雙多",
           "volume": "縮量",
-          "signal": "觀望"
+          "signal": "衍浪"
         },
         {
           "tf": "日線",
@@ -7382,6 +7778,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 50,
+      "rs_score_pct": -9.17,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7419,6 +7817,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 67,
+      "rs_score_pct": -3.83,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7456,13 +7856,15 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 45,
+      "rs_score_pct": -12.82,
       "timeframes": [
         {
           "tf": "5 分鐘",
           "price": 23.4,
           "channel": "雙多",
           "volume": "放量",
-          "signal": "觀望"
+          "signal": "衍浪"
         },
         {
           "tf": "4 小時",
@@ -7493,6 +7895,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 68,
+      "rs_score_pct": -1.29,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7530,6 +7934,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 17,
+      "rs_score_pct": -35.04,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7542,7 +7948,7 @@
           "tf": "4 小時",
           "price": 8.5,
           "channel": "雙多",
-          "volume": "一般",
+          "volume": "縮量",
           "signal": "觀望"
         },
         {
@@ -7567,6 +7973,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 59,
+      "rs_score_pct": -6.09,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7604,6 +8012,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 66,
+      "rs_score_pct": -4.04,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7641,6 +8051,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 60,
+      "rs_score_pct": -6.05,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7678,6 +8090,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 58,
+      "rs_score_pct": -6.36,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7715,6 +8129,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 16,
+      "rs_score_pct": -35.35,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7752,6 +8168,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 41,
+      "rs_score_pct": -18.8,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7789,6 +8207,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 51,
+      "rs_score_pct": -8.58,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7826,6 +8246,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 73,
+      "rs_score_pct": 3.69,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7863,6 +8285,8 @@
       "sector": "保險",
       "board": "insurance",
       "board_label": "保險板塊",
+      "rs_rating": 82,
+      "rs_score_pct": 17.29,
       "timeframes": [
         {
           "tf": "5 分鐘",
@@ -7873,7 +8297,7 @@
         },
         {
           "tf": "4 小時",
-          "price": 3.07,
+          "price": 3.05,
           "channel": "雙多",
           "volume": "放量",
           "signal": "觀望"
